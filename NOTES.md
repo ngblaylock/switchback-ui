@@ -94,7 +94,7 @@ Working notes and highlights for **Switchback UI**, a Svelte UI component librar
 - **Needs More Review:** Nav overflow, Placeholder _(Skeleton loader)_, Toggler.
 - **Helpers & Layout Patterns:**
   - **Color & background / Colored links / Scoped theme & color mode:** **Yes** — adopt Bootstrap 6's **`fg-*` / `bg-*`** split (including **`fg-contrast-*`** paired with **`bg-*`** instead of Bootstrap 5's `text-bg-*`, keeping **`text-*`** strictly for typography/alignment). Conceptually similar to Bootstrap 6, though not a 1-to-1 match; expect intentional differences, especially around how Switchback UI's **`surface`** scale works.
-  - **Stacks:** **Yes** — implement as a real component with a default gap.
+  - **Stacks:** **Yes** — implement `Stack` as a real component with a default gap, alongside `VStack` and `HStack` convenience wrappers.
   - **Position:** **Yes** — include positioning utilities/helpers.
   - **Icon link:** **Yes (soft)** — include if helpful, though icons should naturally align inline with text (e.g., inside paragraphs) by default.
   - **Stretched link:** **Yes**.

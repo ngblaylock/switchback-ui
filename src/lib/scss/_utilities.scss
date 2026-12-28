@@ -115,6 +115,74 @@ $_surface-steps: (0, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900);
 		}
 	}
 
+	// Typography utilities (strictly typography/alignment; colors use fg-*)
+	@for $level from 1 through 6 {
+		.h#{$level} {
+			font-size: fn.css-var(cfg.$prefix, 'font-size-h#{$level}');
+			font-weight: fn.css-var(cfg.$prefix, 'font-weight-bold');
+			line-height: fn.css-var(cfg.$prefix, 'line-height-heading');
+			letter-spacing: fn.css-var(cfg.$prefix, 'letter-spacing-tight');
+		}
+	}
+
+	@each $size in ('xs', 'sm', 'base', 'lg') {
+		.text-#{$size} {
+			font-size: fn.css-var(cfg.$prefix, 'font-size-#{$size}');
+		}
+	}
+
+	@each $weight in ('normal', 'medium', 'semibold', 'bold') {
+		.fw-#{$weight} {
+			font-weight: fn.css-var(cfg.$prefix, 'font-weight-#{$weight}');
+		}
+	}
+
+	.font-sans {
+		font-family: fn.css-var(cfg.$prefix, 'font-sans');
+	}
+
+	.font-mono {
+		font-family: fn.css-var(cfg.$prefix, 'font-mono');
+	}
+
+	.text-start {
+		text-align: start;
+	}
+
+	.text-center {
+		text-align: center;
+	}
+
+	.text-end {
+		text-align: end;
+	}
+
+	.text-uppercase {
+		text-transform: uppercase;
+		letter-spacing: fn.css-var(cfg.$prefix, 'letter-spacing-wide');
+	}
+
+	.text-lowercase {
+		text-transform: lowercase;
+	}
+
+	.text-capitalize {
+		text-transform: capitalize;
+	}
+
+	.text-nowrap {
+		white-space: nowrap;
+	}
+
+	.text-balance {
+		text-wrap: balance;
+	}
+
+	.list-unstyled {
+		list-style: none;
+		padding-inline-start: 0;
+	}
+
 	// Helpers
 	.visually-hidden {
 		@include mx.visually-hidden;

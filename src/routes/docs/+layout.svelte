@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import type { LayoutProps } from './$types';
-	import { getPager, navGroups } from '../outline-data';
+	import { bottomDocGroups, componentGroups, getPager, topDocGroups } from './navigation';
 	import { tocState } from './toc.svelte';
 
 	let { children }: LayoutProps = $props();
@@ -11,20 +11,65 @@
 
 <div class="docs-shell">
 	<aside id="docs-sidebar" class="docs-sidebar" aria-label="Documentation navigation">
-		{#each navGroups as group}
-			<section class="nav-group">
-				<h2 class="nav-group-title">{group.title}</h2>
-				<ul class="nav-list">
+		{#each topDocGroups as group}
+			<section class="mb-4">
+				<h2 class="h6 text-uppercase fg-muted mb-2">{group.title}</h2>
+				<ul class="sidebar-list mb-0">
 					{#each group.items as item}
 						<li>
 							<a
 								href={item.href}
 								aria-current={page.url.pathname === item.href ? 'page' : undefined}
 							>
-								<span>{item.label}</span>
-								{#if item.badge}
-									<span class="badge badge-neutral">{item.badge}</span>
-								{/if}
+								{item.label}
+							</a>
+						</li>
+					{/each}
+				</ul>
+			</section>
+		{/each}
+
+		<section class="mb-4">
+			<h2 class="h6 text-uppercase fg-muted mb-2">Components</h2>
+			<p class="mb-2">
+				<a
+					href="/docs/components"
+					aria-current={page.url.pathname === '/docs/components' ? 'page' : undefined}
+				>
+					All Components
+				</a>
+			</p>
+
+			{#each componentGroups as group}
+				<h3 class="text-sm fw-semibold mb-1">{group.title}</h3>
+				<ul class="sidebar-component-list">
+					{#each group.items as comp}
+						<li>
+							<a
+								href={`/docs/components/${comp.slug}`}
+								aria-current={page.url.pathname === `/docs/components/${comp.slug}`
+									? 'page'
+									: undefined}
+							>
+								{comp.name}
+							</a>
+						</li>
+					{/each}
+				</ul>
+			{/each}
+		</section>
+
+		{#each bottomDocGroups as group}
+			<section class="mb-4">
+				<h2 class="h6 text-uppercase fg-muted mb-2">{group.title}</h2>
+				<ul class="sidebar-list mb-0">
+					{#each group.items as item}
+						<li>
+							<a
+								href={item.href}
+								aria-current={page.url.pathname === item.href ? 'page' : undefined}
+							>
+								{item.label}
 							</a>
 						</li>
 					{/each}
@@ -39,16 +84,12 @@
 		{#if pager.prev || pager.next}
 			<nav class="page-pager" aria-label="Pagination">
 				{#if pager.prev}
-					<a href={pager.prev.href} class="pager-link prev">
-						<span class="pager-label">&larr; Previous</span>
-						<span class="pager-title">{pager.prev.label}</span>
-					</a>
+					<a href={pager.prev.href}>&larr; {pager.prev.label}</a>
+				{:else}
+					<span></span>
 				{/if}
 				{#if pager.next}
-					<a href={pager.next.href} class="pager-link next">
-						<span class="pager-label">Next &rarr;</span>
-						<span class="pager-title">{pager.next.label}</span>
-					</a>
+					<a href={pager.next.href}>{pager.next.label} &rarr;</a>
 				{/if}
 			</nav>
 		{/if}
@@ -56,9 +97,9 @@
 
 	<aside class="docs-toc" aria-label="On this page">
 		<div class="toc-inner">
-			<h2 class="toc-title">On this page</h2>
+			<h2 class="h6 text-uppercase fg-muted mb-2">On this page</h2>
 			{#if tocState.items.length > 0}
-				<ul class="toc-list">
+				<ul class="toc-list mb-0">
 					{#each tocState.items as item}
 						<li>
 							<a href={`#${item.id}`}>{item.label}</a>
@@ -66,7 +107,7 @@
 					{/each}
 				</ul>
 			{:else}
-				<p>No sections yet.</p>
+				<p class="text-sm fg-muted">No sections yet.</p>
 			{/if}
 		</div>
 	</aside>

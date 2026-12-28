@@ -1,0 +1,46 @@
+---
+title: Installation
+group: Getting Started
+status: Outline
+---
+
+# Installation
+
+Install `switchback-ui`, include either the precompiled CSS or modern Sass entry point, and optionally wire up the Vite plugin.
+
+## Install the package
+
+```bash
+npm install switchback-ui
+```
+
+**Peer requirement:** `svelte ^5.0.0` (no SvelteKit dependency required).
+
+## Styles: CSS or Sass
+
+Use precompiled CSS with zero Sass setup:
+
+```ts
+import 'switchback-ui/css';
+```
+
+Or configure defaults at build time through the single Sass entry point (`@use` / `@forward`, zero `@import`):
+
+```scss
+@use 'switchback-ui/scss' as sb with (
+	$prefix: 's',
+	$colors: (
+		'brand': #1e3a8a
+	),
+	$surface: 'neutral'
+);
+```
+
+## Subpath exports
+
+- `switchback-ui` — Core Svelte 5 components, stores, and TypeScript types
+- `switchback-ui/css` — Precompiled `switchback.css` and `switchback.min.css`
+- `switchback-ui/scss` — Modern Sass source (`@use` / `@forward`) and design tokens
+- `switchback-ui/vite` — Optional Vite plugin (type-safe theme config, opt-in `S*` auto-imports, locale/RTL)
+- `switchback-ui/rich-text` — Tiptap-backed `RichTextEditor` (optional peer isolated)
+- `switchback-ui/dev` — Dev-only helpers (`DevToolbar`, `DevMqHelper`, `DevNote`, `Debug`)
