@@ -1,0 +1,76 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "🧰 DEV",
+			"dependsOrder": "parallel",
+			"dependsOn": ["🚧 SvelteKit", "🔍 Type Check"],
+			"problemMatcher": []
+		},
+		{
+			"label": "🚧 SvelteKit",
+			"type": "shell",
+			"command": "[ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && nvm use 24; npm run dev; rc=$?; if [ $rc -eq 130 ] || [ $rc -eq 143 ]; then exit 0; else exit $rc; fi",
+			"isBackground": true,
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"presentation": {
+				"panel": "dedicated",
+				"reveal": "always",
+				"clear": true,
+				"close": true
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "🔍 Type Check",
+			"type": "shell",
+			"command": "[ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && nvm use 24; npm run check:watch; rc=$?; if [ $rc -eq 130 ] || [ $rc -eq 143 ]; then exit 0; else exit $rc; fi",
+			"isBackground": true,
+			"group": {
+				"kind": "build"
+			},
+			"presentation": {
+				"panel": "dedicated",
+				"reveal": "always",
+				"clear": true,
+				"close": true
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "🛑 Stop Dev",
+			"type": "shell",
+			"command": "[ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && nvm use 24; npm run dev:stop",
+			"group": {
+				"kind": "build"
+			},
+			"presentation": {
+				"panel": "dedicated",
+				"reveal": "always",
+				"showReuseMessage": false,
+				"clear": true,
+				"close": true
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "🧪 Build & Check",
+			"type": "shell",
+			"command": "[ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && nvm use 24; npm run check && npm run build && npm pack --dry-run",
+			"group": {
+				"kind": "test",
+				"isDefault": true
+			},
+			"presentation": {
+				"panel": "dedicated",
+				"reveal": "always",
+				"clear": true,
+				"close": false
+			},
+			"problemMatcher": []
+		}
+	]
+}

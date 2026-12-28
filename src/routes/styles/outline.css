@@ -1,0 +1,158 @@
+/* ==========================================================================
+   TEMPORARY OUTLINE LAYOUT ONLY — DELETE ONCE src/lib/scss/ IS BUILT
+   Minimal desktop structural wireframe so raw HTML elements stay unstyled
+   and it's obvious what Switchback UI's Sass & components still need to style.
+   ========================================================================== */
+
+:root {
+	color-scheme: light;
+	--s-brand: #22193e;
+	--s-accent: #da3c10;
+	--s-success: #237c13;
+	--s-info: #0e66aa;
+	--s-warning: #a3630a;
+	--s-danger: #ac0c1c;
+	--s-brand-on: #ffffff;
+	--s-accent-on: #ffffff;
+	--s-success-on: #ffffff;
+	--s-info-on: #ffffff;
+	--s-warning-on: #ffffff;
+	--s-danger-on: #ffffff;
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+}
+
+.skip-link {
+	position: absolute;
+	inset-block-start: -100px;
+}
+
+.skip-link:focus {
+	position: static;
+}
+
+/* Header */
+.site-header {
+	border-block-end: 1px solid currentColor;
+	padding: 0.5rem 1rem;
+}
+
+.site-header-inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+
+.header-left,
+.header-right,
+.top-nav {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.brand-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+.brand-logo {
+	inline-size: 1.5rem;
+	block-size: 1.15rem;
+	fill: currentColor;
+}
+
+/* 3-Column Desktop Docs Wireframe */
+.docs-shell {
+	display: grid;
+	grid-template-columns: 15rem minmax(0, 1fr) 13rem;
+	gap: 1.5rem;
+	padding: 1rem;
+}
+
+.docs-sidebar {
+	border-inline-end: 1px solid currentColor;
+	padding-inline-end: 1rem;
+}
+
+.docs-toc {
+	border-inline-start: 1px solid currentColor;
+	padding-inline-start: 1rem;
+}
+
+.landing-wrap {
+	max-inline-size: 64rem;
+	margin-inline: auto;
+	padding: 1.5rem 1rem;
+}
+
+/* Minimal Structural Grids & Swatches */
+.palette-strip {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.swatch {
+	border: 1px solid currentColor;
+	min-inline-size: 8rem;
+}
+
+.swatch-chip {
+	padding: 0.5rem;
+}
+
+.swatch-info {
+	padding: 0.25rem 0.5rem;
+	display: flex;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.card-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.75rem;
+}
+
+.card {
+	border: 1px solid currentColor;
+	padding: 0.75rem;
+}
+
+.wireframe-box {
+	border: 1px dashed currentColor;
+	padding: 0.75rem;
+}
+
+.page-pager {
+	margin-block-start: 2rem;
+	padding-block-start: 1rem;
+	border-block-start: 1px solid currentColor;
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.site-footer {
+	border-block-start: 1px solid currentColor;
+	padding: 0.75rem 1rem;
+}
+
+.site-footer-inner {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.75rem;
+}

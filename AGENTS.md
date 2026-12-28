@@ -14,11 +14,12 @@ Project reference for AI agents developing **`switchback-ui`** — a Svelte 5+, 
 
 ## Key Files
 
-| File | Purpose |
-| --- | --- |
-| `NOTES.md` | Source of truth for vision, component wishlist, theming, and open decisions |
-| `color-preview.html` / `color-preview.css` | Base palette and contrast prototype |
-| `switchback-ui.af` | Affinity brand/logo artwork |
+| File                                     | Purpose                                                                                           |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `NOTES.md`                               | Source of truth for vision, component wishlist, color/surface tokens, theming, and open decisions |
+| `src/routes/styles/outline.css`          | Webpage outline vanilla CSS design tokens (`--s-*`) and 3-column docs layout                      |
+| `src/routes/outline-data.ts`             | High-level navigation structure and scoped component catalog                                      |
+| `switchback-ui.af` / `switchback-ui.svg` | Affinity brand/logo artwork                                                                       |
 
 ## Engineering Guardrails
 
