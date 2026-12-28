@@ -1,0 +1,19 @@
+// ==========================================================================
+// Switchback UI — Public Sass Entry Point (`switchback-ui/scss`)
+// Configure all defaults in one place:
+//   @use 'switchback-ui/scss' as sb with (
+//     $prefix: 's',
+//     $colors: ('brand': #1e3a8a),
+//     $surface: 'neutral',
+//   );
+// ==========================================================================
+
+@forward 'config';
+@forward 'functions';
+@forward 'mixins';
+
+@use 'layers';
+@use 'reset';
+@use 'tokens';
+@use 'typography';
+@use 'utilities';

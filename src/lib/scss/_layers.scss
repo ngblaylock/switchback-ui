@@ -1,0 +1,4 @@
+// Ordered CSS Cascade Layers (Baseline: Widely Available).
+// Utilities always beat components without !important, and unlayered
+// consumer styles always override Switchback UI cleanly.
+@layer switchback.reset, switchback.tokens, switchback.base, switchback.components, switchback.utilities;

@@ -1,0 +1,354 @@
+@use 'sass:map';
+@use 'sass:meta';
+@use 'functions' as fn;
+
+// ==========================================================================
+// Switchback UI — Single Configuration Entry Point
+// Consumers override any of these !default variables via:
+//   @use 'switchback-ui/scss' as sb with (
+//     $prefix: 's',
+//     $colors: ('brand': #1e3a8a),
+//     $surface: 'neutral',
+//     $themes: ('high-contrast': (...)),
+//   );
+// Partial maps are deep-merged with defaults; pass `null` to exclude a key.
+// ==========================================================================
+
+/// CSS custom property prefix (`--s-*` by default).
+$prefix: 's' !default;
+
+/// Core semantic color roles (all defaults pass WCAG AA >= 4.5:1 against #ffffff).
+$_default-colors: (
+	'brand': #22193e,
+	'accent': #da3c10,
+	'success': #237c13,
+	'info': #0e66aa,
+	'warning': #a3630a,
+	'danger': #ac0c1c
+);
+$colors: () !default;
+$resolved-colors: fn.resolve-map($_default-colors, $colors);
+
+/// Extended non-semantic data-visualization / general-purpose palette.
+$_default-palette: (
+	'red': #c81e1e,
+	'orange': #c2410c,
+	'amber': #a16207,
+	'green': #15803d,
+	'teal': #0f766e,
+	'cyan': #0e7490,
+	'blue': #1d4ed8,
+	'indigo': #4338ca,
+	'violet': #6d28d9,
+	'pink': #be185d,
+	'slate': #475569
+);
+$palette: () !default;
+$resolved-palette: fn.resolve-map($_default-palette, $palette);
+
+/// Built-in surface scale presets (light: 0 = canvas, 900 = primary text; dark flips).
+$_surface-presets: (
+	'tinted': (
+		'light': (
+			0: #ffffff,
+			50: #fafaf9,
+			100: #f2f1f4,
+			200: #e8e7e8,
+			300: #c4c2c7,
+			400: #98959c,
+			500: #5a5560,
+			600: #2c2933,
+			700: #1f1c24,
+			800: #141317,
+			900: #060506
+		),
+		'dark': (
+			0: #0e0d11,
+			50: #141317,
+			100: #1c1922,
+			200: #292531,
+			300: #3d3847,
+			400: #696373,
+			500: #98959c,
+			600: #c4c2c7,
+			700: #dedde0,
+			800: #efeff1,
+			900: #fafaf9
+		)
+	),
+	'neutral': (
+		'light': (
+			0: #ffffff,
+			50: #fcfcfc,
+			100: #f0f0f0,
+			200: #d9d9da,
+			300: #bcbcbc,
+			400: #939293,
+			500: #6c6b6c,
+			600: #464647,
+			700: #2b2b2b,
+			800: #1c1b1c,
+			900: #090808
+		),
+		'dark': (
+			0: #0d0d0d,
+			50: #151515,
+			100: #1e1e1e,
+			200: #2c2c2c,
+			300: #424242,
+			400: #6c6b6c,
+			500: #9a9a9a,
+			600: #bdbdbd,
+			700: #dcdcdc,
+			800: #efefef,
+			900: #fcfcfc
+		)
+	)
+);
+
+/// Surface preset (`'tinted'` or `'neutral'`) or a custom `('light': (...), 'dark': (...))` map.
+$surface: 'tinted' !default;
+$_resolved-surface: null;
+@if meta.type-of($surface) == 'map' {
+	$_resolved-surface: fn.resolve-map(map.get($_surface-presets, 'tinted'), $surface);
+} @else {
+	$_resolved-surface: map.get($_surface-presets, $surface);
+}
+
+/// Material-inspired elevation scale (light shadow depth + dark subtle lift).
+$_default-elevation: (
+	'light': (
+		0: none,
+		1: (
+			0 1px 2px rgb(6 5 6 / 0.06),
+			0 1px 3px rgb(6 5 6 / 0.08)
+		),
+		2: (
+			0 3px 6px rgb(6 5 6 / 0.08),
+			0 2px 4px rgb(6 5 6 / 0.06)
+		),
+		3: (
+			0 8px 16px rgb(6 5 6 / 0.1),
+			0 3px 6px rgb(6 5 6 / 0.06)
+		),
+		4: (
+			0 16px 32px rgb(6 5 6 / 0.14),
+			0 6px 12px rgb(6 5 6 / 0.08)
+		)
+	),
+	'dark': (
+		0: none,
+		1: (
+			0 1px 2px rgb(0 0 0 / 0.35),
+			0 0 0 1px rgb(255 255 255 / 0.04)
+		),
+		2: (
+			0 4px 10px rgb(0 0 0 / 0.45),
+			0 0 0 1px rgb(255 255 255 / 0.06)
+		),
+		3: (
+			0 10px 22px rgb(0 0 0 / 0.55),
+			0 0 0 1px rgb(255 255 255 / 0.08)
+		),
+		4: (
+			0 18px 38px rgb(0 0 0 / 0.65),
+			0 0 0 1px rgb(255 255 255 / 0.1)
+		)
+	)
+);
+$elevation: () !default;
+$resolved-elevation: fn.resolve-map($_default-elevation, $elevation);
+
+/// Extensible themes map. Defaults to `light` and `dark`; consumers can override
+/// either or add custom `[data-theme="<name>"]` themes (e.g. `high-contrast`, `sepia`).
+$_default-themes: (
+	'light': (
+		'color-scheme': light,
+		'surface': map.get($_resolved-surface, 'light'),
+		'elevation': map.get($resolved-elevation, 'light'),
+		'tokens': (
+			'bg': fn.css-var($prefix, 'surface-0'),
+			'bg-subtle': fn.css-var($prefix, 'surface-50'),
+			'bg-muted': fn.css-var($prefix, 'surface-100'),
+			'border-color': fn.css-var($prefix, 'surface-200'),
+			'border-color-strong': fn.css-var($prefix, 'surface-300'),
+			'text': fn.css-var($prefix, 'surface-900'),
+			'text-muted': fn.css-var($prefix, 'surface-500'),
+			'link': fn.css-var($prefix, 'accent'),
+			'focus-color': fn.css-var($prefix, 'brand'),
+			'subtle-mix': 12%,
+			'subtle-border-mix': 30%
+		)
+	),
+	'dark': (
+		'color-scheme': dark,
+		'surface': map.get($_resolved-surface, 'dark'),
+		'elevation': map.get($resolved-elevation, 'dark'),
+		'tokens': (
+			'bg': fn.css-var($prefix, 'surface-0'),
+			'bg-subtle': fn.css-var($prefix, 'surface-50'),
+			'bg-muted': fn.css-var($prefix, 'surface-100'),
+			'border-color': fn.css-var($prefix, 'surface-200'),
+			'border-color-strong': fn.css-var($prefix, 'surface-300'),
+			'text': fn.css-var($prefix, 'surface-900'),
+			'text-muted': fn.css-var($prefix, 'surface-500'),
+			'link': color-mix(in oklch, #{fn.css-var($prefix, 'accent')} 72%, white),
+			'focus-color': color-mix(in oklch, #{fn.css-var($prefix, 'accent')} 80%, white),
+			'subtle-mix': 20%,
+			'subtle-border-mix': 40%
+		)
+	)
+);
+$themes: () !default;
+$resolved-themes: fn.resolve-map($_default-themes, $themes);
+
+/// Spacing scale (0-8) with explicit px defaults; consumers may override with any unit.
+$_default-spacers: (
+	0: 0,
+	1: 4px,
+	2: 8px,
+	3: 12px,
+	4: 16px,
+	5: 24px,
+	6: 32px,
+	7: 48px,
+	8: 64px
+);
+$spacers: () !default;
+$resolved-spacers: fn.resolve-map($_default-spacers, $spacers);
+
+/// Border-radius scale (explicit px defaults).
+$_default-radii: (
+	'sm': 4px,
+	'md': 8px,
+	'lg': 12px,
+	'pill': 9999px
+);
+$radii: () !default;
+$resolved-radii: fn.resolve-map($_default-radii, $radii);
+
+/// Typography tokens (native system font stack by default for zero font bloat).
+$_default-typography: (
+	'font-sans': (
+		system-ui,
+		-apple-system,
+		BlinkMacSystemFont,
+		'Segoe UI',
+		Roboto,
+		'Helvetica Neue',
+		Arial,
+		sans-serif
+	),
+	'font-mono': (
+		ui-monospace,
+		SFMono-Regular,
+		Menlo,
+		Monaco,
+		Consolas,
+		'Liberation Mono',
+		monospace
+	),
+	'font-size-xs': 0.75rem,
+	'font-size-sm': 0.875rem,
+	'font-size-base': 1rem,
+	'font-size-lg': 1.125rem,
+	'font-size-xl': 1.25rem,
+	'font-size-h1': 2.25rem,
+	'font-size-h2': 1.75rem,
+	'font-size-h3': 1.375rem,
+	'font-size-h4': 1.125rem,
+	'font-size-h5': 1rem,
+	'font-size-h6': 0.875rem,
+	'line-height-base': 1.5,
+	'line-height-heading': 1.25,
+	'font-weight-normal': 400,
+	'font-weight-medium': 500,
+	'font-weight-semibold': 600,
+	'font-weight-bold': 700
+);
+$typography: () !default;
+$resolved-typography: fn.resolve-map($_default-typography, $typography);
+
+/// Border tokens.
+$_default-borders: (
+	'border-width': 1px,
+	'border-width-thick': 2px,
+	'border-style': solid
+);
+$borders: () !default;
+$resolved-borders: fn.resolve-map($_default-borders, $borders);
+
+/// Focus outline tokens (native CSS outline for WCAG 2.2).
+$_default-focus: (
+	'focus-width': 2px,
+	'focus-offset': 2px,
+	'focus-style': solid
+);
+$focus: () !default;
+$resolved-focus: fn.resolve-map($_default-focus, $focus);
+
+/// Motion / transition tokens (automatically collapsed under prefers-reduced-motion).
+$_default-motion: (
+	'duration-fast': 100ms,
+	'duration-base': 150ms,
+	'duration-slow': 250ms,
+	'ease-standard': cubic-bezier(0.2, 0, 0, 1),
+	'ease-in': cubic-bezier(0.4, 0, 1, 1),
+	'ease-out': cubic-bezier(0, 0, 0.2, 1)
+);
+$motion: () !default;
+$resolved-motion: fn.resolve-map($_default-motion, $motion);
+
+/// Semantic z-index layers for overlays and chrome.
+$_default-z-index: (
+	'sticky': 100,
+	'header': 200,
+	'dropdown': 300,
+	'drawer': 400,
+	'dialog': 500,
+	'popover': 600,
+	'toast': 700,
+	'tooltip': 800
+);
+$z-index: () !default;
+$resolved-z-index: fn.resolve-map($_default-z-index, $z-index);
+
+/// Shared interactive control sizing & states (ensures height parity across buttons/inputs).
+$_default-controls: (
+	'control-height-sm': 28px,
+	'control-height-md': 36px,
+	'control-height-lg': 44px,
+	'control-padding-x-sm': fn.css-var($prefix, 'space-2'),
+	'control-padding-x-md': fn.css-var($prefix, 'space-3'),
+	'control-padding-x-lg': fn.css-var($prefix, 'space-4'),
+	'disabled-opacity': 0.5
+);
+$controls: () !default;
+$resolved-controls: fn.resolve-map($_default-controls, $controls);
+
+/// Responsive breakpoints.
+$_default-breakpoints: (
+	'sm': 576px,
+	'md': 768px,
+	'lg': 992px,
+	'xl': 1200px,
+	'xxl': 1400px
+);
+$breakpoints: () !default;
+$resolved-breakpoints: fn.resolve-map($_default-breakpoints, $breakpoints);
+
+/// Grid & container configuration.
+$_default-grid: (
+	'columns': 12,
+	'gutter-x': fn.css-var($prefix, 'space-4'),
+	'gutter-y': fn.css-var($prefix, 'space-4'),
+	'containers': (
+		'sm': 540px,
+		'md': 720px,
+		'lg': 960px,
+		'xl': 1140px,
+		'xxl': 1320px
+	)
+);
+$grid: () !default;
+$resolved-grid: fn.resolve-map($_default-grid, $grid);

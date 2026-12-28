@@ -1,57 +1,22 @@
 /* ==========================================================================
-   TEMPORARY OUTLINE LAYOUT ONLY — DELETE ONCE src/lib/scss/ IS BUILT
-   Minimal desktop structural wireframe so raw HTML elements stay unstyled
-   and it's obvious what Switchback UI's Sass & components still need to style.
+   TEMPORARY DOCS LAYOUT WIREFRAME — REMOVE AS SWITCHBACK COMPONENTS LAND
+   All design tokens, reset, themes, typography, focus rings, and utilities
+   now come directly from `src/lib/scss/index.scss`.
    ========================================================================== */
-
-:root {
-	color-scheme: light;
-	--s-brand: #22193e;
-	--s-accent: #da3c10;
-	--s-success: #237c13;
-	--s-info: #0e66aa;
-	--s-warning: #a3630a;
-	--s-danger: #ac0c1c;
-	--s-brand-on: #ffffff;
-	--s-accent-on: #ffffff;
-	--s-success-on: #ffffff;
-	--s-info-on: #ffffff;
-	--s-warning-on: #ffffff;
-	--s-danger-on: #ffffff;
-}
-
-:root[data-theme='dark'] {
-	color-scheme: dark;
-}
-
-* {
-	box-sizing: border-box;
-}
-
-body {
-	margin: 0;
-}
-
-.skip-link {
-	position: absolute;
-	inset-block-start: -100px;
-}
-
-.skip-link:focus {
-	position: static;
-}
 
 /* Header */
 .site-header {
-	border-block-end: 1px solid currentColor;
-	padding: 0.5rem 1rem;
+	border-block-end: var(--s-border-width) var(--s-border-style) var(--s-border-color);
+	background-color: var(--s-bg-subtle);
+	padding-block: var(--s-space-3);
+	padding-inline: var(--s-space-4);
 }
 
 .site-header-inner {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 0.75rem;
+	gap: var(--s-space-4);
 }
 
 .header-left,
@@ -59,100 +24,131 @@ body {
 .top-nav {
 	display: flex;
 	align-items: center;
-	gap: 0.75rem;
+	gap: var(--s-space-3);
 }
 
 .brand-link {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.4rem;
+	gap: var(--s-space-2);
+	color: var(--s-text);
+	font-weight: var(--s-font-weight-bold);
+	text-decoration: none;
 }
 
 .brand-logo {
 	inline-size: 1.5rem;
 	block-size: 1.15rem;
-	fill: currentColor;
+	fill: var(--s-brand);
 }
 
-/* 3-Column Desktop Docs Wireframe */
+[data-theme='dark'] .brand-logo {
+	fill: var(--s-accent);
+}
+
+/* 3-Column Desktop Docs Shell */
 .docs-shell {
 	display: grid;
 	grid-template-columns: 15rem minmax(0, 1fr) 13rem;
-	gap: 1.5rem;
-	padding: 1rem;
+	gap: var(--s-space-5);
+	padding: var(--s-space-4);
 }
 
 .docs-sidebar {
-	border-inline-end: 1px solid currentColor;
-	padding-inline-end: 1rem;
+	border-inline-end: var(--s-border-width) var(--s-border-style) var(--s-border-color);
+	padding-inline-end: var(--s-space-4);
 }
 
 .docs-toc {
-	border-inline-start: 1px solid currentColor;
-	padding-inline-start: 1rem;
+	border-inline-start: var(--s-border-width) var(--s-border-style) var(--s-border-color);
+	padding-inline-start: var(--s-space-4);
+}
+
+.nav-list,
+.toc-list {
+	list-style: none;
+	padding-inline-start: 0;
 }
 
 .landing-wrap {
 	max-inline-size: 64rem;
 	margin-inline: auto;
-	padding: 1.5rem 1rem;
+	padding-block: var(--s-space-6);
+	padding-inline: var(--s-space-4);
 }
 
 /* Minimal Structural Grids & Swatches */
 .palette-strip {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.5rem;
+	gap: var(--s-space-2);
+	margin-block-end: var(--s-space-5);
 }
 
 .swatch {
-	border: 1px solid currentColor;
-	min-inline-size: 8rem;
+	border: var(--s-border-width) var(--s-border-style) var(--s-border-color);
+	border-radius: var(--s-radius-md);
+	overflow: hidden;
+	min-inline-size: 8.5rem;
+	background-color: var(--s-bg-subtle);
 }
 
 .swatch-chip {
-	padding: 0.5rem;
+	padding: var(--s-space-3);
+	font-weight: var(--s-font-weight-bold);
 }
 
 .swatch-info {
-	padding: 0.25rem 0.5rem;
+	padding-block: var(--s-space-1);
+	padding-inline: var(--s-space-2);
 	display: flex;
 	justify-content: space-between;
-	gap: 0.5rem;
+	gap: var(--s-space-2);
+	font-family: var(--s-font-mono);
+	font-size: var(--s-font-size-xs);
+	color: var(--s-text-muted);
 }
 
 .card-grid {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 0.75rem;
+	gap: var(--s-space-3);
+	margin-block-end: var(--s-space-5);
 }
 
 .card {
-	border: 1px solid currentColor;
-	padding: 0.75rem;
+	border: var(--s-border-width) var(--s-border-style) var(--s-border-color);
+	border-radius: var(--s-radius-md);
+	padding: var(--s-space-3);
+	background-color: var(--s-bg-subtle);
 }
 
 .wireframe-box {
-	border: 1px dashed currentColor;
-	padding: 0.75rem;
+	border: var(--s-border-width) dashed var(--s-border-color-strong);
+	border-radius: var(--s-radius-md);
+	padding: var(--s-space-4);
+	margin-block-end: var(--s-space-4);
+	color: var(--s-text-muted);
 }
 
 .page-pager {
-	margin-block-start: 2rem;
-	padding-block-start: 1rem;
-	border-block-start: 1px solid currentColor;
+	margin-block-start: var(--s-space-6);
+	padding-block-start: var(--s-space-4);
+	border-block-start: var(--s-border-width) var(--s-border-style) var(--s-border-color);
 	display: flex;
 	justify-content: space-between;
-	gap: 1rem;
+	gap: var(--s-space-4);
 }
 
 .site-footer {
-	border-block-start: 1px solid currentColor;
-	padding: 0.75rem 1rem;
+	border-block-start: var(--s-border-width) var(--s-border-style) var(--s-border-color);
+	padding-block: var(--s-space-3);
+	padding-inline: var(--s-space-4);
+	font-size: var(--s-font-size-sm);
 }
 
 .site-footer-inner {
 	display: flex;
 	justify-content: space-between;
-	gap: 0.75rem;
+	gap: var(--s-space-4);
 }

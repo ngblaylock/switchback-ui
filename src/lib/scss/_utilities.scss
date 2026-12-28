@@ -1,0 +1,156 @@
+@use 'sass:map';
+@use 'config' as cfg;
+@use 'functions' as fn;
+@use 'mixins' as mx;
+
+$_surface-steps: (0, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900);
+
+@layer switchback.utilities {
+	// Semantic color utilities (Bootstrap 6-style fg-* / bg-* / fg-contrast-* split)
+	@each $role, $_ in cfg.$resolved-colors {
+		.bg-#{$role} {
+			background-color: fn.css-var(cfg.$prefix, $role);
+		}
+
+		.bg-#{$role}-subtle {
+			background-color: fn.css-var(cfg.$prefix, '#{$role}-subtle');
+		}
+
+		.fg-#{$role} {
+			color: fn.css-var(cfg.$prefix, $role);
+		}
+
+		.fg-contrast-#{$role} {
+			color: fn.css-var(cfg.$prefix, '#{$role}-on');
+		}
+
+		.border-#{$role} {
+			border-color: fn.css-var(cfg.$prefix, $role);
+		}
+	}
+
+	// Surface scale utilities
+	@each $step in $_surface-steps {
+		.bg-surface-#{$step} {
+			background-color: fn.css-var(cfg.$prefix, 'surface-#{$step}');
+		}
+
+		.fg-surface-#{$step} {
+			color: fn.css-var(cfg.$prefix, 'surface-#{$step}');
+		}
+	}
+
+	.fg-muted {
+		color: fn.css-var(cfg.$prefix, 'text-muted');
+	}
+
+	// Elevation utilities (0-4)
+	@for $level from 0 through 4 {
+		.elevation-#{$level} {
+			box-shadow: fn.css-var(cfg.$prefix, 'elevation-#{$level}');
+		}
+	}
+
+	// Logical spacing utilities (0-8)
+	@each $step, $_ in cfg.$resolved-spacers {
+		$val: fn.css-var(cfg.$prefix, 'space-#{$step}');
+
+		.p-#{$step} {
+			padding: $val;
+		}
+		.px-#{$step} {
+			padding-inline: $val;
+		}
+		.py-#{$step} {
+			padding-block: $val;
+		}
+		.pt-#{$step} {
+			padding-block-start: $val;
+		}
+		.pb-#{$step} {
+			padding-block-end: $val;
+		}
+		.ps-#{$step} {
+			padding-inline-start: $val;
+		}
+		.pe-#{$step} {
+			padding-inline-end: $val;
+		}
+
+		.m-#{$step} {
+			margin: $val;
+		}
+		.mx-#{$step} {
+			margin-inline: $val;
+		}
+		.my-#{$step} {
+			margin-block: $val;
+		}
+		.mt-#{$step} {
+			margin-block-start: $val;
+		}
+		.mb-#{$step} {
+			margin-block-end: $val;
+		}
+		.ms-#{$step} {
+			margin-inline-start: $val;
+		}
+		.me-#{$step} {
+			margin-inline-end: $val;
+		}
+
+		.gap-#{$step} {
+			gap: $val;
+		}
+	}
+
+	// Border-radius utilities
+	.rounded-0 {
+		border-radius: 0;
+	}
+
+	@each $name, $_ in cfg.$resolved-radii {
+		.rounded-#{$name} {
+			border-radius: fn.css-var(cfg.$prefix, 'radius-#{$name}');
+		}
+	}
+
+	// Helpers
+	.visually-hidden {
+		@include mx.visually-hidden;
+	}
+
+	.visually-hidden-focusable:not(:focus):not(:focus-within) {
+		@include mx.visually-hidden;
+	}
+
+	.stretched-link::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+
+	.vr {
+		display: inline-block;
+		align-self: stretch;
+		inline-size: fn.css-var(cfg.$prefix, 'border-width');
+		min-block-size: 1em;
+		background-color: fn.css-var(cfg.$prefix, 'border-color-strong');
+	}
+
+	.truncate {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	@for $lines from 2 through 4 {
+		.line-clamp-#{$lines} {
+			display: -webkit-box;
+			overflow: hidden;
+			-webkit-box-orient: vertical;
+			-webkit-line-clamp: $lines;
+		}
+	}
+}

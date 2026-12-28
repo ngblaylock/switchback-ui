@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import favicon from '#lib/assets/favicon.svg';
+	import '#lib/scss/index.scss';
 	import type { LayoutProps } from './$types';
 	import './styles/outline.css';
 
@@ -13,14 +14,8 @@
 	const isDocsRoute = $derived(page.url.pathname.startsWith('/docs'));
 
 	function applyTheme(mode: ThemeMode) {
-		if (typeof window === 'undefined') return;
-		const resolved =
-			mode === 'system'
-				? window.matchMedia('(prefers-color-scheme: dark)').matches
-					? 'dark'
-					: 'light'
-				: mode;
-		document.documentElement.dataset.theme = resolved;
+		if (typeof document === 'undefined') return;
+		document.documentElement.dataset.theme = mode;
 	}
 
 	function setTheme(mode: ThemeMode) {
@@ -37,15 +32,6 @@
 			themeMode = saved;
 		}
 		applyTheme(themeMode);
-
-		const mq = window.matchMedia('(prefers-color-scheme: dark)');
-		const onChange = () => {
-			if (themeMode === 'system') {
-				applyTheme('system');
-			}
-		};
-		mq.addEventListener('change', onChange);
-		return () => mq.removeEventListener('change', onChange);
 	});
 </script>
 
@@ -54,7 +40,7 @@
 	<title>Switchback UI — Webpage Outline</title>
 </svelte:head>
 
-<a href="#main-content" class="skip-link">Skip to content</a>
+<a href="#main-content" class="skip-link visually-hidden-focusable">Skip to content</a>
 
 <header class="site-header">
 	<div class="site-header-inner">
@@ -73,7 +59,7 @@
 				</svg>
 				<span>Switchback UI</span>
 			</a>
-			<span class="version-pill">v0.0.1 outline</span>
+			<span class="version-pill fg-muted">v0.0.1 outline</span>
 
 			<nav class="top-nav" aria-label="Primary">
 				<a
@@ -131,9 +117,9 @@
 
 {@render children()}
 
-<footer class="site-footer">
+<footer class="site-footer fg-muted">
 	<div class="site-footer-inner">
 		<span>Switchback UI — Svelte 5+ Component Library (Pre-release Outline)</span>
-		<span>100% Free Forever • WCAG 2.2 • Built with SvelteKit 3 &amp; Vanilla CSS</span>
+		<span>100% Free Forever • WCAG 2.2 • Built with SvelteKit 3 &amp; Sass</span>
 	</div>
 </footer>

@@ -1,0 +1,89 @@
+@use 'sass:color';
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:math';
+@use 'sass:meta';
+
+/// Deep-merges `$overrides` into `$defaults`.
+/// Setting any key's value to `null` removes that key from the resolved map.
+@function resolve-map($defaults, $overrides: ()) {
+	@if meta.type-of($defaults) != 'map' {
+		@return $defaults;
+	}
+	@if meta.type-of($overrides) != 'map' or list-empty($overrides) {
+		@return $defaults;
+	}
+
+	$result: $defaults;
+
+	@each $key, $value in $overrides {
+		@if $value == null {
+			$result: map.remove($result, $key);
+		} @else if
+			map.has-key($result, $key) and
+			meta.type-of(map.get($result, $key)) == 'map' and
+			meta.type-of($value) == 'map'
+		{
+			$result: map.set($result, $key, resolve-map(map.get($result, $key), $value));
+		} @else {
+			$result: map.set($result, $key, $value);
+		}
+	}
+
+	@return $result;
+}
+
+@function list-empty($value) {
+	@return meta.type-of($value) == 'list' and list.length($value) == 0;
+}
+
+/// Builds a prefixed CSS custom property name, e.g. `--s-brand`.
+@function var-name($prefix, $name) {
+	@return --#{$prefix}-#{$name};
+}
+
+/// Returns a `var(--<prefix>-<name>)` reference with an optional fallback.
+@function css-var($prefix, $name, $fallback: null) {
+	@if $fallback != null {
+		@return var(#{var-name($prefix, $name)}, #{$fallback});
+	}
+	@return var(#{var-name($prefix, $name)});
+}
+
+@function _linearize-channel($channel) {
+	@if $channel <= 0.03928 {
+		@return math.div($channel, 12.92);
+	}
+	@return math.pow(math.div($channel + 0.055, 1.055), 2.4);
+}
+
+/// Computes WCAG 2.x relative luminance for an sRGB Sass color.
+@function luminance($c) {
+	$r: _linearize-channel(math.div(color.channel($c, 'red', $space: rgb), 255));
+	$g: _linearize-channel(math.div(color.channel($c, 'green', $space: rgb), 255));
+	$b: _linearize-channel(math.div(color.channel($c, 'blue', $space: rgb), 255));
+
+	@return 0.2126 * $r + 0.7152 * $g + 0.0722 * $b;
+}
+
+/// Computes the WCAG 2.x contrast ratio between two Sass colors.
+@function contrast-ratio($c1, $c2) {
+	$l1: luminance($c1);
+	$l2: luminance($c2);
+	$lighter: math.max($l1, $l2);
+	$darker: math.min($l1, $l2);
+	@return math.div($lighter + 0.05, $darker + 0.05);
+}
+
+/// Picks whichever of `$light` or `$dark` achieves higher WCAG contrast on `$bg`.
+@function contrast-color($bg, $light: #ffffff, $dark: #060506) {
+	@if meta.type-of($bg) != 'color' {
+		@return $light;
+	}
+	$vs-light: contrast-ratio($bg, $light);
+	$vs-dark: contrast-ratio($bg, $dark);
+	@if $vs-light >= $vs-dark {
+		@return $light;
+	}
+	@return $dark;
+}
