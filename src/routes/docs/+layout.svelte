@@ -1,5 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state';
+  import { Col, Container, Row } from 'switchback-ui';
   import type { LayoutProps } from './$types';
   import { bottomDocGroups, componentGroups, getPager, topDocGroups } from './navigation';
   import { tocState } from './toc.svelte';
@@ -78,48 +79,52 @@
     {/each}
   </aside>
 
-  <main id="main-content" class="docs-main">
-    {@render children()}
+  <div class="docs-content">
+    <Container cap="xl" class="py-5">
+      <Row gap={5}>
+        <Col as="main" id="main-content" span={{ lg: 9 }}>
+          {@render children()}
 
-    {#if pager.prev || pager.next}
-      <nav class="page-pager" aria-label="Pagination">
-        {#if pager.prev}
-          <a href={pager.prev.href}>&larr; {pager.prev.label}</a>
-        {:else}
-          <span></span>
-        {/if}
-        {#if pager.next}
-          <a href={pager.next.href}>{pager.next.label} &rarr;</a>
-        {/if}
-      </nav>
-    {/if}
-  </main>
+          {#if pager.prev || pager.next}
+            <nav class="page-pager" aria-label="Pagination">
+              {#if pager.prev}
+                <a href={pager.prev.href}>&larr; {pager.prev.label}</a>
+              {:else}
+                <span></span>
+              {/if}
+              {#if pager.next}
+                <a href={pager.next.href}>{pager.next.label} &rarr;</a>
+              {/if}
+            </nav>
+          {/if}
+        </Col>
 
-  <aside class="docs-toc" aria-label="On this page">
-    <div class="toc-inner">
-      <h2 class="h6 text-uppercase mb-2">On this page</h2>
-      {#if tocState.items.length > 0}
-        <ul class="toc-list mb-0">
-          {#each tocState.items as item}
-            <li>
-              <a href={`#${item.id}`}>{item.label}</a>
-            </li>
-          {/each}
-        </ul>
-      {:else}
-        <p class="text-sm">No sections yet.</p>
-      {/if}
-    </div>
-  </aside>
+        <Col as="aside" span={{ lg: 3 }} aria-label="On this page">
+          <h2 class="h6 text-uppercase mb-2">On this page</h2>
+          {#if tocState.items.length > 0}
+            <ul class="toc-list mb-0">
+              {#each tocState.items as item}
+                <li>
+                  <a href={`#${item.id}`}>{item.label}</a>
+                </li>
+              {/each}
+            </ul>
+          {:else}
+            <p class="text-sm">No sections yet.</p>
+          {/if}
+        </Col>
+      </Row>
+    </Container>
+  </div>
 </div>
 
 <style>
-  .docs-main :global(:is(h1, h2, h3, h4, h5, h6) > a[href^='#']) {
+  .docs-content :global(main :is(h1, h2, h3, h4, h5, h6) > a[href^='#']) {
     color: inherit;
     text-decoration: none;
   }
 
-  .docs-main :global(:is(h1, h2, h3, h4, h5, h6) > a[href^='#']::after) {
+  .docs-content :global(main :is(h1, h2, h3, h4, h5, h6) > a[href^='#']::after) {
     content: '#';
     margin-inline-start: var(--s-spacer-2);
     font-size: 0.65em;
@@ -128,20 +133,20 @@
     transition: color var(--s-duration-fast) var(--s-ease-standard);
   }
 
-  .docs-main :global(:is(h1, h2, h3, h4, h5, h6) > a[href^='#']:hover::after),
-  .docs-main :global(:is(h1, h2, h3, h4, h5, h6) > a[href^='#']:focus-visible::after) {
+  .docs-content :global(main :is(h1, h2, h3, h4, h5, h6) > a[href^='#']:hover::after),
+  .docs-content :global(main :is(h1, h2, h3, h4, h5, h6) > a[href^='#']:focus-visible::after) {
     color: var(--s-link);
   }
 
-  .docs-main :global(.code-block-actions) {
+  .docs-content :global(main .code-block-actions) {
     inset-block-start: var(--s-spacer-2);
     inset-inline-end: var(--s-spacer-2);
     gap: var(--s-spacer-2);
     font-size: var(--s-font-size-xs);
   }
 
-  .docs-main :global(.code-block-copy),
-  .docs-main :global(.code-block-status) {
+  .docs-content :global(main .code-block-copy),
+  .docs-content :global(main .code-block-status) {
     padding-block: var(--s-spacer-1);
     padding-inline: var(--s-spacer-2);
     border-radius: var(--s-radius-sm);
@@ -150,7 +155,7 @@
     border-color: var(--s-code-block-border);
   }
 
-  .docs-main :global(.code-block-copy) {
+  .docs-content :global(main .code-block-copy) {
     font-weight: var(--s-font-weight-medium);
   }
 </style>

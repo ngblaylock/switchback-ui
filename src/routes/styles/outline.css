@@ -46,22 +46,19 @@
   fill: var(--s-accent);
 }
 
-/* 3-Column Desktop Docs Shell */
+/* Docs Shell (Left Sidebar + Switchback Container/Row/Col Content) */
 .docs-shell {
   display: grid;
-  grid-template-columns: 16rem minmax(0, 1fr) 13rem;
-  gap: var(--s-spacer-5);
-  padding: var(--s-spacer-4);
+  grid-template-columns: 16rem minmax(0, 1fr);
 }
 
 .docs-sidebar {
   border-inline-end: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-  padding-inline-end: var(--s-spacer-4);
+  padding: var(--s-spacer-4);
 }
 
-.docs-toc {
-  border-inline-start: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-  padding-inline-start: var(--s-spacer-4);
+.docs-content {
+  min-inline-size: 0;
 }
 
 .sidebar-list,
@@ -73,13 +70,6 @@
 .sidebar-component-list {
   padding-inline-start: var(--s-spacer-4);
   margin-block-end: var(--s-spacer-3);
-}
-
-.landing-wrap {
-  max-inline-size: 64rem;
-  margin-inline: auto;
-  padding-block: var(--s-spacer-6);
-  padding-inline: var(--s-spacer-4);
 }
 
 /* Minimal Swatch Strip & Wireframe Placeholders */

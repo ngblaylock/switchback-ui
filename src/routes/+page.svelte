@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Container } from 'switchback-ui';
   import { allComponents, bottomDocGroups, semanticColors, topDocGroups } from './docs/navigation';
 
   const totalComponents = allComponents.length;
@@ -35,7 +36,7 @@
   <title>Switchback UI — Svelte 5+ Component Library Outline</title>
 </svelte:head>
 
-<main id="main-content" class="landing-wrap">
+<Container as="main" id="main-content" cap="lg" class="py-6">
   <section class="mb-6" aria-labelledby="hero-title">
     <p class="text-xs text-uppercase mb-2">Svelte 5+ • TypeScript-First • WCAG 2.2</p>
     <h1 id="hero-title">A Sass-powered, full-app UI library built for Svelte 5.</h1>
@@ -99,4 +100,4 @@
       </ul>
     {/each}
   </section>
-</main>
+</Container>
