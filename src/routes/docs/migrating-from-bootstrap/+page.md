@@ -29,4 +29,4 @@ Key naming, styling, and component differences when moving from Bootstrap 5/6 to
 - `Modal` → `Dialog` (built on native `<dialog>`).
 - `Offcanvas` → `Drawer`.
 - Input groups → Form adornments (in-input icons, labels, and actions).
-- Floating labels → intentionally excluded in favor of permanent external labels (backed by NN/g usability research).
+- Floating labels → intentionally excluded in favor of permanent external labels (backed by [NN/g's "Placeholders in Form Fields Are Harmful"](https://www.nngroup.com/articles/form-design-placeholders/)).

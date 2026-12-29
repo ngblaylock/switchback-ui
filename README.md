@@ -62,4 +62,4 @@ npm run lint    # prettier --check .
 
 ## Contributing & Architecture Notes
 
-See [`NOTES.md`](NOTES.md) for the full design vision, color/surface token scales, component wishlist, and open architecture questions, and [`AGENTS.md`](AGENTS.md) for engineering guardrails.
+See the [project board](https://github.com/users/ngblaylock/projects/21) and `src/routes/docs/` for the roadmap, design vision, and component docs, and [`AGENTS.md`](AGENTS.md) for engineering guardrails.

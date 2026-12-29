@@ -2,7 +2,7 @@
 
 Project reference for AI agents developing **`switchback-ui`** — a Svelte 5+, TypeScript-first, Sass-powered UI component library with a Markdown-driven (`mdsvex`) SvelteKit 3 documentation site.
 
-> **Status:** Active `0.0.1` development (tracked in GitHub **Project #21** under the `v0.0.1` milestone, using parent tracking epics with one GitHub sub-issue per component). See [`NOTES.md`](NOTES.md) for the full design vision, component specs, and open architecture questions.
+> **Status:** Active `0.0.1` development (tracked in GitHub **Project #21** under the `v0.0.1` milestone, using parent tracking epics with one GitHub sub-issue per component). See the [project board](https://github.com/users/ngblaylock/projects/21) and `src/routes/docs/` for roadmap, design vision, and component specs.
 > **Consuming `switchback-ui`?** Read `llms.txt` (once published) instead.
 > **Working on styles?** Read [`.agents/skills/style-development/SKILL.md`](.agents/skills/style-development/SKILL.md) first.
 
@@ -17,7 +17,6 @@ Project reference for AI agents developing **`switchback-ui`** — a Svelte 5+, 
 
 | File                                          | Purpose                                                                                                 |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `NOTES.md`                                    | Source of truth for vision, component wishlist, color/surface hex scales, theming, and open items       |
 | `.agents/skills/style-development/SKILL.md`   | Authoritative styling rules (Baseline Widely Available CSS, `[data-theme]`, CSS vars first, `@layer`)   |
 | `src/lib/scss/index.scss`                     | Single public Sass entry point (`switchback-ui/scss`) forwarding `_config`, `_functions`, `_mixins`     |
 | `src/lib/scss/_config.scss`                   | Single `!default` configuration surface (`$prefix`, `$colors`, `$palette`, `$surface`, `$themes`, etc.) |
