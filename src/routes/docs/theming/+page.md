@@ -28,7 +28,7 @@ status: In Progress
 		{ name: 'blue', hex: '#0e66aa' },
 		{ name: 'indigo', hex: '#4338ca' },
 		{ name: 'violet', hex: '#6d28d9' },
-		{ name: 'pink', hex: '#be185d' },
+		{ name: 'pink', hex: '#a60c4c' },
 		{ name: 'slate', hex: '#475569' }
 	];
 </script>
@@ -199,16 +199,174 @@ Color utilities follow the `bg-*` / `fg-*` / `fg-contrast-*` split (keeping `tex
 
 Switchback UI's out-of-the-box tokens pass **WCAG AA (≥ 4.5:1)** across light and dark modes. When customizing colors, **Sass is recommended** so contrast foregrounds and brand-tinted surfaces stay in sync automatically. Whenever you customize colors, you are responsible for verifying WCAG contrast in your app.
 
-### Single-Entry-Point Sass (Recommended)
+### Default Sass Configuration (Full Reference)
 
-Overriding `brand` (or any semantic color) in Sass automatically computes its contrasting `--s-*-on` foreground, extracts `--s-surface-hue` from `brand`, and deep-merges partial map overrides:
+Passing these exact values into `@use 'switchback-ui/scss' with (...)` produces Switchback UI's default colors, surfaces, elevations, and `light` / `dark` themes. Partial maps are deep-merged with defaults, and setting any key to `null` excludes it:
+
+```scss
+@use 'switchback-ui/scss' as sb with (
+  // CSS custom property prefix (`--s-*`)
+  $prefix: 's',
+
+  // Primary role driving default surface tint hue, links, and focus rings
+  $brand-role: 'brand',
+
+  // Core semantic color roles (WCAG AA >= 4.5:1 against #ffffff)
+  $colors: (
+    'brand': #42395f,
+    'accent': #da3c10,
+    'success': #237c13,
+    'info': #0e66aa,
+    'warning': #a3630a,
+    'danger': #ac0c1c
+  ),
+
+  // Extended non-semantic data-viz palette (`--s-palette-*`)
+  $palette: (
+    'red': #ac0c1c,
+    'orange': #da3c10,
+    'amber': #a3630a,
+    'yellow': #b89c04,
+    'lime': #7ca705,
+    'green': #237c13,
+    'teal': #0f766e,
+    'cyan': #067a9b,
+    'blue': #0e66aa,
+    'indigo': #4338ca,
+    'violet': #6d28d9,
+    'pink': #a60c4c,
+    'slate': #475569
+  ),
+
+  // OKLCH surface tint controls
+  // Angle 0-360 (defaults to `null`, auto-extracted from `$brand-role` -> 293.9 for #42395f)
+  $surface-hue: 293.9,
+  // 0 = pure neutral grayscale, 1 = subtle tint, > 1 = richer tint
+  // (defaults to `null`, resolving to 1, or 0 if `$brand-role` is grayscale/removed)
+  $surface-tint: 1,
+
+  // Surface stops (auto-generated in OKLCH from `$surface-hue` & `$surface-tint`;
+  // pass explicit hex/color values here to lock individual stops)
+  $surface: (
+    'light': (
+      'base': #ffffff,
+      100: #f8f8fc,
+      200: #edecf4,
+      300: #dcdbe5,
+      400: #c0bdcb,
+      500: #9491a1,
+      600: #615e6e,
+      700: #3f3c49,
+      800: #222029,
+      900: #0d0c12
+    ),
+    'dark': (
+      'base': #0d0c12,
+      100: #15141c,
+      200: #201e28,
+      300: #2f2d3a,
+      400: #474453,
+      500: #6e6b7a,
+      600: #9c99a6,
+      700: #c1bfca,
+      800: #e0dee6,
+      900: #f8f8fc
+    )
+  ),
+
+  // Material-inspired elevation shadows (0-4)
+  $elevation: (
+    'light': (
+      0: none,
+      1: (
+        0 1px 2px rgb(6 5 6 / 0.06),
+        0 1px 3px rgb(6 5 6 / 0.08)
+      ),
+      2: (
+        0 3px 6px rgb(6 5 6 / 0.08),
+        0 2px 4px rgb(6 5 6 / 0.06)
+      ),
+      3: (
+        0 8px 16px rgb(6 5 6 / 0.1),
+        0 3px 6px rgb(6 5 6 / 0.06)
+      ),
+      4: (
+        0 16px 32px rgb(6 5 6 / 0.14),
+        0 6px 12px rgb(6 5 6 / 0.08)
+      )
+    ),
+    'dark': (
+      0: none,
+      1: (
+        0 1px 2px rgb(0 0 0 / 0.35),
+        0 0 0 1px rgb(255 255 255 / 0.04)
+      ),
+      2: (
+        0 4px 10px rgb(0 0 0 / 0.45),
+        0 0 0 1px rgb(255 255 255 / 0.06)
+      ),
+      3: (
+        0 10px 22px rgb(0 0 0 / 0.55),
+        0 0 0 1px rgb(255 255 255 / 0.08)
+      ),
+      4: (
+        0 18px 38px rgb(0 0 0 / 0.65),
+        0 0 0 1px rgb(255 255 255 / 0.1)
+      )
+    )
+  ),
+
+  // Built-in light & dark theme definitions (add custom `[data-theme="..."]` keys here too)
+  $themes: (
+    'light': (
+      'color-scheme': light,
+      'semantic-text-step': 700,
+      'tokens': (
+        'bg': var(--s-surface),
+        'bg-subtle': var(--s-surface-100),
+        'bg-muted': var(--s-surface-200),
+        'border-color': var(--s-surface-300),
+        'border-color-strong': var(--s-surface-400),
+        'text': var(--s-surface-900),
+        'text-muted': var(--s-surface-600),
+        'link': var(--s-brand-600, #0e66aa),
+        'focus-color': var(--s-brand-600, #0e66aa),
+        'mark-bg': var(--s-warning-subtle),
+        'subtle-mix': 12%,
+        'subtle-border-mix': 30%
+      )
+    ),
+    'dark': (
+      'color-scheme': dark,
+      'semantic-text-step': 300,
+      'tokens': (
+        'bg': var(--s-surface),
+        'bg-subtle': var(--s-surface-100),
+        'bg-muted': var(--s-surface-200),
+        'border-color': var(--s-surface-300),
+        'border-color-strong': var(--s-surface-400),
+        'text': var(--s-surface-900),
+        'text-muted': var(--s-surface-600),
+        'link': var(--s-brand-200, #a7c2e2),
+        'focus-color': var(--s-brand-200, #a7c2e2),
+        'mark-bg': var(--s-warning-subtle),
+        'subtle-mix': 20%,
+        'subtle-border-mix': 40%
+      )
+    )
+  )
+);
+```
+
+### Adding a Custom Theme in Sass
+
+Because maps deep-merge, you only need to pass the values you want to change or add:
 
 ```scss
 @use 'switchback-ui/scss' as sb with (
   $colors: (
     'brand': #1e3a8a
   ),
-  // 0 = pure neutral grayscale, 1 = subtle brand tint (default), > 1 = richer tint
   $surface-tint: 1,
   $themes: (
     'high-contrast': (
@@ -216,9 +374,12 @@ Overriding `brand` (or any semantic color) in Sass automatically computes its co
       'semantic-text-step': 200,
       'tokens': (
         'bg': #000000,
+        'bg-subtle': #111111,
+        'bg-muted': #1f1f1f,
         'text': #ffffff,
         'text-muted': #e5e5e5,
         'border-color': #ffffff,
+        'border-color-strong': #ffffff,
         'link': #ffd60a
       )
     )
@@ -226,24 +387,55 @@ Overriding `brand` (or any semantic color) in Sass automatically computes its co
 );
 ```
 
-### Plain CSS (No Sass Required)
+### Plain CSS Defaults & Overrides (No Sass Required)
 
-Because `100`–`900` shades and subtle/border tokens use `color-mix(in oklch, ...)` and surfaces use `oklch()`, you can also customize colors directly at runtime in CSS:
+Because `100`–`900` shades and subtle/border tokens use `color-mix(in oklch, ...)` and surfaces use `oklch()`, you can inspect or override the exact default CSS custom properties directly at runtime:
 
 ```css
-:root {
-  --s-brand: #1e3a8a;
+/* Default root & light theme tokens */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --s-brand: #42395f;
   --s-brand-on: #ffffff;
-  --s-surface-hue: 265.5;
+  --s-accent: #da3c10;
+  --s-accent-on: #ffffff;
+  --s-success: #237c13;
+  --s-success-on: #ffffff;
+  --s-info: #0e66aa;
+  --s-info-on: #ffffff;
+  --s-warning: #a3630a;
+  --s-warning-on: #ffffff;
+  --s-danger: #ac0c1c;
+  --s-danger-on: #ffffff;
+
+  --s-surface-hue: 293.9;
   --s-surface-tint: 1; /* set to 0 for pure neutral grayscale */
+
+  --s-bg: var(--s-surface);
+  --s-bg-subtle: var(--s-surface-100);
+  --s-bg-muted: var(--s-surface-200);
+  --s-border-color: var(--s-surface-300);
+  --s-border-color-strong: var(--s-surface-400);
+  --s-text: var(--s-surface-900);
+  --s-text-muted: var(--s-surface-600);
+  --s-link: var(--s-brand-600);
+  --s-focus-color: var(--s-brand-600);
+  --s-mark-bg: var(--s-warning-subtle);
+  --s-subtle-mix: 12%;
+  --s-subtle-border-mix: 30%;
 }
 
+/* Custom theme override example */
 [data-theme='high-contrast'] {
   color-scheme: dark;
   --s-bg: #000000;
+  --s-bg-subtle: #111111;
+  --s-bg-muted: #1f1f1f;
   --s-text: #ffffff;
   --s-text-muted: #e5e5e5;
   --s-border-color: #ffffff;
+  --s-border-color-strong: #ffffff;
   --s-link: #ffd60a;
 }
 ```
@@ -322,8 +514,11 @@ Tracked in [Issue #74](https://github.com/ngblaylock/switchback-ui/issues/74): a
 	.theme-demo[data-theme='high-contrast-demo'] {
 		color-scheme: dark;
 		--s-bg: #000000;
+		--s-bg-subtle: #111111;
+		--s-bg-muted: #1f1f1f;
 		--s-text: #ffffff;
 		--s-text-muted: #e5e5e5;
+		--s-border-color: #ffffff;
 		--s-border-color-strong: #ffffff;
 		--s-link: #ffd60a;
 		--s-brand: #ffd60a;

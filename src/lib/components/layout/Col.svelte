@@ -3,13 +3,13 @@
   import { prefixBreakpoint, resolveResponsive } from './utils.js';
 
   let {
-    span,
+    as = 'div',
+    children,
+    class: className,
     offset,
     order,
-    as = 'div',
     ref = $bindable(null),
-    class: className,
-    children,
+    span,
     ...rest
   }: ColProps = $props();
 

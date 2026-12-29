@@ -162,4 +162,5 @@ Working planning notes for unimplemented features, component specs, and open arc
 - [ ] Decide **RTL & internationalization implementation depth**: default to LTR and `en-US` with Vite config support for locale/RTL, and determine how far to take RTL component mirroring/QA in MVP vs. later releases.
 - [ ] Investigate **Badge vs. Chip**: clarify exact API, interactivity, and whether they should share or diverge in styling.
 - [ ] Decide on **public Svelte 5 store naming conventions** (e.g., `toaster` / `toasterStore` / `themeStore` vs. `$`-suffixed names) so exported stores follow clean community conventions.
+- [ ] Add a **Privacy Policy** page to the documentation site and link it from the footer ([Issue #77](https://github.com/ngblaylock/switchback-ui/issues/77)).
 - [ ] Draft the full **component list** and split it into **MVP (v1 baseline)** vs. **later releases**.

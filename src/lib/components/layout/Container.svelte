@@ -2,12 +2,12 @@
   import type { ContainerProps } from '../../types/layout.js';
 
   let {
-    fluid = false,
-    cap,
     as = 'div',
-    ref = $bindable(null),
-    class: className,
+    cap,
     children,
+    class: className,
+    fluid = false,
+    ref = $bindable(null),
     ...rest
   }: ContainerProps = $props();
 

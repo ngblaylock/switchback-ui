@@ -50,15 +50,20 @@ export type LayoutElementTag = keyof HTMLElementTagNameMap;
 interface BaseLayoutProps extends Omit<HTMLAttributes<HTMLElement>, 'class' | 'children'> {
   /** HTML element tag to render (defaults to `'div'`). */
   as?: LayoutElementTag;
-  /** Bindable reference to the rendered DOM element. */
-  ref?: HTMLElement | null;
-  /** Additional CSS classes merged after Switchback layout classes. */
-  class?: ClassValue;
   /** Child content snippet. */
   children?: Snippet;
+  /** Additional CSS classes merged after Switchback layout classes. */
+  class?: ClassValue;
+  /** Bindable reference to the rendered DOM element. */
+  ref?: HTMLElement | null;
 }
 
 export interface ContainerProps extends BaseLayoutProps {
+  /**
+   * Caps the container's maximum width at the given breakpoint (`.container-cap-<bp>`),
+   * preventing it from growing wider on larger viewports.
+   */
+  cap?: Breakpoint;
   /**
    * Controls container fluidity:
    * - `false` (default): stepped max-width across breakpoints (`.container`)
@@ -66,11 +71,6 @@ export interface ContainerProps extends BaseLayoutProps {
    * - `Breakpoint` (e.g. `'md'`): fluid below that breakpoint, then stepped (`.md:container`)
    */
   fluid?: boolean | Breakpoint;
-  /**
-   * Caps the container's maximum width at the given breakpoint (`.container-cap-<bp>`),
-   * preventing it from growing wider on larger viewports.
-   */
-  cap?: Breakpoint;
 }
 
 export interface RowProps extends BaseLayoutProps {
@@ -88,14 +88,14 @@ export interface RowProps extends BaseLayoutProps {
 }
 
 export interface ColProps extends BaseLayoutProps {
+  /** Offsets the column from inline-start by `0`–`11` tracks (`.offset-*` / `.{bp}:offset-*`). */
+  offset?: ColOffsetValue | Responsive<ColOffsetValue>;
+  /** Controls visual flex order (`'first'`, `'last'`, or `0`–`5`; `.order-*` / `.{bp}:order-*`). */
+  order?: ColOrderValue | Responsive<ColOrderValue>;
   /**
    * Column track span out of 12, `'auto'` (content width), or `'fill'` (equal flexible width).
    * Accepts a single value or responsive breakpoint map (e.g. `{ md: 6, xl: 4 }`).
    * Omit for a default equal-width `.col`.
    */
   span?: ColSpanValue | Responsive<ColSpanValue>;
-  /** Offsets the column from inline-start by `0`–`11` tracks (`.offset-*` / `.{bp}:offset-*`). */
-  offset?: ColOffsetValue | Responsive<ColOffsetValue>;
-  /** Controls visual flex order (`'first'`, `'last'`, or `0`–`5`; `.order-*` / `.{bp}:order-*`). */
-  order?: ColOrderValue | Responsive<ColOrderValue>;
 }

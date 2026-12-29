@@ -43,19 +43,19 @@ import { Container } from 'switchback-ui';
 
 | Prop       | Type                          | Default     | Description                                                                                                    |
 | :--------- | :---------------------------- | :---------- | :------------------------------------------------------------------------------------------------------------- |
-| `fluid`    | `boolean \| Breakpoint`       | `false`     | `true` emits `.container-fluid`; a breakpoint (e.g. `'md'`) emits `.md:container`; `false` emits `.container`. |
-| `cap`      | `Breakpoint`                  | `undefined` | Emits `.container-cap-<bp>` to cap `max-inline-size` at that breakpoint's container width.                     |
 | `as`       | `keyof HTMLElementTagNameMap` | `'div'`     | HTML tag rendered for the container (e.g. `'main'`, `'section'`, `'header'`).                                  |
-| `ref`      | `HTMLElement \| null`         | `null`      | `$bindable` DOM element reference.                                                                             |
-| `class`    | `ClassValue`                  | `undefined` | Additional CSS classes merged after Switchback's container classes.                                            |
+| `cap`      | `Breakpoint`                  | `undefined` | Emits `.container-cap-<bp>` to cap `max-inline-size` at that breakpoint's container width.                     |
 | `children` | `Snippet`                     | `undefined` | Container contents.                                                                                            |
+| `class`    | `ClassValue`                  | `undefined` | Additional CSS classes merged after Switchback's container classes.                                            |
+| `fluid`    | `boolean \| Breakpoint`       | `false`     | `true` emits `.container-fluid`; a breakpoint (e.g. `'md'`) emits `.md:container`; `false` emits `.container`. |
+| `ref`      | `HTMLElement \| null`         | `null`      | `$bindable` DOM element reference.                                                                             |
 | `...rest`  | `HTMLAttributes<HTMLElement>` | —           | Forwarded to the root element.                                                                                 |
 
 ### CSS Custom Properties
 
 | Token                                    | Default                         | Purpose                                                                           |
 | :--------------------------------------- | :------------------------------ | :-------------------------------------------------------------------------------- |
-| `--s-container-padding-x`                | `var(--s-spacer-4)` (`16px`)    | Inline padding applied to all containers.                                         |
-| `--s-container-sm` – `--s-container-xxl` | `540px` – `1440px`              | Breakpoint container max-widths (shared by stepped tiers and `.container-cap-*`). |
-| `--s-container-size`                     | `100%` (stepped per breakpoint) | Active container width resolved by breakpoint rules.                              |
 | `--s-container-cap`                      | `100%`                          | Active upper-bound cap set by `.container-cap-<bp>`.                              |
+| `--s-container-padding-x`                | `var(--s-spacer-4)` (`16px`)    | Inline padding applied to all containers.                                         |
+| `--s-container-size`                     | `100%` (stepped per breakpoint) | Active container width resolved by breakpoint rules.                              |
+| `--s-container-sm` – `--s-container-xxl` | `540px` – `1440px`              | Breakpoint container max-widths (shared by stepped tiers and `.container-cap-*`). |

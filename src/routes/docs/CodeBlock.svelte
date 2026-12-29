@@ -3,14 +3,14 @@
   import { highlightCode } from './shiki';
 
   interface Props {
+    class?: ClassValue;
     code: string;
-    lang?: string;
     copyable?: boolean;
     flush?: boolean;
-    class?: ClassValue;
+    lang?: string;
   }
 
-  let { code, lang = 'svelte', copyable = true, flush = false, class: className }: Props = $props();
+  let { class: className, code, copyable = true, flush = false, lang = 'svelte' }: Props = $props();
 
   const trimmed = $derived(code.trim());
   let highlightedHtml = $state<string | null>(null);

@@ -3,14 +3,14 @@
   import { prefixBreakpoint, resolveResponsive } from './utils.js';
 
   let {
+    as = 'div',
+    children,
+    class: className,
     cols,
     gap,
     gapX,
     gapY,
-    as = 'div',
     ref = $bindable(null),
-    class: className,
-    children,
     ...rest
   }: RowProps = $props();
 

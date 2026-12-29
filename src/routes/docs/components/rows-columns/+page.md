@@ -53,27 +53,27 @@ Each `.row` resets `--s-gap-x` back to `var(--s-grid-gap-x)` so an outer `gap={6
 
 | Prop       | Type                                       | Default     | Description                                                                                          |
 | :--------- | :----------------------------------------- | :---------- | :--------------------------------------------------------------------------------------------------- |
+| `as`       | `keyof HTMLElementTagNameMap`              | `'div'`     | HTML tag rendered for the row.                                                                       |
+| `children` | `Snippet`                                  | `undefined` | Row children (typically `<Col>` components).                                                         |
+| `class`    | `ClassValue`                               | `undefined` | Additional CSS classes merged after `.row` and modifier classes.                                     |
 | `cols`     | `RowColsValue \| Responsive<RowColsValue>` | `undefined` | Forces equal-width child columns (`1`–`6` or `'auto'`), emitting `.row-cols-*` / `.{bp}:row-cols-*`. |
 | `gap`      | `GapValue \| Responsive<GapValue>`         | `undefined` | Sets both `column-gap` and `row-gap` (`0`–`8`), emitting `.gap-*` / `.{bp}:gap-*`.                   |
 | `gapX`     | `GapValue \| Responsive<GapValue>`         | `undefined` | Sets horizontal `column-gap` (`0`–`8`), emitting `.gap-x-*` / `.{bp}:gap-x-*`.                       |
 | `gapY`     | `GapValue \| Responsive<GapValue>`         | `undefined` | Sets vertical `row-gap` (`0`–`8`), emitting `.gap-y-*` / `.{bp}:gap-y-*`.                            |
-| `as`       | `keyof HTMLElementTagNameMap`              | `'div'`     | HTML tag rendered for the row.                                                                       |
 | `ref`      | `HTMLElement \| null`                      | `null`      | `$bindable` DOM element reference.                                                                   |
-| `class`    | `ClassValue`                               | `undefined` | Additional CSS classes merged after `.row` and modifier classes.                                     |
-| `children` | `Snippet`                                  | `undefined` | Row children (typically `<Col>` components).                                                         |
 | `...rest`  | `HTMLAttributes<HTMLElement>`              | —           | Forwarded to the root element.                                                                       |
 
 ### `Col` Props
 
 | Prop       | Type                                           | Default     | Description                                                                                                       |
 | :--------- | :--------------------------------------------- | :---------- | :---------------------------------------------------------------------------------------------------------------- |
-| `span`     | `ColSpanValue \| Responsive<ColSpanValue>`     | `undefined` | Track width `1`–`12`, `'auto'` (content width), or `'fill'` (`.col` / `.{bp}:col`). Omitting `span` emits `.col`. |
+| `as`       | `keyof HTMLElementTagNameMap`                  | `'div'`     | HTML tag rendered for the column.                                                                                 |
+| `children` | `Snippet`                                      | `undefined` | Column content.                                                                                                   |
+| `class`    | `ClassValue`                                   | `undefined` | Additional CSS classes merged after column classes.                                                               |
 | `offset`   | `ColOffsetValue \| Responsive<ColOffsetValue>` | `undefined` | Shifts inline-start margin by `0`–`11` tracks (`.offset-*` / `.{bp}:offset-*`).                                   |
 | `order`    | `ColOrderValue \| Responsive<ColOrderValue>`   | `undefined` | Flex order (`'first'`, `'last'`, or `0`–`5`; `.order-*` / `.{bp}:order-*`).                                       |
-| `as`       | `keyof HTMLElementTagNameMap`                  | `'div'`     | HTML tag rendered for the column.                                                                                 |
 | `ref`      | `HTMLElement \| null`                          | `null`      | `$bindable` DOM element reference.                                                                                |
-| `class`    | `ClassValue`                                   | `undefined` | Additional CSS classes merged after column classes.                                                               |
-| `children` | `Snippet`                                      | `undefined` | Column content.                                                                                                   |
+| `span`     | `ColSpanValue \| Responsive<ColSpanValue>`     | `undefined` | Track width `1`–`12`, `'auto'` (content width), or `'fill'` (`.col` / `.{bp}:col`). Omitting `span` emits `.col`. |
 | `...rest`  | `HTMLAttributes<HTMLElement>`                  | —           | Forwarded to the root element.                                                                                    |
 
 ### Responsive Class Patterns
@@ -93,7 +93,7 @@ Each `.row` resets `--s-gap-x` back to `var(--s-grid-gap-x)` so an outer `gap={6
 
 | Token              | Default                      | Purpose                                                                                                      |
 | :----------------- | :--------------------------- | :----------------------------------------------------------------------------------------------------------- |
+| `--s-gap-x`        | `var(--s-grid-gap-x)`        | Row-scoped active horizontal gap consumed by child `.col-*`, `.offset-*`, and `.row-cols-*` `calc()` widths. |
 | `--s-grid-columns` | `12`                         | Total track count (`$grid.columns`).                                                                         |
 | `--s-grid-gap-x`   | `var(--s-spacer-4)` (`16px`) | Global default horizontal column gap for `.row`.                                                             |
 | `--s-grid-gap-y`   | `0px`                        | Global default vertical row gap between wrapped lines.                                                       |
-| `--s-gap-x`        | `var(--s-grid-gap-x)`        | Row-scoped active horizontal gap consumed by child `.col-*`, `.offset-*`, and `.row-cols-*` `calc()` widths. |
