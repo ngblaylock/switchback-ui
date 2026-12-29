@@ -24,6 +24,19 @@ Most mainstream Svelte 5 libraries either require Tailwind CSS or ship unstyled 
 - PrimeVue-inspired data-aware inputs and full-app components.
 - Minimal runtime dependencies; optional heavy peers isolated to dedicated subpaths.
 
+## Inspired by Bootstrap—and where it fell short
+
+Switchback UI started during the Bootstrap 5 → 6 transition and keeps what makes Bootstrap great: a low barrier to entry, a practical balance of utility classes and ready-to-use components, and an approachable Sass/CSS architecture. At the same time, building real Svelte web apps on top of Bootstrap surfaced persistent friction:
+
+- **Svelte integration friction:** Bootstrap's vanilla JavaScript doesn't integrate cleanly with Svelte reactivity out of the box, and wrapping it with separate bridge and extension packages feels bolted on compared to a single cohesive Svelte 5 library.
+- **Missing full-app components:** Bootstrap covers marketing layouts and basic controls well, but lacks richer application building blocks like a structured `DataTable`, searchable `Select` / `Combobox`, `TreeView`, and locale-aware temporal and currency inputs.
+- **Outdated Sass & slow upstream cadence:** Bootstrap 5.3's legacy Sass held back modern `@use` / `@forward` workflows for years, and depending on an upstream release schedule leaves you waiting on fixes and modern standards.
+- **Dark mode & theming ergonomics:** Rather than bolting dark mode on later, Switchback UI makes `[data-theme="..."]`, flipping `surface` scales, and WCAG 2.2 contrast foundational from day one.
+
+## Made by Humans and AI, for Humans and AI
+
+Switchback UI is built in close collaboration with AI—not blindly vibe-coded. Every architecture choice, accessibility rule, and API surface is reviewed by a human maintainer, while the output is engineered to serve both audiences equally well: readable docs and predictable patterns for human developers, alongside strict TypeScript types and a package-level `llms.txt` for AI assistants.
+
 ## 100% free & focused scope
 
 Every component is free forever with no paywalled "Pro" tier, while keeping scope focused by excluding domain widgets like Maps and Charts.

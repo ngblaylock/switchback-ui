@@ -28,11 +28,11 @@ Or configure defaults at build time through the single Sass entry point (`@use` 
 
 ```scss
 @use 'switchback-ui/scss' as sb with (
-	$prefix: 's',
-	$colors: (
-		'brand': #1e3a8a
-	),
-	$surface: 'neutral'
+  $prefix: 's',
+  $colors: (
+    'brand': #1e3a8a
+  ),
+  $surface-tint: 1 // 0 = neutral grayscale, 1 = subtle brand tint
 );
 ```
 

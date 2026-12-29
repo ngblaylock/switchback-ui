@@ -19,7 +19,7 @@ status: In Progress
 		{ token: '--s-font-size-xs', defaultVal: '0.75rem', usage: '.text-xs, kbd' },
 		{ token: '--s-font-size-sm', defaultVal: '0.875rem', usage: '.text-sm, small, pre code' },
 		{ token: '--s-font-size-base', defaultVal: '1rem', usage: 'html, body, .text-base' },
-		{ token: '--s-font-size-lg', defaultVal: '1.125rem', usage: '.text-lg intro/large body copy' },
+		{ token: '--s-font-size-lg', defaultVal: '1.125rem', usage: '.text-lg' },
 		{
 			token: '--s-font-size-h1 .. h6',
 			defaultVal: '2.25rem → 0.875rem',
@@ -32,7 +32,7 @@ status: In Progress
 
 # Typography
 
-<p class="text-lg fg-muted">
+<p>
 	Switchback UI resets browser typography defaults to a flat baseline in <code>_reset.scss</code>,
 	then layers token-driven semantic defaults in <code>_typography.scss</code>.
 </p>
@@ -52,16 +52,12 @@ Semantic `<h1>`–`<h6>` elements work out of the box. When visual size needs to
 
 ## Body & Scale
 
-<p class="text-lg fg-muted">
-	Large intro paragraphs use <code>.text-lg</code> (optionally paired with <code>.fg-muted</code>).
-</p>
-
 <p>
 	Standard body copy uses the native system font stack (<code>--s-font-sans</code>) at
 	<code>1rem</code> with a <code>1.5</code> line height.
 </p>
 
-<p class="text-sm fg-muted">
+<p class="text-sm">
 	Smaller supporting text uses <code>.text-sm</code> (<code>0.875rem</code>) or <code>.text-xs</code> (<code>0.75rem</code>).
 </p>
 
@@ -111,8 +107,8 @@ Inline code uses `--s-font-mono`, and keyboard shortcuts use <kbd>Cmd</kbd> + <k
 
 ```css
 :root {
-	--s-font-sans: 'Inter', system-ui, sans-serif;
-	--s-font-size-h1: 2.5rem;
+  --s-font-sans: 'Inter', system-ui, sans-serif;
+  --s-font-size-h1: 2.5rem;
 }
 ```
 
@@ -129,7 +125,7 @@ Inline code uses `--s-font-mono`, and keyboard shortcuts use <kbd>Cmd</kbd> + <k
 	<span class="fw-semibold">.fw-semibold</span> ·
 	<span class="fw-bold">.fw-bold</span>
 </p>
-<p class="text-uppercase text-xs fg-muted"><code>.text-uppercase .text-xs</code> — Eyebrow label</p>
+<p class="text-uppercase text-xs"><code>.text-uppercase .text-xs</code> — Eyebrow label</p>
 <p class="truncate" style="max-inline-size: 28rem;">
 	<code>.truncate</code> — Long single-line text truncates cleanly with an ellipsis when constrained.
 </p>
@@ -148,7 +144,7 @@ Inline code uses `--s-font-mono`, and keyboard shortcuts use <kbd>Cmd</kbd> + <k
 		{#each typographyTokens as row}
 			<tr>
 				<td class="pe-4 py-1"><code>{row.token}</code></td>
-				<td class="pe-4 py-1 fg-muted">{row.defaultVal}</td>
+				<td class="pe-4 py-1">{row.defaultVal}</td>
 				<td class="py-1">{row.usage}</td>
 			</tr>
 		{/each}

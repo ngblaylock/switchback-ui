@@ -1,68 +1,15 @@
-# Switchback UI — Vision & Design Notes
+# Switchback UI — Remaining Planning Notes & Open Items
 
-Working notes and highlights for **Switchback UI**, a Svelte UI component library.
+Working planning notes for unimplemented features, component specs, and open architecture questions. Implemented foundations live directly in the codebase (`src/lib/scss/`, `AGENTS.md`, `.agents/skills/style-development/SKILL.md`, and `src/routes/docs/`).
 
-## Core Concept
+## Theming, Config & Vite Plugin (Remaining)
 
-- **Target framework:** **Svelte 5+ only (minimum Svelte 5)** — purpose-built specifically for Svelte using modern Svelte 5 idioms (runes, snippets), with no requirement to support Vue, 11ty, or vanilla JS.
-- **TypeScript-heavy / TypeScript-first:** Built with strong TypeScript support throughout, including type-safe theme customization.
-- **No SvelteKit requirement:** Although primarily developed/used alongside **SvelteKit 3**, the library itself must work in any Svelte 5 app without requiring SvelteKit as a dependency.
-- **Design inspirations:** A blend of ideas from:
-  - **Bootstrap** (primary structural/styling influence, Sass model, easy entry point)
-  - **Tailwind CSS** (selectively: utility class ergonomics & dark mode patterns)
-  - **PrimeVue** (purpose-built for full web application development—rich, strongly-typed inputs and app-focused components that Bootstrap lacks)
-  - **Vuetify** (virtualization patterns for searchable selects and data tables)
-
-## What to Keep from Bootstrap
-
-- **Low barrier to entry:** Easy to pick up and get productive quickly.
-- **Balanced utility + component model:** Provides useful utility classes alongside specific, ready-to-use components you can drop straight into an app.
-
-## Pain Points & Motivation
-
-- **Full ownership & release control:** Primary goal is having full control over when things are released and how things are updated, avoiding the bottleneck of relying on Bootstrap's upstream release schedule and maintenance decisions.
-- **Bootstrap + Svelte friction:** Using vanilla Bootstrap in Svelte web applications requires importing Bootstrap's vanilla JS, which does not always integrate cleanly out of the box with Svelte.
-- **Prior experience (`@winkintel/bootstrap-svelte`):** Helpful for bridging Bootstrap with Svelte, but Bootstrap itself lacks many richer components needed when building full web applications.
-- **Outdated Sass in Bootstrap 5.3:** Bootstrap's Sass codebase hasn't kept up with current Sass standards, blocking the use of modern Sass standards for roughly two years.
-
-## Styling & Sass Direction
-
-- **Bootstrap-style Sass architecture:** Likes how Bootstrap handles Sass overall.
-- **Bootstrap 6 reference:** Interested in checking what **Bootstrap 6** is doing with Sass to see how they solve prior Sass pain points.
-- **Familiar yet modern:** Keep things reasonably familiar to **Bootstrap 5** while staying up to date with modern Sass standards and what's coming next.
-- **Utilities + real components (not utility-only):** Likes how **Tailwind** handles utility classes, but does **not** want a utility-only framework—utilities alone don't solve heavy JavaScript/interactive component logic.
-- **CSS reset + opinionated base typography:** Start with a CSS reset/reboot baseline to normalize browser defaults, while providing sensible, opinionated default typography on semantic HTML elements (e.g., `<h1>` should look like a heading out of the box without needing extra classes).
-- **System font stack by default (zero font bloat):** Default to a native system font stack (like Bootstrap) to avoid shipping extra font bloat out of the box, while making it easy for developers to plug in custom fonts from external providers (e.g., Adobe Fonts, Google Fonts, or self-hosted fonts).
-- **Web-platform / HTML-native standards:** Stay close to native web behavior rather than reinventing non-native UI patterns—for example, use native CSS `outline` for focus styling instead of custom `box-shadow` focus rings like Bootstrap.
-
-## Theming, Customizability & Dark Mode
-
-- **Highly themeable, customizable & extensible (hybrid UI library):** Easy to plug directly into an app with sensible defaults, while remaining flexible enough to customize heavily and build custom design systems or components on top of it.
 - **Configurable, type-safe theme variants & Vite plugin:** Developers should be able to **add, replace, and exclude** contextual/theme colors, grid breakpoints, spacers, grid columns, and variant options (using `{ extend, replace, exclude }` patterns in the **Vite config / plugin**)—with **TypeScript** (`auto-imports.d.ts` / module augmentation) gracefully updating types and autocomplete to match.
 - **Locale & RTL configuration (`en-US` default, Vite config):** Focus on **LTR** and **`en-US` (United States English)** as the default locale, while making **locale and RTL settings configurable via the Vite config / plugin** (using CSS logical properties keeps CSS-level RTL clean to enable).
 - **Configurable default component props & settings (opt-in):** Allow developers to optionally set global default props on components (including compound/nested components like dialog sub-parts) and other app-wide settings via configuration (e.g., setting default variants, sizes, or styling behavior app-wide).
 - **Opt-in component auto-importing (library + `globalDir`):** Support opt-in auto-importing of Switchback UI components (e.g., via the Vite plugin) so developers don't have to use it unless they want to, preserving tree-shaking—when enabled, components use a prefix (defaulting to **`S`**, e.g., `SButton`, customizable by developers) to avoid naming collisions. Also support an optional **`globalDir`** option to auto-import a consumer's local global components alongside library components.
-- **Built-in theming, dark mode & `ThemeSwitch`:** Must support theming and light/dark color modes as a first-class foundation from day one (avoiding Bootstrap 5's feel of dark/light mode being an afterthought), backed by a reactive Svelte 5 theme store/API (`light` / `dark` / `system` cycling, `localStorage` persistence, live OS `prefers-color-scheme` sync) and a **`ThemeSwitch`** component (checkbox toggle, icon-button mode, and custom snippet mode).
-- **Semantic color roles (Bootstrap-inspired):** Generally likes Bootstrap's approach to color modes and contextual colors, preferring **`brand`** (instead of `primary`) and **`danger`** (instead of `error`, aligning with `warning` and destructive actions) for the core 6-color set: **`brand`**, **`accent`**, **`success`**, **`info`**, **`warning`**, and **`danger`**.
-- **Default base color palette (WCAG AA with `#ffffff`):** All 6 core base colors pass ≥ 4.5:1 contrast against white (both white text on solid fills and colored text/outlines on white backgrounds), with a Svelte-inspired orange `accent` clearly separated from crimson `danger` and amber `warning`:
-  - `--s-brand: #22193e` (deep indigo, 16.45:1 vs. `#ffffff`)
-  - `--s-accent: #da3c10` (Svelte-inspired orange, 4.53:1 vs. `#ffffff`)
-  - `--s-success: #237c13` (forest green, 5.30:1 vs. `#ffffff`)
-  - `--s-info: #0e66aa` (ocean blue, 6.00:1 vs. `#ffffff`)
-  - `--s-warning: #a3630a` (rich amber, 4.83:1 vs. `#ffffff`)
-  - `--s-danger: #ac0c1c` (deep crimson, 7.44:1 vs. `#ffffff`)
-- **Color shade scales (`100`–`900`) & extended palette:** Provide a **`100`–`900`** shade scale for each of the core colors, plus additional general-purpose palette colors available for data visualization (e.g., **graphs and charts**) beyond the core brand/accent and contextual roles.
-- **Automatic color contrast:** Automatically guarantee appropriate color contrast across everything—specifically for **buttons** and **text on backgrounds** (aligning with the WCAG 2.2 accessibility goal).
-- **Surface scale (`surface` / `surface-0`–`surface-900`):** Replaces `bootstrap-extensions`' `base-1..4` / `base-i1..i4` scale with a semantic **`surface`** scale (matching the `100`–`900` color step convention) that flips on its head in dark mode—leaning toward **`surface`** or **`surface-0`** as the default background (e.g., light canvas in light mode, dark canvas in dark mode), **`surface-100`–`surface-800`** for stepped shades, and **`surface-900`** as the default text color _(final base naming still open; may lean more grayscale over time)_. Works across backgrounds, foregrounds, borders, links, and buttons (`btn-surface-*`, `btn-outline-surface-*`, etc.).
-  - **Tinted surface scale (purple-tinted neutrals):**
-    - Light (`0` → `900`): `#ffffff`, `50: #fafaf9`, `100: #f2f1f4`, `200: #e8e7e8`, `300: #c4c2c7`, `400: #98959c`, `500: #5a5560`, `600: #2c2933`, `700: #1f1c24`, `800: #141317`, `900: #060506`
-    - Dark (`0` → `900`): `#0e0d11`, `50: #141317`, `100: #1c1922`, `200: #292531`, `300: #3d3847`, `400: #696373`, `500: #98959c`, `600: #c4c2c7`, `700: #dedde0`, `800: #efeff1`, `900: #fafaf9`
-  - **Neutral surface scale (grayscale option):**
-    - Light (`0` → `900`): `#ffffff`, `50: #fcfcfc`, `100: #f0f0f0`, `200: #d9d9da`, `300: #bcbcbc`, `400: #939293`, `500: #6c6b6c`, `600: #464647`, `700: #2b2b2b`, `800: #1c1b1c`, `900: #090808`
-    - Dark (`0` → `900`): `#0d0d0d`, `50: #151515`, `100: #1e1e1e`, `200: #2c2c2c`, `300: #424242`, `400: #6c6b6c`, `500: #9a9a9a`, `600: #bdbdbd`, `700: #dcdcdc`, `800: #efefef`, `900: #fcfcfc`
+- **Reactive theme store & `ThemeSwitch` component:** Back `[data-theme="..."]` with a reactive Svelte 5 theme store/API (`light` / `dark` / `system` cycling, `localStorage` persistence, live OS `prefers-color-scheme` sync) and a **`ThemeSwitch`** component (checkbox toggle, icon-button mode, and custom snippet mode).
 - **Compact default density (PrimeVue-inspired) with comfortable mobile sizing:** Keep components reasonably compact by default on desktop (like PrimeVue) while scaling up cleanly for comfortable usability on mobile screens.
-- **Brand/accent & contextual colors in dark mode (to investigate):** Unlike the `surface` scale (which fully flips), investigate whether brand, accent, and contextual colors (and their `100`–`900` scales) should stay identical across light and dark mode or shift/invert slightly so colors like default blue remain balanced and readable on dark backgrounds.
-- **Dark mode patterns to research:** Explore how both **Bootstrap 6** and **Tailwind CSS** handle dark and light mode.
 
 ## Key Desired Components & Capabilities
 
@@ -92,17 +39,10 @@ Working notes and highlights for **Switchback UI**, a Svelte UI component librar
 - **Confirmed Components (`Yes`):** Accordion, Alert, **`AppNav`**, **AspectRatio**, Avatar, **AvatarGroup**, Badge, Breadcrumb, Button, Card, Chip _(included alongside Badge for now — investigate exact differences and whether styling should diverge)_, **`Col`**, **`Container`**, **`Debug`**, **`DevMqHelper`**, **`DevNote`**, **`DevToolbar`**, Dialog, Drawer, **`Dropdown`** _(chosen over `Menu` — covers trigger buttons/nav-links, custom headers, dividers, active states, and end alignment)_, **`IconButton`**, **Image**, List group, Nav, **`Navbar`**, Popover, Progress, **`Row`**, **`SafeHtml`**, **SegmentedControl**, **`SideNav`**, **`SortableCards`**, Spinner, **Stack** _(component with a built-in default gap)_, Stepper, Tab, **`ThemeSwitch`**, Toast / **`Toaster`**, Tooltip, **TreeView**.
 - **Maybe / Under Consideration:** Button group _(figure out how Pagination fits now that SegmentedControl is confirmed)_, Carousel, Close button, Collapse, Pagination, Scrollspy.
 - **Needs More Review:** Nav overflow, Placeholder _(Skeleton loader)_, Toggler.
-- **Helpers & Layout Patterns:**
-  - **Color & background / Colored links / Scoped theme & color mode:** **Yes** — adopt Bootstrap 6's **`fg-*` / `bg-*`** split (including **`fg-contrast-*`** paired with **`bg-*`** instead of Bootstrap 5's `text-bg-*`, keeping **`text-*`** strictly for typography/alignment). Conceptually similar to Bootstrap 6, though not a 1-to-1 match; expect intentional differences, especially around how Switchback UI's **`surface`** scale works.
+- **Helpers & Layout Patterns (Remaining):**
   - **Stacks:** **Yes** — implement `Stack` as a real component with a default gap, alongside `VStack` and `HStack` convenience wrappers.
   - **Position:** **Yes** — include positioning utilities/helpers.
   - **Icon link:** **Yes (soft)** — include if helpful, though icons should naturally align inline with text (e.g., inside paragraphs) by default.
-  - **Stretched link:** **Yes**.
-  - **Text truncation:** **Yes** — support line clamping, likely as a utility class.
-  - **Vertical rule:** **Yes**.
-  - **Visually hidden:** **Yes**.
-  - **Focus ring:** **No** — stick with native CSS `outline`.
-  - **Hover lift:** **No** — skip.
 - **Layout & Grid (Bootstrap 6-style):** **Yes** — integrate Bootstrap's layout system leaning toward **Bootstrap 6's** implementation, shipping **`Container`** (including `maxBreakpoint` / `.container-max-*` max-width capping), **`Row`**, and **`Col`** components alongside layout classes, responsive breakpoints, and gutters.
 - **Form Controls (In Progress):**
   - **Built-in `label`, `hint`, `hideLabel`, & required indicator (with escape hatch):** Form input components should accept a `label` prop (or snippet) out of the box and auto-generate/wire unique `id` ↔ `for` associations (e.g., via Svelte 5's `$props.id()`) so developers don't have to manually manage IDs—while still providing an escape hatch (omitting `label` and passing a custom `id` / `aria-label` / external `<label>`) when custom label markup or placement is needed. Also include:
@@ -159,32 +99,23 @@ Working notes and highlights for **Switchback UI**, a Svelte UI component librar
   - **Avatar & `AvatarGroup`:** **Yes** — include both single `Avatar` and stacked `AvatarGroup`.
   - **Image (`Image`) with build-time optimization (Nuxt Image-inspired):** **Yes (investigate Vite plugin integration)** — explore automatic build-time image resizing & format optimization (similar to Nuxt Image / `@sveltejs/enhanced-img` / `vite-imagetools`) so bundled images are automatically emitted at the right dimensions during build without manual resizing.
   - **Parallax:** **No** — not necessary for Switchback UI.
-- **Utilities (Bootstrap 6 Review):**
-  - **General baseline:** **Yes** — likes almost all of the standard Bootstrap 6 utilities.
+- **Utilities (Remaining):**
+  - **Additional Bootstrap 6 utilities:** Fill out display, flex/grid alignment, positioning, sizing, overflow, and responsive breakpoint variants beyond the baseline spacing/color/typography/elevation helpers.
   - **`space-x-*` / `space-y-*`:** **Maybe (tentative)** — keep under consideration alongside `gap-*` and `Stack`.
-  - **Shadows → Elevation (Material Design-inspired):** Prefer Material Design's **elevation** concept over Bootstrap's basic `shadow-*` utilities (pairs naturally with light-mode shadow depth and dark-mode surface lifting).
 
-## Quality, Testing & Documentation
+## Quality, Testing & Documentation (Remaining)
 
-- **Antigravity-first development:** Switchback UI will be heavily developed with Antigravity, so strong engineering guardrails are a core requirement.
-- **Agent / LLM-friendly consumer DX:** Make the package effortless for AI agents and LLMs to discover and use accurately in consuming projects (e.g., shipping a top-level `llms.txt` in the npm package, clear typed APIs, consistent conventions, and machine-readable component docs).
-- **Accessibility (WCAG 2.2):** Accessibility must be a first-class, strictly enforced standard — **WCAG 2.2** compliance enforced across components.
-- **Thorough testing:** Must have thorough test coverage for critical interactions and edge-case scenarios.
-- **Interactive, Markdown-driven documentation site (`mdsvex`):** First-class, interactive docs site built with **`mdsvex`** (Vite plugin / `npx sv add mdsvex`) so general docs pages can be authored cleanly in Markdown (`.md` / `.svx`) and easily reused for generating `llms.txt`:
+- **Agent / LLM-friendly consumer DX (`llms.txt`):** Generate and ship a top-level `llms.txt` in the npm package from the `mdsvex` docs alongside strongly typed component APIs.
+- **Thorough testing:** Add thorough unit, interaction, and accessibility test coverage across components.
+- **Documentation site (remaining work):**
   - **Hosting & deployment:** Deploy to **Cloudflare Pages** at **`switchback-ui.pages.dev`** initially (with a custom domain like `switchback-ui.dev` or `.com` later), auto-deploying on new package releases merged to `main` (with preview deploys for `dev` / feature branches).
-  - **3-column layout:** Left navigation sidebar (all site pages), main content column, and a right-hand **"On this page"** table-of-contents panel.
-  - **Planned top-level sections _(non-exhaustive, order TBD)_:** Philosophy, Installation, Configuration, Theming, Components, Page Examples, Migrating from Bootstrap, Changelog _(matching GitHub release notes)_, etc.
   - **Component page structure (inspired by `@winkintel/bootstrap-svelte` docs):**
     1. **Introduction:** Overview of what the component family is generally used for.
     2. **Interactive playground:** A live form of controls that updates how the component is rendered right on the page.
     3. **Examples & code usage:** Dedicated example sections below the playground, each rendering a real example component paired with the exact source code that produces it.
     4. **API reference (one or more per page):** Props, snippets, events, and types for each component in that family—grouping closely related components on the same page where appropriate (e.g., **Tables** → `Table` + `DataTable`; **TreeViews** → `TreeView` + `TreeViewItem`; **Buttons** → `Button` + `IconButton`).
-- **"Philosophy" docs page:** Explains _why_ Switchback UI exists and where it sits in the ecosystem:
-  - **Bootstrap-inspired, not a fork:** Born during the Bootstrap 5 → 6 transition, Switchback UI selectively adopts what works best from Bootstrap while also reviewing and incorporating strong patterns from other UI libraries (PrimeVue, Tailwind, Vuetify, Material Design) to shape its own direction—and it will **always be a Svelte library**.
-  - **Bridging the Svelte ecosystem gap:** Most mainstream Svelte 5 libraries either require Tailwind CSS (`shadcn-svelte`, `Skeleton`, `Flowbite Svelte`, `daisyUI`) or are headless (`Bits UI`, `Ark UI`, `Melt UI`), leaving a gap for a Sass/CSS-native, batteries-included full-app UI library (similar to what PrimeVue/Vuetify/Mantine are for Vue/React).
-  - **Why not just Bootstrap + extensions:** Vanilla Bootstrap doesn't plug cleanly into Svelte out of the box; `@winkintel/bootstrap-svelte` does a great job bringing Bootstrap to Svelte, but Bootstrap itself lacks key full-app components—and layering a separate `@ngblaylock/bootstrap-extensions` package on top felt awkward compared to building one cohesive, purpose-built custom library.
 - **Migration & upgrade guides:**
-  - **Public "Migrating from Bootstrap" page (in Switchback docs):** Covers general Bootstrap 5/6 → Switchback UI changes (`primary` → `brand`, `text-bg-*` → `bg-*` + `fg-contrast-*`, `shadow-*` → elevation, `Modal`/`Offcanvas` → `Dialog`/`Drawer`, input groups → form adornments, etc.).
+  - **Public "Migrating from Bootstrap" page (in Switchback docs):** Expand coverage of Bootstrap 5/6 → Switchback UI changes as components ship (`Modal`/`Offcanvas` → `Dialog`/`Drawer`, input groups → form adornments, etc.).
   - **Personal migration guide / skill (separate in `ngb-agents`):** Tailored to upgrading Nathan's own apps (`jot`, `blaylock.family`, `nathanblaylock.com`) from `@ngblaylock/bootstrap-extensions` + `@winkintel/bootstrap-svelte` (`Be*`/`B*` → Switchback, `base-*` → `surface-*`, `toaster$` → standardized store, Vite plugin config swaps).
 
 ## Icons (Open Question)
@@ -226,10 +157,6 @@ Working notes and highlights for **Switchback UI**, a Svelte UI component librar
 
 ## Open Items & Next Steps
 
-- [ ] Research **Bootstrap 6** Sass architecture and dark/light mode direction.
-- [ ] Research **Tailwind CSS** dark mode patterns and compare with the `surface-100`–`surface-900` scale idea.
-- [ ] Finalize **surface scale base naming**: whether bare `surface` or `surface-0` (vs. `surface-100`) should be the default background color.
-- [ ] Investigate **dark mode behavior for brand/accent & contextual colors**: whether their values/`100`–`900` scales stay fixed across modes or invert/adjust slightly for dark backgrounds (e.g., regular blue on light vs. dark mode).
 - [ ] Decide on a zero-layout-shift **icon strategy**.
 - [ ] Investigate **build-time image optimization** (`Image` component + Vite plugin / `vite-imagetools` / `@sveltejs/enhanced-img` patterns) for automatic resizing of local images—and whether optional CDN/provider adapters should be supported for remote URLs.
 - [ ] Decide **RTL & internationalization implementation depth**: default to LTR and `en-US` with Vite config support for locale/RTL, and determine how far to take RTL component mirroring/QA in MVP vs. later releases.

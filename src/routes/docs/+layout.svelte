@@ -1,114 +1,142 @@
 <script lang="ts">
-	import { page } from '$app/state';
-	import type { LayoutProps } from './$types';
-	import { bottomDocGroups, componentGroups, getPager, topDocGroups } from './navigation';
-	import { tocState } from './toc.svelte';
+  import { page } from '$app/state';
+  import type { LayoutProps } from './$types';
+  import { bottomDocGroups, componentGroups, getPager, topDocGroups } from './navigation';
+  import { tocState } from './toc.svelte';
 
-	let { children }: LayoutProps = $props();
+  let { children }: LayoutProps = $props();
 
-	const pager = $derived(getPager(page.url.pathname));
+  const pager = $derived(getPager(page.url.pathname));
 </script>
 
 <div class="docs-shell">
-	<aside id="docs-sidebar" class="docs-sidebar" aria-label="Documentation navigation">
-		{#each topDocGroups as group}
-			<section class="mb-4">
-				<h2 class="h6 text-uppercase fg-muted mb-2">{group.title}</h2>
-				<ul class="sidebar-list mb-0">
-					{#each group.items as item}
-						<li>
-							<a
-								href={item.href}
-								aria-current={page.url.pathname === item.href ? 'page' : undefined}
-							>
-								{item.label}
-							</a>
-						</li>
-					{/each}
-				</ul>
-			</section>
-		{/each}
+  <aside id="docs-sidebar" class="docs-sidebar" aria-label="Documentation navigation">
+    {#each topDocGroups as group}
+      <section class="mb-4">
+        <h2 class="h6 text-uppercase mb-2">{group.title}</h2>
+        <ul class="sidebar-list mb-0">
+          {#each group.items as item}
+            <li>
+              <a
+                href={item.href}
+                aria-current={page.url.pathname === item.href ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          {/each}
+        </ul>
+      </section>
+    {/each}
 
-		<section class="mb-4">
-			<h2 class="h6 text-uppercase fg-muted mb-2">Components</h2>
-			<p class="mb-2">
-				<a
-					href="/docs/components"
-					aria-current={page.url.pathname === '/docs/components' ? 'page' : undefined}
-				>
-					All Components
-				</a>
-			</p>
+    <section class="mb-4">
+      <h2 class="h6 text-uppercase mb-2">Components</h2>
+      <p class="mb-2">
+        <a
+          href="/docs/components"
+          aria-current={page.url.pathname === '/docs/components' ? 'page' : undefined}
+        >
+          All Components
+        </a>
+      </p>
 
-			{#each componentGroups as group}
-				<h3 class="text-sm fw-semibold mb-1">{group.title}</h3>
-				<ul class="sidebar-component-list">
-					{#each group.items as comp}
-						<li>
-							<a
-								href={`/docs/components/${comp.slug}`}
-								aria-current={page.url.pathname === `/docs/components/${comp.slug}`
-									? 'page'
-									: undefined}
-							>
-								{comp.name}
-							</a>
-						</li>
-					{/each}
-				</ul>
-			{/each}
-		</section>
+      {#each componentGroups as group}
+        <h3 class="text-sm fw-semibold mb-1">{group.title}</h3>
+        <ul class="sidebar-component-list">
+          {#each group.items as comp}
+            <li>
+              <a
+                href={`/docs/components/${comp.slug}`}
+                aria-current={page.url.pathname === `/docs/components/${comp.slug}`
+                  ? 'page'
+                  : undefined}
+              >
+                {comp.name}
+              </a>
+            </li>
+          {/each}
+        </ul>
+      {/each}
+    </section>
 
-		{#each bottomDocGroups as group}
-			<section class="mb-4">
-				<h2 class="h6 text-uppercase fg-muted mb-2">{group.title}</h2>
-				<ul class="sidebar-list mb-0">
-					{#each group.items as item}
-						<li>
-							<a
-								href={item.href}
-								aria-current={page.url.pathname === item.href ? 'page' : undefined}
-							>
-								{item.label}
-							</a>
-						</li>
-					{/each}
-				</ul>
-			</section>
-		{/each}
-	</aside>
+    {#each bottomDocGroups as group}
+      <section class="mb-4">
+        <h2 class="h6 text-uppercase mb-2">{group.title}</h2>
+        <ul class="sidebar-list mb-0">
+          {#each group.items as item}
+            <li>
+              <a
+                href={item.href}
+                aria-current={page.url.pathname === item.href ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          {/each}
+        </ul>
+      </section>
+    {/each}
+  </aside>
 
-	<main id="main-content" class="docs-main">
-		{@render children()}
+  <main id="main-content" class="docs-main">
+    {@render children()}
 
-		{#if pager.prev || pager.next}
-			<nav class="page-pager" aria-label="Pagination">
-				{#if pager.prev}
-					<a href={pager.prev.href}>&larr; {pager.prev.label}</a>
-				{:else}
-					<span></span>
-				{/if}
-				{#if pager.next}
-					<a href={pager.next.href}>{pager.next.label} &rarr;</a>
-				{/if}
-			</nav>
-		{/if}
-	</main>
+    {#if pager.prev || pager.next}
+      <nav class="page-pager" aria-label="Pagination">
+        {#if pager.prev}
+          <a href={pager.prev.href}>&larr; {pager.prev.label}</a>
+        {:else}
+          <span></span>
+        {/if}
+        {#if pager.next}
+          <a href={pager.next.href}>{pager.next.label} &rarr;</a>
+        {/if}
+      </nav>
+    {/if}
+  </main>
 
-	<aside class="docs-toc" aria-label="On this page">
-		<div class="toc-inner">
-			<h2 class="h6 text-uppercase fg-muted mb-2">On this page</h2>
-			{#if tocState.items.length > 0}
-				<ul class="toc-list mb-0">
-					{#each tocState.items as item}
-						<li>
-							<a href={`#${item.id}`}>{item.label}</a>
-						</li>
-					{/each}
-				</ul>
-			{:else}
-				<p class="text-sm fg-muted">No sections yet.</p>
-			{/if}
-		</div>
-	</aside>
+  <aside class="docs-toc" aria-label="On this page">
+    <div class="toc-inner">
+      <h2 class="h6 text-uppercase mb-2">On this page</h2>
+      {#if tocState.items.length > 0}
+        <ul class="toc-list mb-0">
+          {#each tocState.items as item}
+            <li>
+              <a href={`#${item.id}`}>{item.label}</a>
+            </li>
+          {/each}
+        </ul>
+      {:else}
+        <p class="text-sm">No sections yet.</p>
+      {/if}
+    </div>
+  </aside>
 </div>
+
+<style>
+  .docs-main :global(:is(h1, h2, h3, h4, h5, h6) > a[href^='#']) {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .docs-main :global(:is(h1, h2, h3, h4, h5, h6) > a[href^='#']::after) {
+    content: '#';
+    margin-inline-start: var(--s-space-2);
+    font-size: 0.65em;
+    font-weight: var(--s-font-weight-normal);
+    color: var(--s-border-color-strong);
+    transition: color var(--s-duration-fast) var(--s-ease-standard);
+  }
+
+  .docs-main :global(:is(h1, h2, h3, h4, h5, h6) > a[href^='#']:hover::after),
+  .docs-main :global(:is(h1, h2, h3, h4, h5, h6) > a[href^='#']:focus-visible::after) {
+    color: var(--s-link);
+  }
+
+  .docs-main :global(.code-block-copy),
+  .docs-main :global(.code-block-status) {
+    color: var(--s-code-block-color);
+    background-color: var(--s-code-block-bg);
+    border-color: var(--s-code-block-border);
+  }
+</style>

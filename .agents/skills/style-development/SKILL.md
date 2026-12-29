@@ -21,6 +21,9 @@ Enforces Switchback UI's styling architecture: broad real-world browser support,
   - `light-dark()` — restricts theming to 2 modes only and excludes older Safari/iOS versions; use `[data-theme="..."]` instead.
   - `contrast-color()` — incomplete browser support; compute WCAG contrast in Sass/TypeScript instead.
   - CSS Anchor Positioning & uneven Relative Color Syntax (`oklch(from ...)`) — avoid relying on them for core functionality.
+- **Progressive fallbacks for older devices (graceful degradation):** Even for Baseline Widely Available features that landed more recently (`oklch()`, `color-mix()`, `100dvh`, etc.), provide usable fallbacks so older hardware (such as older iPads on iPadOS 12–16.1 or older Safari/Chrome/Firefox versions) remains readable and functional even if not pixel-identical:
+  - **CSS custom properties require `@supports` (never duplicate declarations):** A browser parses any syntactically valid custom property value even if it does not understand `oklch()` or `color-mix()`, so a second declaration overwrites the fallback and becomes invalid at computed-value time. Always emit Sass-computed sRGB hex fallbacks (`fn.to-srgb` / `fn.mix-srgb`) first, then upgrade inside `@supports (color: oklch(...))` and `@supports (color: color-mix(in oklch, red, white))` blocks.
+  - **Direct CSS properties:** Standard cascade fallbacks work fine (e.g., `min-block-size: 100vh; min-block-size: 100dvh;`).
 - Before introducing any newer CSS function, property, or selector, verify its MDN Baseline status.
 
 ### 2. Extensible Multi-Theme Support (`[data-theme="..."]`)
@@ -72,7 +75,7 @@ Before finishing any Sass or styling change:
 
 1. **Always compile the CSS output:** Run `npm run css:build` after **any** change to Sass/styles so `dist/css/switchback.css` and `dist/css/switchback.min.css` are freshly compiled and verified with zero Dart Sass errors or deprecation warnings (`@import`, `if()`, `darken()`/`lighten()`, slash division).
 2. Run `npm run check` and `npm run build` (including `svelte-package` and `publint`) when exports or Svelte component styles change.
-3. Confirm every new CSS feature used is **Baseline: Widely Available** and works without polyfills on current supported browsers.
+3. Confirm every new CSS feature used is **Baseline: Widely Available**, and verify that modern color/viewport features (`oklch()`, `color-mix()`, `dvh`, etc.) include usable fallbacks (using `@supports` for CSS custom properties) so older devices degrade gracefully.
 4. Confirm compiled component/utility rules in `dist/css/switchback.css` reference `var(--s-*)` custom properties rather than hard-coded hex/pixel values and contain no unnecessary `!important`.
 5. Verify styles inside `@layer` preserve utility override precedence and allow unlayered consumer overrides.
 6. Verify contrast (≥ 4.5:1) and focus outlines across `light`, `dark`, and custom `[data-theme="..."]` scopes.

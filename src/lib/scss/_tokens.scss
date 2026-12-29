@@ -4,153 +4,334 @@
 @use 'functions' as fn;
 @use 'mixins' as mx;
 
-// Shade ramp percentages mixed with white (100-400) and black (600-900)
-// via Baseline Widely Available color-mix(in oklch, ...), so runtime CSS
-// overrides of --s-<role> automatically cascade through all 9 stops.
+// Shade ramp percentages mixed with white (100-500) and black (700-900),
+// with the base color anchored at 600.
+// Static sRGB hex fallbacks are emitted first for older devices (e.g. older iPads
+// without `color-mix()` / `oklch()`), then progressively upgraded via `@supports`.
 $_shade-stops: (
-	100: (
-		85%,
-		white
-	),
-	200: (
-		68%,
-		white
-	),
-	300: (
-		46%,
-		white
-	),
-	400: (
-		22%,
-		white
-	),
-	500: null,
-	600: (
-		16%,
-		black
-	),
-	700: (
-		34%,
-		black
-	),
-	800: (
-		52%,
-		black
-	),
-	900: (
-		70%,
-		black
-	)
+  100: (
+    86%,
+    #ffffff,
+    white
+  ),
+  200: (
+    70%,
+    #ffffff,
+    white
+  ),
+  300: (
+    52%,
+    #ffffff,
+    white
+  ),
+  400: (
+    34%,
+    #ffffff,
+    white
+  ),
+  500: (
+    16%,
+    #ffffff,
+    white
+  ),
+  600: null,
+  700: (
+    20%,
+    #000000,
+    black
+  ),
+  800: (
+    40%,
+    #000000,
+    black
+  ),
+  900: (
+    60%,
+    #000000,
+    black
+  )
 );
 
-@mixin _emit-theme-tokens($theme-config) {
-	@if map.has-key($theme-config, 'color-scheme') {
-		color-scheme: map.get($theme-config, 'color-scheme');
-	}
+@mixin _emit-shade-ramp-fallback($token-base, $base-color) {
+  $base-var: fn.css-var(cfg.$prefix, $token-base);
 
-	@if map.has-key($theme-config, 'surface') {
-		@include mx.emit-vars(map.get($theme-config, 'surface'), 'surface');
-	}
+  @each $step, $mix in $_shade-stops {
+    @if $mix == null {
+      #{fn.var-name(cfg.$prefix, '#{$token-base}-#{$step}')}: #{$base-var};
+      #{fn.var-name(cfg.$prefix, '#{$token-base}-#{$step}-on')}: #{fn.css-var(
+          cfg.$prefix,
+          '#{$token-base}-on'
+        )};
+    } @else {
+      $weight: list.nth($mix, 1);
+      $target-hex: list.nth($mix, 2);
+      $stop-color: fn.mix-srgb($target-hex, $base-color, $weight);
+      #{fn.var-name(cfg.$prefix, '#{$token-base}-#{$step}')}: #{$stop-color};
+      #{fn.var-name(cfg.$prefix, '#{$token-base}-#{$step}-on')}: #{fn.contrast-color($stop-color)};
+    }
+  }
+}
 
-	@if map.has-key($theme-config, 'elevation') {
-		@include mx.emit-vars(map.get($theme-config, 'elevation'), 'elevation');
-	}
+@mixin _emit-shade-ramp-modern($token-base) {
+  $base-var: fn.css-var(cfg.$prefix, $token-base);
 
-	@if map.has-key($theme-config, 'tokens') {
-		@include mx.emit-vars(map.get($theme-config, 'tokens'));
-	}
+  @each $step, $mix in $_shade-stops {
+    @if $mix != null {
+      $weight: list.nth($mix, 1);
+      $target-keyword: list.nth($mix, 3);
+      #{fn.var-name(cfg.$prefix, '#{$token-base}-#{$step}')}: color-mix(
+        in oklch,
+        #{$base-var},
+        #{$target-keyword} #{$weight}
+      );
+    }
+  }
+}
+
+@mixin _emit-subtle-fallbacks($bg-color, $border-color, $subtle-mix, $border-mix) {
+  @each $role, $value in cfg.$resolved-colors {
+    #{fn.var-name(cfg.$prefix, '#{$role}-subtle')}: #{fn.mix-srgb(
+        $value,
+        $bg-color,
+        $subtle-mix,
+        $method: oklab
+      )};
+    #{fn.var-name(cfg.$prefix, '#{$role}-border')}: #{fn.mix-srgb(
+        $value,
+        $border-color,
+        $border-mix,
+        $method: oklab
+      )};
+  }
+}
+
+@mixin _emit-subtle-modern() {
+  @each $role, $_ in cfg.$resolved-colors {
+    $base-var: fn.css-var(cfg.$prefix, $role);
+
+    #{fn.var-name(cfg.$prefix, '#{$role}-subtle')}: color-mix(
+      in oklab,
+      #{$base-var} #{fn.css-var(cfg.$prefix, 'subtle-mix')},
+      #{fn.css-var(cfg.$prefix, 'bg')}
+    );
+    #{fn.var-name(cfg.$prefix, '#{$role}-border')}: color-mix(
+      in oklab,
+      #{$base-var} #{fn.css-var(cfg.$prefix, 'subtle-border-mix')},
+      #{fn.css-var(cfg.$prefix, 'border-color')}
+    );
+  }
+}
+
+@mixin _emit-surface-tokens($surface-map) {
+  @each $step, $value in $surface-map {
+    @if $step == 'base' or $step == '' {
+      #{fn.var-name(cfg.$prefix, 'surface')}: #{$value};
+    } @else {
+      #{fn.var-name(cfg.$prefix, 'surface-#{$step}')}: #{$value};
+    }
+  }
+}
+
+@mixin _emit-surface-upgrade($mode) {
+  $theme-config: map.get(cfg.$resolved-themes, $mode);
+  @if $theme-config != null and map.has-key($theme-config, 'surface') {
+    $theme-surface: map.get($theme-config, 'surface');
+    $fallback-surface: map.get(cfg.$resolved-surface-fallback, $mode);
+    $modern-surface: map.get(cfg.$resolved-surface, $mode);
+
+    @each $step, $modern-val in $modern-surface {
+      @if map.get($theme-surface, $step) == map.get($fallback-surface, $step) {
+        @if $step == 'base' or $step == '' {
+          #{fn.var-name(cfg.$prefix, 'surface')}: #{$modern-val};
+        } @else {
+          #{fn.var-name(cfg.$prefix, 'surface-#{$step}')}: #{$modern-val};
+        }
+      }
+    }
+  }
+}
+
+@mixin _emit-semantic-text-tokens($step) {
+  @each $role, $_ in cfg.$resolved-colors {
+    #{fn.var-name(cfg.$prefix, '#{$role}-text')}: #{fn.css-var(cfg.$prefix, '#{$role}-#{$step}')};
+  }
+}
+
+@mixin _emit-theme-tokens($theme-config, $mode: null) {
+  @if map.has-key($theme-config, 'color-scheme') {
+    color-scheme: map.get($theme-config, 'color-scheme');
+  }
+
+  @if map.has-key($theme-config, 'surface') {
+    @include _emit-surface-tokens(map.get($theme-config, 'surface'));
+  }
+
+  @if map.has-key($theme-config, 'elevation') {
+    @include mx.emit-vars(map.get($theme-config, 'elevation'), 'elevation');
+  }
+
+  @if map.has-key($theme-config, 'semantic-text-step') and
+    map.get($theme-config, 'semantic-text-step') != null
+  {
+    @include _emit-semantic-text-tokens(map.get($theme-config, 'semantic-text-step'));
+  }
+
+  @if map.has-key($theme-config, 'tokens') {
+    @include mx.emit-vars(map.get($theme-config, 'tokens'));
+  }
+
+  @if ($mode == 'light' or $mode == 'dark') and map.has-key($theme-config, 'surface') {
+    $theme-surface: map.get($theme-config, 'surface');
+    $theme-tokens: map.get($theme-config, 'tokens');
+    $bg-fallback: map.get($theme-surface, 'base');
+    $border-fallback: map.get($theme-surface, 300);
+    $subtle-mix: 12%;
+    $border-mix: 30%;
+    @if $theme-tokens != null {
+      @if map.has-key($theme-tokens, 'subtle-mix') {
+        $subtle-mix: map.get($theme-tokens, 'subtle-mix');
+      }
+      @if map.has-key($theme-tokens, 'subtle-border-mix') {
+        $border-mix: map.get($theme-tokens, 'subtle-border-mix');
+      }
+    }
+    @include _emit-subtle-fallbacks($bg-fallback, $border-fallback, $subtle-mix, $border-mix);
+  }
 }
 
 @layer switchback.tokens {
-	:root {
-		// 1. Core semantic colors + auto WCAG AA contrast + 100-900 shades + subtle tokens
-		@each $role, $value in cfg.$resolved-colors {
-			$base-var: fn.css-var(cfg.$prefix, $role);
+  :root {
+    // 1. Core semantic colors + auto WCAG AA contrast + static sRGB 100-900 fallbacks
+    @each $role, $value in cfg.$resolved-colors {
+      #{fn.var-name(cfg.$prefix, $role)}: #{$value};
+      #{fn.var-name(cfg.$prefix, '#{$role}-on')}: #{fn.contrast-color($value)};
+      @include _emit-shade-ramp-fallback($role, $value);
+    }
 
-			#{fn.var-name(cfg.$prefix, $role)}: #{$value};
-			#{fn.var-name(cfg.$prefix, '#{$role}-on')}: #{fn.contrast-color($value)};
+    // 2. Extended data-visualization palette (+ auto WCAG contrast & sRGB 100-900 fallbacks)
+    @each $name, $value in cfg.$resolved-palette {
+      $token-base: 'palette-#{$name}';
+      #{fn.var-name(cfg.$prefix, $token-base)}: #{$value};
+      #{fn.var-name(cfg.$prefix, '#{$token-base}-on')}: #{fn.contrast-color($value)};
+      @include _emit-shade-ramp-fallback($token-base, $value);
+    }
 
-			@each $step, $mix in $_shade-stops {
-				@if $mix == null {
-					#{fn.var-name(cfg.$prefix, '#{$role}-#{$step}')}: #{$base-var};
-				} @else {
-					$weight: list.nth($mix, 1);
-					$target: list.nth($mix, 2);
-					#{fn.var-name(cfg.$prefix, '#{$role}-#{$step}')}: color-mix(
-						in oklch,
-						#{$base-var},
-						#{$target} #{$weight}
-					);
-				}
-			}
+    // 3. Brand-derived surface tint controls (`--s-surface-hue` & `--s-surface-tint`)
+    #{fn.var-name(cfg.$prefix, 'surface-hue')}: #{cfg.$resolved-surface-hue};
+    #{fn.var-name(cfg.$prefix, 'surface-tint')}: #{cfg.$resolved-surface-tint};
 
-			#{fn.var-name(cfg.$prefix, '#{$role}-subtle')}: color-mix(
-				in oklch,
-				#{$base-var} #{fn.css-var(cfg.$prefix, 'subtle-mix')},
-				#{fn.css-var(cfg.$prefix, 'bg')}
-			);
-			#{fn.var-name(cfg.$prefix, '#{$role}-border')}: color-mix(
-				in oklch,
-				#{$base-var} #{fn.css-var(cfg.$prefix, 'subtle-border-mix')},
-				#{fn.css-var(cfg.$prefix, 'border-color')}
-			);
-		}
+    // Always-dark code block tokens (light text on dark surface across light & dark modes)
+    $dark-surface-fallback: map.get(cfg.$resolved-surface-fallback, 'dark');
+    #{fn.var-name(cfg.$prefix, 'code-block-bg')}: #{map.get($dark-surface-fallback, 100)};
+    #{fn.var-name(cfg.$prefix, 'code-block-color')}: #{map.get($dark-surface-fallback, 900)};
+    #{fn.var-name(cfg.$prefix, 'code-block-border')}: #{map.get($dark-surface-fallback, 300)};
 
-		// 2. Extended data-visualization palette
-		@each $name, $value in cfg.$resolved-palette {
-			#{fn.var-name(cfg.$prefix, 'palette-#{$name}')}: #{$value};
-			#{fn.var-name(cfg.$prefix, 'palette-#{$name}-on')}: #{fn.contrast-color($value)};
-		}
+    // 4. Spacers, radii, typography, borders, focus, motion, z-index, controls, grid
+    @include mx.emit-vars(cfg.$resolved-spacers, 'space');
+    @include mx.emit-vars(cfg.$resolved-radii, 'radius');
+    @include mx.emit-vars(cfg.$resolved-typography);
+    @include mx.emit-vars(cfg.$resolved-borders);
+    @include mx.emit-vars(cfg.$resolved-focus);
+    @include mx.emit-vars(cfg.$resolved-motion);
+    @include mx.emit-vars(cfg.$resolved-z-index, 'z');
+    @include mx.emit-vars(cfg.$resolved-controls);
 
-		// 3. Spacers, radii, typography, borders, focus, motion, z-index, controls, grid
-		@include mx.emit-vars(cfg.$resolved-spacers, 'space');
-		@include mx.emit-vars(cfg.$resolved-radii, 'radius');
-		@include mx.emit-vars(cfg.$resolved-typography);
-		@include mx.emit-vars(cfg.$resolved-borders);
-		@include mx.emit-vars(cfg.$resolved-focus);
-		@include mx.emit-vars(cfg.$resolved-motion);
-		@include mx.emit-vars(cfg.$resolved-z-index, 'z');
-		@include mx.emit-vars(cfg.$resolved-controls);
+    #{fn.var-name(cfg.$prefix, 'grid-columns')}: #{map.get(cfg.$resolved-grid, 'columns')};
+    #{fn.var-name(cfg.$prefix, 'gutter-x')}: #{map.get(cfg.$resolved-grid, 'gutter-x')};
+    #{fn.var-name(cfg.$prefix, 'gutter-y')}: #{map.get(cfg.$resolved-grid, 'gutter-y')};
 
-		#{fn.var-name(cfg.$prefix, 'grid-columns')}: #{map.get(cfg.$resolved-grid, 'columns')};
-		#{fn.var-name(cfg.$prefix, 'gutter-x')}: #{map.get(cfg.$resolved-grid, 'gutter-x')};
-		#{fn.var-name(cfg.$prefix, 'gutter-y')}: #{map.get(cfg.$resolved-grid, 'gutter-y')};
+    @if map.has-key(cfg.$resolved-grid, 'containers') {
+      @include mx.emit-vars(map.get(cfg.$resolved-grid, 'containers'), 'container');
+    }
+  }
 
-		@if map.has-key(cfg.$resolved-grid, 'containers') {
-			@include mx.emit-vars(map.get(cfg.$resolved-grid, 'containers'), 'container');
-		}
-	}
+  // 5. Themes (`light` applies to :root by default; every theme works globally or per subtree)
+  @each $name, $theme-config in cfg.$resolved-themes {
+    @if $name == 'light' {
+      :root,
+      [data-theme='light'] {
+        @include _emit-theme-tokens($theme-config, 'light');
+      }
+    } @else {
+      [data-theme='#{$name}'] {
+        @include _emit-theme-tokens($theme-config, $name);
+      }
+    }
+  }
 
-	// 4. Themes (`light` applies to :root by default; every theme works globally or per subtree)
-	@each $name, $theme-config in cfg.$resolved-themes {
-		@if $name == 'light' {
-			:root,
-			[data-theme='light'] {
-				@include _emit-theme-tokens($theme-config);
-			}
-		} @else {
-			[data-theme='#{$name}'] {
-				@include _emit-theme-tokens($theme-config);
-			}
-		}
-	}
+  // 6. Automatic OS dark-mode support when no explicit theme is set (or data-theme="system")
+  @if map.has-key(cfg.$resolved-themes, 'dark') {
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]),
+      [data-theme='system'] {
+        @include _emit-theme-tokens(map.get(cfg.$resolved-themes, 'dark'), 'dark');
+      }
+    }
+  }
 
-	// 5. Automatic OS dark-mode support when no explicit theme is set (or data-theme="system")
-	@if map.has-key(cfg.$resolved-themes, 'dark') {
-		@media (prefers-color-scheme: dark) {
-			:root:not([data-theme]),
-			[data-theme='system'] {
-				@include _emit-theme-tokens(map.get(cfg.$resolved-themes, 'dark'));
-			}
-		}
-	}
+  // 7. Progressive upgrade: live OKLCH surfaces when supported (Safari 15.4+, Chrome 111+, Firefox 113+)
+  @supports (color: oklch(50% calc(0.02 * 1) 290)) {
+    :root {
+      $dark-surface-modern: map.get(cfg.$resolved-surface, 'dark');
+      #{fn.var-name(cfg.$prefix, 'code-block-bg')}: #{map.get($dark-surface-modern, 100)};
+      #{fn.var-name(cfg.$prefix, 'code-block-color')}: #{map.get($dark-surface-modern, 900)};
+      #{fn.var-name(cfg.$prefix, 'code-block-border')}: #{map.get($dark-surface-modern, 300)};
+    }
 
-	// 6. WCAG 2.2 reduced-motion support
-	@media (prefers-reduced-motion: reduce) {
-		:root {
-			#{fn.var-name(cfg.$prefix, 'duration-fast')}: 0ms;
-			#{fn.var-name(cfg.$prefix, 'duration-base')}: 0ms;
-			#{fn.var-name(cfg.$prefix, 'duration-slow')}: 0ms;
-		}
-	}
+    @if map.has-key(cfg.$resolved-themes, 'light') {
+      :root,
+      [data-theme='light'] {
+        @include _emit-surface-upgrade('light');
+      }
+    }
+
+    @if map.has-key(cfg.$resolved-themes, 'dark') {
+      [data-theme='dark'] {
+        @include _emit-surface-upgrade('dark');
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]),
+        [data-theme='system'] {
+          @include _emit-surface-upgrade('dark');
+        }
+      }
+    }
+  }
+
+  // 8. Progressive upgrade: runtime-reactive `color-mix()` (Safari 16.2+, Chrome 111+, Firefox 113+)
+  @supports (color: color-mix(in oklab, red, white)) {
+    :root {
+      @each $role, $_ in cfg.$resolved-colors {
+        @include _emit-shade-ramp-modern($role);
+      }
+      @each $name, $_ in cfg.$resolved-palette {
+        @include _emit-shade-ramp-modern('palette-#{$name}');
+      }
+    }
+
+    :root,
+    [data-theme='light'],
+    [data-theme='dark'] {
+      @include _emit-subtle-modern();
+    }
+
+    @if map.has-key(cfg.$resolved-themes, 'dark') {
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]),
+        [data-theme='system'] {
+          @include _emit-subtle-modern();
+        }
+      }
+    }
+  }
+
+  // 9. WCAG 2.2 reduced-motion support
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      #{fn.var-name(cfg.$prefix, 'duration-fast')}: 0ms;
+      #{fn.var-name(cfg.$prefix, 'duration-base')}: 0ms;
+      #{fn.var-name(cfg.$prefix, 'duration-slow')}: 0ms;
+    }
+  }
 }

@@ -1,539 +1,539 @@
 export interface NavItem {
-	label: string;
-	href: string;
+  label: string;
+  href: string;
 }
 
 export interface NavGroup {
-	title: string;
-	items: NavItem[];
+  title: string;
+  items: NavItem[];
 }
 
 export interface ComponentEntry {
-	name: string;
-	slug: string;
-	group: string;
-	subpath?: string;
-	summary: string;
+  name: string;
+  slug: string;
+  group: string;
+  subpath?: string;
+  summary: string;
 }
 
 export interface ComponentGroup {
-	title: string;
-	items: ComponentEntry[];
+  title: string;
+  items: ComponentEntry[];
 }
 
 export const semanticColors = [
-	{ role: 'brand', token: '--s-brand', hex: '#22193e', contrast: '16.45:1' },
-	{ role: 'accent', token: '--s-accent', hex: '#da3c10', contrast: '4.53:1' },
-	{ role: 'success', token: '--s-success', hex: '#237c13', contrast: '5.30:1' },
-	{ role: 'info', token: '--s-info', hex: '#0e66aa', contrast: '6.00:1' },
-	{ role: 'warning', token: '--s-warning', hex: '#a3630a', contrast: '4.83:1' },
-	{ role: 'danger', token: '--s-danger', hex: '#ac0c1c', contrast: '7.44:1' }
+  { role: 'brand', token: '--s-brand', hex: '#423666', contrast: '10.76:1' },
+  { role: 'accent', token: '--s-accent', hex: '#da3c10', contrast: '4.53:1' },
+  { role: 'success', token: '--s-success', hex: '#237c13', contrast: '5.30:1' },
+  { role: 'info', token: '--s-info', hex: '#0e66aa', contrast: '6.00:1' },
+  { role: 'warning', token: '--s-warning', hex: '#a3630a', contrast: '4.83:1' },
+  { role: 'danger', token: '--s-danger', hex: '#ac0c1c', contrast: '7.44:1' }
 ] as const;
 
 export const topDocGroups: NavGroup[] = [
-	{
-		title: 'Getting Started',
-		items: [
-			{ label: 'Philosophy', href: '/docs/philosophy' },
-			{ label: 'Installation', href: '/docs/installation' },
-			{ label: 'Configuration', href: '/docs/configuration' },
-			{ label: 'Migrating from Bootstrap', href: '/docs/migrating-from-bootstrap' }
-		]
-	},
-	{
-		title: 'Foundations',
-		items: [
-			{ label: 'Colors & Themes', href: '/docs/theming' },
-			{ label: 'Typography', href: '/docs/typography' },
-			{ label: 'Layout & Grid', href: '/docs/layout' },
-			{ label: 'Utilities', href: '/docs/utilities' },
-			{ label: 'Accessibility (WCAG 2.2)', href: '/docs/accessibility' }
-		]
-	}
+  {
+    title: 'Getting Started',
+    items: [
+      { label: 'Philosophy', href: '/docs/philosophy' },
+      { label: 'Installation', href: '/docs/installation' },
+      { label: 'Configuration', href: '/docs/configuration' },
+      { label: 'Migrating from Bootstrap', href: '/docs/migrating-from-bootstrap' }
+    ]
+  },
+  {
+    title: 'Foundations',
+    items: [
+      { label: 'Colors & Themes', href: '/docs/theming' },
+      { label: 'Typography', href: '/docs/typography' },
+      { label: 'Layout & Grid', href: '/docs/layout' },
+      { label: 'Utilities', href: '/docs/utilities' },
+      { label: 'Accessibility (WCAG 2.2)', href: '/docs/accessibility' }
+    ]
+  }
 ];
 
 export const bottomDocGroups: NavGroup[] = [
-	{
-		title: 'Resources',
-		items: [
-			{ label: 'Page Examples', href: '/docs/examples' },
-			{ label: 'Changelog', href: '/docs/changelog' }
-		]
-	}
+  {
+    title: 'Resources',
+    items: [
+      { label: 'Page Examples', href: '/docs/examples' },
+      { label: 'Changelog', href: '/docs/changelog' }
+    ]
+  }
 ];
 
 export const componentGroups: ComponentGroup[] = [
-	{
-		title: 'Layout & Grid',
-		items: [
-			{
-				name: 'Container',
-				slug: 'container',
-				group: 'Layout & Grid',
-				summary: 'Responsive max-width container with optional maxBreakpoint capping.'
-			},
-			{
-				name: 'Row',
-				slug: 'row',
-				group: 'Layout & Grid',
-				summary: 'Responsive grid row with configurable horizontal and vertical gutters.'
-			},
-			{
-				name: 'Col',
-				slug: 'col',
-				group: 'Layout & Grid',
-				summary: 'Responsive grid column supporting breakpoint spans and offsets.'
-			},
-			{
-				name: 'Stack',
-				slug: 'stack',
-				group: 'Layout & Grid',
-				summary:
-					'Vertical or horizontal flex stack component with a built-in default gap (plus VStack and HStack convenience wrappers).'
-			}
-		]
-	},
-	{
-		title: 'Buttons & Actions',
-		items: [
-			{
-				name: 'Button',
-				slug: 'button',
-				group: 'Buttons & Actions',
-				summary:
-					'Text button with iconLeft/iconRight height parity, width-preserving loading overlay, polymorphic href, and semantic/outline/ghost/surface variants.'
-			},
-			{
-				name: 'IconButton',
-				slug: 'icon-button',
-				group: 'Buttons & Actions',
-				summary:
-					'Dedicated icon-only button enforcing a required accessible label in TypeScript, 1:1 height parity with Button, defaulting to ghost.'
-			},
-			{
-				name: 'SegmentedControl',
-				slug: 'segmented-control',
-				group: 'Buttons & Actions',
-				summary: 'Single-select radio semantics rendered as a compact segmented control.'
-			},
-			{
-				name: 'Dropdown',
-				slug: 'dropdown',
-				group: 'Buttons & Actions',
-				summary:
-					'Trigger buttons or nav links opening menus with custom headers, dividers, active states, end alignment, and keyboard navigation.'
-			}
-		]
-	},
-	{
-		title: 'Form Controls',
-		items: [
-			{
-				name: 'Form',
-				slug: 'form',
-				group: 'Form Controls',
-				summary:
-					'Coordinates submit-first validation timing, Vuetify-style rules validators, optional Standard Schema (Zod/Valibot), and first-invalid-field focus.'
-			},
-			{
-				name: 'TextField',
-				slug: 'text-field',
-				group: 'Form Controls',
-				summary:
-					'Core text input (text, email, tel, url) with built-in label, hint, hideLabel, required indicator, form adornments, and optional input masking.'
-			},
-			{
-				name: 'Textarea',
-				slug: 'textarea',
-				group: 'Form Controls',
-				summary: 'Multi-line text input sharing the Form field contract and form adornments.'
-			},
-			{
-				name: 'PasswordInput',
-				slug: 'password-input',
-				group: 'Form Controls',
-				summary: 'Dedicated password field with a built-in accessible show/hide visibility toggle.'
-			},
-			{
-				name: 'SearchInput',
-				slug: 'search-input',
-				group: 'Form Controls',
-				summary: 'Dedicated search field with clear action and compact hideLabel support.'
-			},
-			{
-				name: 'Checkbox',
-				slug: 'checkbox',
-				group: 'Form Controls',
-				summary: 'Standalone boolean checkbox with indeterminate state and WCAG 2.2 touch targets.'
-			},
-			{
-				name: 'CheckboxGroup',
-				slug: 'checkbox-group',
-				group: 'Form Controls',
-				summary: 'Array-bound checkbox group built on Checkbox with fieldset and legend semantics.'
-			},
-			{
-				name: 'Radio',
-				slug: 'radio',
-				group: 'Form Controls',
-				summary: 'Individual radio button control.'
-			},
-			{
-				name: 'RadioGroup',
-				slug: 'radio-group',
-				group: 'Form Controls',
-				summary: 'Single-select radio group managing shared name, fieldset/legend, and value.'
-			},
-			{
-				name: 'Switch',
-				slug: 'switch',
-				group: 'Form Controls',
-				summary:
-					'Styled native <input type="checkbox" role="switch"> keeping native form and keyboard behavior.'
-			},
-			{
-				name: 'Select',
-				slug: 'select',
-				group: 'Form Controls',
-				summary:
-					'Searchable single & multi-select / Combobox with dropdown search input, dismissible chips, item creation, TreeView integration, and virtualization.'
-			},
-			{
-				name: 'NumberInput',
-				slug: 'number-input',
-				group: 'Form Controls',
-				summary:
-					'Locale-aware numeric input supporting currency, percentage, and fixed or dynamic decimal precision.'
-			},
-			{
-				name: 'DateInput',
-				slug: 'date-input',
-				group: 'Form Controls',
-				summary: 'Cross-browser date input built on Switchback UI’s shared temporal engine.'
-			},
-			{
-				name: 'DateTimeInput',
-				slug: 'date-time-input',
-				group: 'Form Controls',
-				summary: 'Cross-browser date and time input on the shared temporal engine.'
-			},
-			{
-				name: 'TimeInput',
-				slug: 'time-input',
-				group: 'Form Controls',
-				summary: 'Cross-browser time picker on the shared temporal engine.'
-			},
-			{
-				name: 'MonthInput',
-				slug: 'month-input',
-				group: 'Form Controls',
-				summary: 'Cross-browser month picker (avoiding Firefox missing native type="month").'
-			},
-			{
-				name: 'YearInput',
-				slug: 'year-input',
-				group: 'Form Controls',
-				summary: 'Dedicated year picker on the shared temporal engine.'
-			},
-			{
-				name: 'ColorInput',
-				slug: 'color-input',
-				group: 'Form Controls',
-				summary:
-					'Two-section picker (predefined swatches + custom HSL slider outputting hex) with progressive EyeDropper API support.'
-			},
-			{
-				name: 'Dropzone',
-				slug: 'dropzone',
-				group: 'Form Controls',
-				summary: 'Accessible drag-and-drop and click-to-browse file upload zone.'
-			},
-			{
-				name: 'Range',
-				slug: 'range',
-				group: 'Form Controls',
-				summary: 'Range slider built on native <input type="range"> with optional dual-thumb mode.'
-			},
-			{
-				name: 'RichTextEditor',
-				slug: 'rich-text-editor',
-				group: 'Form Controls',
-				subpath: 'switchback-ui/rich-text',
-				summary: 'Tiptap-backed rich text editor isolated on an optional-peer subpath export.'
-			},
-			{
-				name: 'SafeHtml',
-				slug: 'safe-html',
-				group: 'Form Controls',
-				summary:
-					'Lightweight allowlist-sanitized HTML & TipTap JSON renderer without bundling Tiptap.'
-			}
-		]
-	},
-	{
-		title: 'Navigation & Shells',
-		items: [
-			{
-				name: 'AppNav',
-				slug: 'app-nav',
-				group: 'Navigation & Shells',
-				summary:
-					'Responsive app shell: mobile bottom bar (< lg), desktop icon rail (lg+), and expandable sidebar (xl+).'
-			},
-			{
-				name: 'SideNav',
-				slug: 'side-nav',
-				group: 'Navigation & Shells',
-				summary:
-					'Sticky independently scrolling desktop sidebar paired with a mobile drawer, toolbar, and header actions.'
-			},
-			{
-				name: 'Navbar',
-				slug: 'navbar',
-				group: 'Navigation & Shells',
-				summary:
-					'Responsive top bar with brand, toggler, nav links, dropdowns, and right-aligned actions.'
-			},
-			{
-				name: 'Nav',
-				slug: 'nav',
-				group: 'Navigation & Shells',
-				summary:
-					'Flexible navigation list primitive for horizontal bars, pills, and vertical menus.'
-			},
-			{
-				name: 'Breadcrumb',
-				slug: 'breadcrumb',
-				group: 'Navigation & Shells',
-				summary: 'Accessible hierarchical breadcrumb trail with aria-current="page".'
-			},
-			{
-				name: 'Tab',
-				slug: 'tab',
-				group: 'Navigation & Shells',
-				summary: 'Accessible tablist and panels with WCAG 2.2 arrow-key navigation.'
-			},
-			{
-				name: 'ThemeSwitch',
-				slug: 'theme-switch',
-				group: 'Navigation & Shells',
-				summary:
-					'Reactive theme switcher (toggle, icon-button, and custom snippet modes) supporting light, dark, system, and custom themes.'
-			},
-			{
-				name: 'Stepper',
-				slug: 'stepper',
-				group: 'Navigation & Shells',
-				summary: 'Multi-step progress and workflow navigation component.'
-			}
-		]
-	},
-	{
-		title: 'Data Display',
-		items: [
-			{
-				name: 'Table',
-				slug: 'table',
-				group: 'Data Display',
-				summary:
-					'Lightweight styled HTML table for unstructured/static data without data-grid overhead.'
-			},
-			{
-				name: 'DataTable',
-				slug: 'data-table',
-				group: 'Data Display',
-				summary:
-					'In-house typed grid with custom cell snippets, sorting, global search, pagination & virtualization, sticky headers, checkbox selection, expandable rows, state persistence, and inline editing.'
-			},
-			{
-				name: 'TreeView',
-				slug: 'tree-view',
-				group: 'Data Display',
-				summary:
-					'Standalone accessible hierarchical tree (ARIA treeview keyboard pattern), also reusable inside Select.'
-			},
-			{
-				name: 'Card',
-				slug: 'card',
-				group: 'Data Display',
-				summary: 'Flexible surface container with header, body, media, and footer snippets.'
-			},
-			{
-				name: 'Accordion',
-				slug: 'accordion',
-				group: 'Data Display',
-				summary: 'Accessible disclosure panels supporting single or multi-expand modes.'
-			},
-			{
-				name: 'ListGroup',
-				slug: 'list-group',
-				group: 'Data Display',
-				summary: 'Structured vertical list for static items, links, and interactive actions.'
-			},
-			{
-				name: 'Badge',
-				slug: 'badge',
-				group: 'Data Display',
-				summary: 'Compact status and count indicator across semantic and surface variants.'
-			},
-			{
-				name: 'Chip',
-				slug: 'chip',
-				group: 'Data Display',
-				summary: 'Interactive and dismissible tag component.'
-			},
-			{
-				name: 'SortableCards',
-				slug: 'sortable-cards',
-				group: 'Data Display',
-				summary:
-					'In-house drag-and-drop reorderable list/cards with full keyboard reordering and aria-live announcements.'
-			}
-		]
-	},
-	{
-		title: 'Overlays & Feedback',
-		items: [
-			{
-				name: 'Dialog',
-				slug: 'dialog',
-				group: 'Overlays & Feedback',
-				summary:
-					'Built on native <dialog> with focus management, Escape/backdrop handling, and compound sub-parts.'
-			},
-			{
-				name: 'Drawer',
-				slug: 'drawer',
-				group: 'Overlays & Feedback',
-				summary: 'Edge-anchored slide-over panel for navigation, filters, and detail views.'
-			},
-			{
-				name: 'Alert',
-				slug: 'alert',
-				group: 'Overlays & Feedback',
-				summary: 'Contextual inline feedback banner across all semantic color roles.'
-			},
-			{
-				name: 'Toast',
-				slug: 'toast',
-				group: 'Overlays & Feedback',
-				summary:
-					'Declarative Toast paired with a <Toaster> container and imperative Svelte 5 reactive store.'
-			},
-			{
-				name: 'Popover',
-				slug: 'popover',
-				group: 'Overlays & Feedback',
-				summary: 'In-house positioned floating panel (no Floating UI runtime dependency).'
-			},
-			{
-				name: 'Tooltip',
-				slug: 'tooltip',
-				group: 'Overlays & Feedback',
-				summary: 'Accessible hover/focus micro-label with WCAG 2.2 hoverable content support.'
-			},
-			{
-				name: 'Spinner',
-				slug: 'spinner',
-				group: 'Overlays & Feedback',
-				summary:
-					'Indeterminate loading indicator (border and grow styles) with accessible status semantics.'
-			},
-			{
-				name: 'Progress',
-				slug: 'progress',
-				group: 'Overlays & Feedback',
-				summary:
-					'Determinate and indeterminate progress bar with proper progressbar ARIA attributes.'
-			}
-		]
-	},
-	{
-		title: 'Media',
-		items: [
-			{
-				name: 'Avatar',
-				slug: 'avatar',
-				group: 'Media',
-				summary:
-					'User avatar supporting images, initials fallback, sizes, and semantic/surface tones.'
-			},
-			{
-				name: 'AvatarGroup',
-				slug: 'avatar-group',
-				group: 'Media',
-				summary: 'Stacked overlapping avatar cluster with accessible overflow count.'
-			},
-			{
-				name: 'AspectRatio',
-				slug: 'aspect-ratio',
-				group: 'Media',
-				summary: 'Responsive container preserving media aspect ratios without layout shift.'
-			},
-			{
-				name: 'Image',
-				slug: 'image',
-				group: 'Media',
-				summary:
-					'Zero-CLS image component exploring Vite build-time resizing and format optimization.'
-			}
-		]
-	},
-	{
-		title: 'Developer Tools',
-		items: [
-			{
-				name: 'DevToolbar',
-				slug: 'dev-toolbar',
-				group: 'Developer Tools',
-				subpath: 'switchback-ui/dev',
-				summary:
-					'Dev-only bar defaulting to import.meta.env.DEV coordinating --dev-toolbar-offset with sticky nav shells.'
-			},
-			{
-				name: 'DevMqHelper',
-				slug: 'dev-mq-helper',
-				group: 'Developer Tools',
-				subpath: 'switchback-ui/dev',
-				summary: 'Floating active breakpoint indicator for responsive QA.'
-			},
-			{
-				name: 'DevNote',
-				slug: 'dev-note',
-				group: 'Developer Tools',
-				subpath: 'switchback-ui/dev',
-				summary: 'Inline dev-only callout notes.'
-			},
-			{
-				name: 'Debug',
-				slug: 'debug',
-				group: 'Developer Tools',
-				subpath: 'switchback-ui/dev',
-				summary:
-					'JSON state inspector rendering clean plain monospace text by default, progressively enhancing with syntax highlighting when optional peer shiki is installed.'
-			}
-		]
-	}
+  {
+    title: 'Layout & Grid',
+    items: [
+      {
+        name: 'Container',
+        slug: 'container',
+        group: 'Layout & Grid',
+        summary: 'Responsive max-width container with optional maxBreakpoint capping.'
+      },
+      {
+        name: 'Row',
+        slug: 'row',
+        group: 'Layout & Grid',
+        summary: 'Responsive grid row with configurable horizontal and vertical gutters.'
+      },
+      {
+        name: 'Col',
+        slug: 'col',
+        group: 'Layout & Grid',
+        summary: 'Responsive grid column supporting breakpoint spans and offsets.'
+      },
+      {
+        name: 'Stack',
+        slug: 'stack',
+        group: 'Layout & Grid',
+        summary:
+          'Vertical or horizontal flex stack component with a built-in default gap (plus VStack and HStack convenience wrappers).'
+      }
+    ]
+  },
+  {
+    title: 'Buttons & Actions',
+    items: [
+      {
+        name: 'Button',
+        slug: 'button',
+        group: 'Buttons & Actions',
+        summary:
+          'Text button with iconLeft/iconRight height parity, width-preserving loading overlay, polymorphic href, and semantic/outline/ghost/surface variants.'
+      },
+      {
+        name: 'IconButton',
+        slug: 'icon-button',
+        group: 'Buttons & Actions',
+        summary:
+          'Dedicated icon-only button enforcing a required accessible label in TypeScript, 1:1 height parity with Button, defaulting to ghost.'
+      },
+      {
+        name: 'SegmentedControl',
+        slug: 'segmented-control',
+        group: 'Buttons & Actions',
+        summary: 'Single-select radio semantics rendered as a compact segmented control.'
+      },
+      {
+        name: 'Dropdown',
+        slug: 'dropdown',
+        group: 'Buttons & Actions',
+        summary:
+          'Trigger buttons or nav links opening menus with custom headers, dividers, active states, end alignment, and keyboard navigation.'
+      }
+    ]
+  },
+  {
+    title: 'Form Controls',
+    items: [
+      {
+        name: 'Form',
+        slug: 'form',
+        group: 'Form Controls',
+        summary:
+          'Coordinates submit-first validation timing, Vuetify-style rules validators, optional Standard Schema (Zod/Valibot), and first-invalid-field focus.'
+      },
+      {
+        name: 'TextField',
+        slug: 'text-field',
+        group: 'Form Controls',
+        summary:
+          'Core text input (text, email, tel, url) with built-in label, hint, hideLabel, required indicator, form adornments, and optional input masking.'
+      },
+      {
+        name: 'Textarea',
+        slug: 'textarea',
+        group: 'Form Controls',
+        summary: 'Multi-line text input sharing the Form field contract and form adornments.'
+      },
+      {
+        name: 'PasswordInput',
+        slug: 'password-input',
+        group: 'Form Controls',
+        summary: 'Dedicated password field with a built-in accessible show/hide visibility toggle.'
+      },
+      {
+        name: 'SearchInput',
+        slug: 'search-input',
+        group: 'Form Controls',
+        summary: 'Dedicated search field with clear action and compact hideLabel support.'
+      },
+      {
+        name: 'Checkbox',
+        slug: 'checkbox',
+        group: 'Form Controls',
+        summary: 'Standalone boolean checkbox with indeterminate state and WCAG 2.2 touch targets.'
+      },
+      {
+        name: 'CheckboxGroup',
+        slug: 'checkbox-group',
+        group: 'Form Controls',
+        summary: 'Array-bound checkbox group built on Checkbox with fieldset and legend semantics.'
+      },
+      {
+        name: 'Radio',
+        slug: 'radio',
+        group: 'Form Controls',
+        summary: 'Individual radio button control.'
+      },
+      {
+        name: 'RadioGroup',
+        slug: 'radio-group',
+        group: 'Form Controls',
+        summary: 'Single-select radio group managing shared name, fieldset/legend, and value.'
+      },
+      {
+        name: 'Switch',
+        slug: 'switch',
+        group: 'Form Controls',
+        summary:
+          'Styled native <input type="checkbox" role="switch"> keeping native form and keyboard behavior.'
+      },
+      {
+        name: 'Select',
+        slug: 'select',
+        group: 'Form Controls',
+        summary:
+          'Searchable single & multi-select / Combobox with dropdown search input, dismissible chips, item creation, TreeView integration, and virtualization.'
+      },
+      {
+        name: 'NumberInput',
+        slug: 'number-input',
+        group: 'Form Controls',
+        summary:
+          'Locale-aware numeric input supporting currency, percentage, and fixed or dynamic decimal precision.'
+      },
+      {
+        name: 'DateInput',
+        slug: 'date-input',
+        group: 'Form Controls',
+        summary: 'Cross-browser date input built on Switchback UI’s shared temporal engine.'
+      },
+      {
+        name: 'DateTimeInput',
+        slug: 'date-time-input',
+        group: 'Form Controls',
+        summary: 'Cross-browser date and time input on the shared temporal engine.'
+      },
+      {
+        name: 'TimeInput',
+        slug: 'time-input',
+        group: 'Form Controls',
+        summary: 'Cross-browser time picker on the shared temporal engine.'
+      },
+      {
+        name: 'MonthInput',
+        slug: 'month-input',
+        group: 'Form Controls',
+        summary: 'Cross-browser month picker (avoiding Firefox missing native type="month").'
+      },
+      {
+        name: 'YearInput',
+        slug: 'year-input',
+        group: 'Form Controls',
+        summary: 'Dedicated year picker on the shared temporal engine.'
+      },
+      {
+        name: 'ColorInput',
+        slug: 'color-input',
+        group: 'Form Controls',
+        summary:
+          'Two-section picker (predefined swatches + custom HSL slider outputting hex) with progressive EyeDropper API support.'
+      },
+      {
+        name: 'Dropzone',
+        slug: 'dropzone',
+        group: 'Form Controls',
+        summary: 'Accessible drag-and-drop and click-to-browse file upload zone.'
+      },
+      {
+        name: 'Range',
+        slug: 'range',
+        group: 'Form Controls',
+        summary: 'Range slider built on native <input type="range"> with optional dual-thumb mode.'
+      },
+      {
+        name: 'RichTextEditor',
+        slug: 'rich-text-editor',
+        group: 'Form Controls',
+        subpath: 'switchback-ui/rich-text',
+        summary: 'Tiptap-backed rich text editor isolated on an optional-peer subpath export.'
+      },
+      {
+        name: 'SafeHtml',
+        slug: 'safe-html',
+        group: 'Form Controls',
+        summary:
+          'Lightweight allowlist-sanitized HTML & TipTap JSON renderer without bundling Tiptap.'
+      }
+    ]
+  },
+  {
+    title: 'Navigation & Shells',
+    items: [
+      {
+        name: 'AppNav',
+        slug: 'app-nav',
+        group: 'Navigation & Shells',
+        summary:
+          'Responsive app shell: mobile bottom bar (< lg), desktop icon rail (lg+), and expandable sidebar (xl+).'
+      },
+      {
+        name: 'SideNav',
+        slug: 'side-nav',
+        group: 'Navigation & Shells',
+        summary:
+          'Sticky independently scrolling desktop sidebar paired with a mobile drawer, toolbar, and header actions.'
+      },
+      {
+        name: 'Navbar',
+        slug: 'navbar',
+        group: 'Navigation & Shells',
+        summary:
+          'Responsive top bar with brand, toggler, nav links, dropdowns, and right-aligned actions.'
+      },
+      {
+        name: 'Nav',
+        slug: 'nav',
+        group: 'Navigation & Shells',
+        summary:
+          'Flexible navigation list primitive for horizontal bars, pills, and vertical menus.'
+      },
+      {
+        name: 'Breadcrumb',
+        slug: 'breadcrumb',
+        group: 'Navigation & Shells',
+        summary: 'Accessible hierarchical breadcrumb trail with aria-current="page".'
+      },
+      {
+        name: 'Tab',
+        slug: 'tab',
+        group: 'Navigation & Shells',
+        summary: 'Accessible tablist and panels with WCAG 2.2 arrow-key navigation.'
+      },
+      {
+        name: 'ThemeSwitch',
+        slug: 'theme-switch',
+        group: 'Navigation & Shells',
+        summary:
+          'Reactive theme switcher (toggle, icon-button, and custom snippet modes) supporting light, dark, system, and custom themes.'
+      },
+      {
+        name: 'Stepper',
+        slug: 'stepper',
+        group: 'Navigation & Shells',
+        summary: 'Multi-step progress and workflow navigation component.'
+      }
+    ]
+  },
+  {
+    title: 'Data Display',
+    items: [
+      {
+        name: 'Table',
+        slug: 'table',
+        group: 'Data Display',
+        summary:
+          'Lightweight styled HTML table for unstructured/static data without data-grid overhead.'
+      },
+      {
+        name: 'DataTable',
+        slug: 'data-table',
+        group: 'Data Display',
+        summary:
+          'In-house typed grid with custom cell snippets, sorting, global search, pagination & virtualization, sticky headers, checkbox selection, expandable rows, state persistence, and inline editing.'
+      },
+      {
+        name: 'TreeView',
+        slug: 'tree-view',
+        group: 'Data Display',
+        summary:
+          'Standalone accessible hierarchical tree (ARIA treeview keyboard pattern), also reusable inside Select.'
+      },
+      {
+        name: 'Card',
+        slug: 'card',
+        group: 'Data Display',
+        summary: 'Flexible surface container with header, body, media, and footer snippets.'
+      },
+      {
+        name: 'Accordion',
+        slug: 'accordion',
+        group: 'Data Display',
+        summary: 'Accessible disclosure panels supporting single or multi-expand modes.'
+      },
+      {
+        name: 'ListGroup',
+        slug: 'list-group',
+        group: 'Data Display',
+        summary: 'Structured vertical list for static items, links, and interactive actions.'
+      },
+      {
+        name: 'Badge',
+        slug: 'badge',
+        group: 'Data Display',
+        summary: 'Compact status and count indicator across semantic and surface variants.'
+      },
+      {
+        name: 'Chip',
+        slug: 'chip',
+        group: 'Data Display',
+        summary: 'Interactive and dismissible tag component.'
+      },
+      {
+        name: 'SortableCards',
+        slug: 'sortable-cards',
+        group: 'Data Display',
+        summary:
+          'In-house drag-and-drop reorderable list/cards with full keyboard reordering and aria-live announcements.'
+      }
+    ]
+  },
+  {
+    title: 'Overlays & Feedback',
+    items: [
+      {
+        name: 'Dialog',
+        slug: 'dialog',
+        group: 'Overlays & Feedback',
+        summary:
+          'Built on native <dialog> with focus management, Escape/backdrop handling, and compound sub-parts.'
+      },
+      {
+        name: 'Drawer',
+        slug: 'drawer',
+        group: 'Overlays & Feedback',
+        summary: 'Edge-anchored slide-over panel for navigation, filters, and detail views.'
+      },
+      {
+        name: 'Alert',
+        slug: 'alert',
+        group: 'Overlays & Feedback',
+        summary: 'Contextual inline feedback banner across all semantic color roles.'
+      },
+      {
+        name: 'Toast',
+        slug: 'toast',
+        group: 'Overlays & Feedback',
+        summary:
+          'Declarative Toast paired with a <Toaster> container and imperative Svelte 5 reactive store.'
+      },
+      {
+        name: 'Popover',
+        slug: 'popover',
+        group: 'Overlays & Feedback',
+        summary: 'In-house positioned floating panel (no Floating UI runtime dependency).'
+      },
+      {
+        name: 'Tooltip',
+        slug: 'tooltip',
+        group: 'Overlays & Feedback',
+        summary: 'Accessible hover/focus micro-label with WCAG 2.2 hoverable content support.'
+      },
+      {
+        name: 'Spinner',
+        slug: 'spinner',
+        group: 'Overlays & Feedback',
+        summary:
+          'Indeterminate loading indicator (border and grow styles) with accessible status semantics.'
+      },
+      {
+        name: 'Progress',
+        slug: 'progress',
+        group: 'Overlays & Feedback',
+        summary:
+          'Determinate and indeterminate progress bar with proper progressbar ARIA attributes.'
+      }
+    ]
+  },
+  {
+    title: 'Media',
+    items: [
+      {
+        name: 'Avatar',
+        slug: 'avatar',
+        group: 'Media',
+        summary:
+          'User avatar supporting images, initials fallback, sizes, and semantic/surface tones.'
+      },
+      {
+        name: 'AvatarGroup',
+        slug: 'avatar-group',
+        group: 'Media',
+        summary: 'Stacked overlapping avatar cluster with accessible overflow count.'
+      },
+      {
+        name: 'AspectRatio',
+        slug: 'aspect-ratio',
+        group: 'Media',
+        summary: 'Responsive container preserving media aspect ratios without layout shift.'
+      },
+      {
+        name: 'Image',
+        slug: 'image',
+        group: 'Media',
+        summary:
+          'Zero-CLS image component exploring Vite build-time resizing and format optimization.'
+      }
+    ]
+  },
+  {
+    title: 'Developer Tools',
+    items: [
+      {
+        name: 'DevToolbar',
+        slug: 'dev-toolbar',
+        group: 'Developer Tools',
+        subpath: 'switchback-ui/dev',
+        summary:
+          'Dev-only bar defaulting to import.meta.env.DEV coordinating --dev-toolbar-offset with sticky nav shells.'
+      },
+      {
+        name: 'DevMqHelper',
+        slug: 'dev-mq-helper',
+        group: 'Developer Tools',
+        subpath: 'switchback-ui/dev',
+        summary: 'Floating active breakpoint indicator for responsive QA.'
+      },
+      {
+        name: 'DevNote',
+        slug: 'dev-note',
+        group: 'Developer Tools',
+        subpath: 'switchback-ui/dev',
+        summary: 'Inline dev-only callout notes.'
+      },
+      {
+        name: 'Debug',
+        slug: 'debug',
+        group: 'Developer Tools',
+        subpath: 'switchback-ui/dev',
+        summary:
+          'JSON state inspector rendering clean plain monospace text by default, progressively enhancing with syntax highlighting when optional peer shiki is installed.'
+      }
+    ]
+  }
 ];
 
 export const allComponents: ComponentEntry[] = componentGroups.flatMap((group) => group.items);
 
 export const componentsBySlug: Record<string, ComponentEntry> = Object.fromEntries(
-	allComponents.map((item) => [item.slug, item])
+  allComponents.map((item) => [item.slug, item])
 );
 
 export const flatNavItems: NavItem[] = [
-	...topDocGroups.flatMap((g) => g.items),
-	{ label: 'All Components', href: '/docs/components' },
-	...allComponents.map((c) => ({ label: c.name, href: `/docs/components/${c.slug}` })),
-	...bottomDocGroups.flatMap((g) => g.items)
+  ...topDocGroups.flatMap((g) => g.items),
+  { label: 'All Components', href: '/docs/components' },
+  ...allComponents.map((c) => ({ label: c.name, href: `/docs/components/${c.slug}` })),
+  ...bottomDocGroups.flatMap((g) => g.items)
 ];
 
 export function getPager(currentPath: string): { prev: NavItem | null; next: NavItem | null } {
-	const index = flatNavItems.findIndex((item) => item.href === currentPath);
-	if (index === -1) return { prev: null, next: null };
-	return {
-		prev: index > 0 ? flatNavItems[index - 1] : null,
-		next: index < flatNavItems.length - 1 ? flatNavItems[index + 1] : null
-	};
+  const index = flatNavItems.findIndex((item) => item.href === currentPath);
+  if (index === -1) return { prev: null, next: null };
+  return {
+    prev: index > 0 ? flatNavItems[index - 1] : null,
+    next: index < flatNavItems.length - 1 ? flatNavItems[index + 1] : null
+  };
 }

@@ -3,222 +3,261 @@
 @use 'functions' as fn;
 @use 'mixins' as mx;
 
-$_surface-steps: (0, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900);
+$_surface-steps: (100, 200, 300, 400, 500, 600, 700, 800, 900);
 
 @layer switchback.utilities {
-	// Semantic color utilities (Bootstrap 6-style fg-* / bg-* / fg-contrast-* split)
-	@each $role, $_ in cfg.$resolved-colors {
-		.bg-#{$role} {
-			background-color: fn.css-var(cfg.$prefix, $role);
-		}
+  // Semantic color utilities (Bootstrap 6-style fg-* / bg-* / fg-contrast-* split)
+  @each $role, $_ in cfg.$resolved-colors {
+    .bg-#{$role} {
+      background-color: fn.css-var(cfg.$prefix, $role);
+    }
 
-		.bg-#{$role}-subtle {
-			background-color: fn.css-var(cfg.$prefix, '#{$role}-subtle');
-		}
+    .bg-#{$role}-subtle {
+      background-color: fn.css-var(cfg.$prefix, '#{$role}-subtle');
+    }
 
-		.fg-#{$role} {
-			color: fn.css-var(cfg.$prefix, $role);
-		}
+    .fg-#{$role} {
+      color: fn.css-var(cfg.$prefix, '#{$role}-text');
+    }
 
-		.fg-contrast-#{$role} {
-			color: fn.css-var(cfg.$prefix, '#{$role}-on');
-		}
+    .fg-contrast-#{$role} {
+      color: fn.css-var(cfg.$prefix, '#{$role}-on');
+    }
 
-		.border-#{$role} {
-			border-color: fn.css-var(cfg.$prefix, $role);
-		}
-	}
+    .border-#{$role} {
+      border-color: fn.css-var(cfg.$prefix, $role);
+    }
 
-	// Surface scale utilities
-	@each $step in $_surface-steps {
-		.bg-surface-#{$step} {
-			background-color: fn.css-var(cfg.$prefix, 'surface-#{$step}');
-		}
+    .border-#{$role}-subtle {
+      border-color: fn.css-var(cfg.$prefix, '#{$role}-border');
+    }
+  }
 
-		.fg-surface-#{$step} {
-			color: fn.css-var(cfg.$prefix, 'surface-#{$step}');
-		}
-	}
+  // Surface scale utilities
+  .bg-surface {
+    background-color: fn.css-var(cfg.$prefix, 'surface');
+  }
 
-	.fg-muted {
-		color: fn.css-var(cfg.$prefix, 'text-muted');
-	}
+  .fg-surface {
+    color: fn.css-var(cfg.$prefix, 'surface');
+  }
 
-	// Elevation utilities (0-4)
-	@for $level from 0 through 4 {
-		.elevation-#{$level} {
-			box-shadow: fn.css-var(cfg.$prefix, 'elevation-#{$level}');
-		}
-	}
+  @each $step in $_surface-steps {
+    .bg-surface-#{$step} {
+      background-color: fn.css-var(cfg.$prefix, 'surface-#{$step}');
+    }
 
-	// Logical spacing utilities (0-8)
-	@each $step, $_ in cfg.$resolved-spacers {
-		$val: fn.css-var(cfg.$prefix, 'space-#{$step}');
+    .fg-surface-#{$step} {
+      color: fn.css-var(cfg.$prefix, 'surface-#{$step}');
+    }
+  }
 
-		.p-#{$step} {
-			padding: $val;
-		}
-		.px-#{$step} {
-			padding-inline: $val;
-		}
-		.py-#{$step} {
-			padding-block: $val;
-		}
-		.pt-#{$step} {
-			padding-block-start: $val;
-		}
-		.pb-#{$step} {
-			padding-block-end: $val;
-		}
-		.ps-#{$step} {
-			padding-inline-start: $val;
-		}
-		.pe-#{$step} {
-			padding-inline-end: $val;
-		}
+  .fg-muted {
+    color: fn.css-var(cfg.$prefix, 'text-muted');
+  }
 
-		.m-#{$step} {
-			margin: $val;
-		}
-		.mx-#{$step} {
-			margin-inline: $val;
-		}
-		.my-#{$step} {
-			margin-block: $val;
-		}
-		.mt-#{$step} {
-			margin-block-start: $val;
-		}
-		.mb-#{$step} {
-			margin-block-end: $val;
-		}
-		.ms-#{$step} {
-			margin-inline-start: $val;
-		}
-		.me-#{$step} {
-			margin-inline-end: $val;
-		}
+  // Elevation utilities (0-4)
+  @for $level from 0 through 4 {
+    .elevation-#{$level} {
+      box-shadow: fn.css-var(cfg.$prefix, 'elevation-#{$level}');
+    }
+  }
 
-		.gap-#{$step} {
-			gap: $val;
-		}
-	}
+  // Logical spacing utilities (0-8)
+  @each $step, $_ in cfg.$resolved-spacers {
+    $val: fn.css-var(cfg.$prefix, 'space-#{$step}');
 
-	// Border-radius utilities
-	.rounded-0 {
-		border-radius: 0;
-	}
+    .p-#{$step} {
+      padding: $val;
+    }
+    .px-#{$step} {
+      padding-inline: $val;
+    }
+    .py-#{$step} {
+      padding-block: $val;
+    }
+    .pt-#{$step} {
+      padding-block-start: $val;
+    }
+    .pb-#{$step} {
+      padding-block-end: $val;
+    }
+    .ps-#{$step} {
+      padding-inline-start: $val;
+    }
+    .pe-#{$step} {
+      padding-inline-end: $val;
+    }
 
-	@each $name, $_ in cfg.$resolved-radii {
-		.rounded-#{$name} {
-			border-radius: fn.css-var(cfg.$prefix, 'radius-#{$name}');
-		}
-	}
+    .m-#{$step} {
+      margin: $val;
+    }
+    .mx-#{$step} {
+      margin-inline: $val;
+    }
+    .my-#{$step} {
+      margin-block: $val;
+    }
+    .mt-#{$step} {
+      margin-block-start: $val;
+    }
+    .mb-#{$step} {
+      margin-block-end: $val;
+    }
+    .ms-#{$step} {
+      margin-inline-start: $val;
+    }
+    .me-#{$step} {
+      margin-inline-end: $val;
+    }
 
-	// Typography utilities (strictly typography/alignment; colors use fg-*)
-	@for $level from 1 through 6 {
-		.h#{$level} {
-			font-size: fn.css-var(cfg.$prefix, 'font-size-h#{$level}');
-			font-weight: fn.css-var(cfg.$prefix, 'font-weight-bold');
-			line-height: fn.css-var(cfg.$prefix, 'line-height-heading');
-			letter-spacing: fn.css-var(cfg.$prefix, 'letter-spacing-tight');
-		}
-	}
+    @if $step != 0 {
+      $neg: calc(#{$val} * -1);
 
-	@each $size in ('xs', 'sm', 'base', 'lg') {
-		.text-#{$size} {
-			font-size: fn.css-var(cfg.$prefix, 'font-size-#{$size}');
-		}
-	}
+      .m-n#{$step} {
+        margin: $neg;
+      }
+      .mx-n#{$step} {
+        margin-inline: $neg;
+      }
+      .my-n#{$step} {
+        margin-block: $neg;
+      }
+      .mt-n#{$step} {
+        margin-block-start: $neg;
+      }
+      .mb-n#{$step} {
+        margin-block-end: $neg;
+      }
+      .ms-n#{$step} {
+        margin-inline-start: $neg;
+      }
+      .me-n#{$step} {
+        margin-inline-end: $neg;
+      }
+    }
 
-	@each $weight in ('normal', 'medium', 'semibold', 'bold') {
-		.fw-#{$weight} {
-			font-weight: fn.css-var(cfg.$prefix, 'font-weight-#{$weight}');
-		}
-	}
+    .gap-#{$step} {
+      gap: $val;
+    }
+  }
 
-	.font-sans {
-		font-family: fn.css-var(cfg.$prefix, 'font-sans');
-	}
+  // Border-radius utilities
+  .rounded-0 {
+    border-radius: 0;
+  }
 
-	.font-mono {
-		font-family: fn.css-var(cfg.$prefix, 'font-mono');
-	}
+  @each $name, $_ in cfg.$resolved-radii {
+    .rounded-#{$name} {
+      border-radius: fn.css-var(cfg.$prefix, 'radius-#{$name}');
+    }
+  }
 
-	.text-start {
-		text-align: start;
-	}
+  // Typography utilities (strictly typography/alignment; colors use fg-*)
+  @for $level from 1 through 6 {
+    .h#{$level} {
+      font-size: fn.css-var(cfg.$prefix, 'font-size-h#{$level}');
+      font-weight: fn.css-var(cfg.$prefix, 'font-weight-bold');
+      line-height: fn.css-var(cfg.$prefix, 'line-height-heading');
+      letter-spacing: fn.css-var(cfg.$prefix, 'letter-spacing-tight');
+    }
+  }
 
-	.text-center {
-		text-align: center;
-	}
+  @each $size in ('xs', 'sm', 'base', 'lg') {
+    .text-#{$size} {
+      font-size: fn.css-var(cfg.$prefix, 'font-size-#{$size}');
+    }
+  }
 
-	.text-end {
-		text-align: end;
-	}
+  @each $weight in ('normal', 'medium', 'semibold', 'bold') {
+    .fw-#{$weight} {
+      font-weight: fn.css-var(cfg.$prefix, 'font-weight-#{$weight}');
+    }
+  }
 
-	.text-uppercase {
-		text-transform: uppercase;
-		letter-spacing: fn.css-var(cfg.$prefix, 'letter-spacing-wide');
-	}
+  .font-sans {
+    font-family: fn.css-var(cfg.$prefix, 'font-sans');
+  }
 
-	.text-lowercase {
-		text-transform: lowercase;
-	}
+  .font-mono {
+    font-family: fn.css-var(cfg.$prefix, 'font-mono');
+  }
 
-	.text-capitalize {
-		text-transform: capitalize;
-	}
+  .text-start {
+    text-align: start;
+  }
 
-	.text-nowrap {
-		white-space: nowrap;
-	}
+  .text-center {
+    text-align: center;
+  }
 
-	.text-balance {
-		text-wrap: balance;
-	}
+  .text-end {
+    text-align: end;
+  }
 
-	.list-unstyled {
-		list-style: none;
-		padding-inline-start: 0;
-	}
+  .text-uppercase {
+    text-transform: uppercase;
+    letter-spacing: fn.css-var(cfg.$prefix, 'letter-spacing-wide');
+  }
 
-	// Helpers
-	.visually-hidden {
-		@include mx.visually-hidden;
-	}
+  .text-lowercase {
+    text-transform: lowercase;
+  }
 
-	.visually-hidden-focusable:not(:focus):not(:focus-within) {
-		@include mx.visually-hidden;
-	}
+  .text-capitalize {
+    text-transform: capitalize;
+  }
 
-	.stretched-link::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		z-index: 1;
-	}
+  .text-nowrap {
+    white-space: nowrap;
+  }
 
-	.vr {
-		display: inline-block;
-		align-self: stretch;
-		inline-size: fn.css-var(cfg.$prefix, 'border-width');
-		min-block-size: 1em;
-		background-color: fn.css-var(cfg.$prefix, 'border-color-strong');
-	}
+  .text-balance {
+    text-wrap: balance;
+  }
 
-	.truncate {
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
+  .list-unstyled {
+    list-style: none;
+    padding-inline-start: 0;
+  }
 
-	@for $lines from 2 through 4 {
-		.line-clamp-#{$lines} {
-			display: -webkit-box;
-			overflow: hidden;
-			-webkit-box-orient: vertical;
-			-webkit-line-clamp: $lines;
-		}
-	}
+  // Helpers
+  .visually-hidden {
+    @include mx.visually-hidden;
+  }
+
+  .visually-hidden-focusable:not(:focus):not(:focus-within) {
+    @include mx.visually-hidden;
+  }
+
+  .stretched-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .vr {
+    display: inline-block;
+    align-self: stretch;
+    inline-size: fn.css-var(cfg.$prefix, 'border-width');
+    min-block-size: 1em;
+    background-color: fn.css-var(cfg.$prefix, 'border-color-strong');
+  }
+
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @for $lines from 2 through 4 {
+    .line-clamp-#{$lines} {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: $lines;
+      line-clamp: $lines;
+    }
+  }
 }

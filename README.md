@@ -10,7 +10,7 @@ Most Svelte 5 UI libraries either require Tailwind CSS or ship unstyled headless
 
 - **Svelte 5+ native:** Built exclusively with runes (`$props`, `$state`, `$derived`, `$effect`, `$bindable`) and `Snippet`s. Works in any Svelte 5 app—no SvelteKit dependency required.
 - **Modern Sass & CSS custom properties:** Uses `@use` / `@forward` (zero legacy `@import`), CSS logical properties for RTL readiness, and `--s-*` design tokens.
-- **First-class light & dark mode:** Semantic color roles (`brand`, `accent`, `success`, `info`, `warning`, `danger`) passing WCAG AA (≥ 4.5:1 against `#ffffff`), paired with a flipping `surface-0`–`surface-900` scale.
+- **First-class light & dark mode:** Semantic color roles (`brand`, `accent`, `success`, `info`, `warning`, `danger`) passing WCAG AA (≥ 4.5:1 against `#ffffff`), paired with a flipping `surface`–`surface-900` scale.
 - **WCAG 2.2 strictly enforced:** Native semantics (`<dialog>`, `<input type="checkbox" role="switch">`, native CSS `outline` focus indicators), required accessible labels on icon-only buttons, permanent external form labels (no floating labels), and full keyboard support.
 - **Full-app components included:** `DataTable`, searchable `Select` / `Combobox` with `TreeView`, locale-aware `NumberInput` and temporal inputs (`DateInput`, `DateTimeInput`, `TimeInput`, `MonthInput`, `YearInput`), responsive app shells (`AppNav`, `SideNav`, `Navbar`), and `Form` validation.
 - **Minimal dependencies & subpath isolation:** Core components are built in-house for tree-shaking and full control. Optional heavy peers (such as Tiptap and Shiki) are isolated to dedicated subpath exports so unused consumers never install or bundle them.

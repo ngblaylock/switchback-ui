@@ -1,36 +1,56 @@
 # AGENTS.md
 
-Project reference for AI agents developing **`switchback-ui`** — a Svelte 5+, TypeScript-first, Sass-powered UI component library with an interactive `mdsvex` documentation site.
+Project reference for AI agents developing **`switchback-ui`** — a Svelte 5+, TypeScript-first, Sass-powered UI component library with a Markdown-driven (`mdsvex`) SvelteKit 3 documentation site.
 
-> **Status:** Pre-scaffolding design phase. See [`NOTES.md`](NOTES.md) for the full vision, component specs, theming details, docs plan, and open questions. Update this file with real paths, scripts, and gotchas as the codebase is scaffolded.
+> **Status:** Active `0.0.1` development (tracked in GitHub **Project #21** under the `v0.0.1` milestone, using parent tracking epics with one GitHub sub-issue per component). See [`NOTES.md`](NOTES.md) for the full design vision, component specs, and open architecture questions.
 > **Consuming `switchback-ui`?** Read `llms.txt` (once published) instead.
+> **Working on styles?** Read [`.agents/skills/style-development/SKILL.md`](.agents/skills/style-development/SKILL.md) first.
 
 ## Stack
 
-- **Library:** Svelte 5+ (runes & snippets only, no SvelteKit dependency), TypeScript, modern Sass (`@use` / `@forward`)
+- **Library:** Svelte 5+ (`^5.57`, runes & snippets only, no SvelteKit dependency), TypeScript 6, modern Dart Sass (`@use` / `@forward`, single config entry point)
 - **Prefixes:** `--s-*` CSS custom properties (configurable via Sass `$prefix`), `S*` default Vite auto-import prefix (e.g., `SButton`)
-- **Package:** Unscoped npm package `switchback-ui` with subpath `exports` (`switchback-ui/vite`, `switchback-ui/scss`, `switchback-ui/dev`, `switchback-ui/rich-text`, etc.) + top-level `llms.txt`
-- **Docs Site:** SvelteKit 3 + `mdsvex`
+- **Package:** Unscoped npm package `switchback-ui` with subpath `exports` (`switchback-ui`, `switchback-ui/css`, `switchback-ui/css/min`, `switchback-ui/scss`, `switchback-ui/vite`, `switchback-ui/dev`, `switchback-ui/rich-text`) + top-level `llms.txt`
+- **Docs Site:** SvelteKit 3 + Vite 8 + `mdsvex` (`+page.md` Markdown routes)
 
 ## Key Files
 
-| File                                     | Purpose                                                                                           |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `NOTES.md`                               | Source of truth for vision, component wishlist, color/surface tokens, theming, and open decisions |
-| `src/routes/styles/outline.css`          | Webpage outline vanilla CSS design tokens (`--s-*`) and 3-column docs layout                      |
-| `src/routes/outline-data.ts`             | High-level navigation structure and scoped component catalog                                      |
-| `switchback-ui.af` / `switchback-ui.svg` | Affinity brand/logo artwork                                                                       |
+| File                                          | Purpose                                                                                                 |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `NOTES.md`                                    | Source of truth for vision, component wishlist, color/surface hex scales, theming, and open items       |
+| `.agents/skills/style-development/SKILL.md`   | Authoritative styling rules (Baseline Widely Available CSS, `[data-theme]`, CSS vars first, `@layer`)   |
+| `src/lib/scss/index.scss`                     | Single public Sass entry point (`switchback-ui/scss`) forwarding `_config`, `_functions`, `_mixins`     |
+| `src/lib/scss/_config.scss`                   | Single `!default` configuration surface (`$prefix`, `$colors`, `$palette`, `$surface`, `$themes`, etc.) |
+| `src/routes/docs/navigation.ts`               | Docs sidebar groups & 63-component catalog (one component per page under `/docs/components/[slug]`)     |
+| `src/routes/docs/DocsPageTemplate.svelte`     | Shared `mdsvex` layout auto-wiring `<title>`, breadcrumbs, and right-hand TOC from Markdown headings    |
+| `src/routes/docs/*/+page.md`                  | Written docs pages authored in Markdown (`.md`, not `.svx`)                                             |
+| `src/routes/styles/outline.css`               | Temporary desktop-only docs layout wireframe — delete once real Switchback layout components land       |
+| `.vscode/tasks.json` / `scripts/stop-dev.mjs` | VS Code dev tasks (`🧰 DEV`, `🛑 Stop Dev`, `🧪 Build & Check`) and repo-scoped graceful stopper        |
+| `switchback-ui.af` / `switchback-ui.svg`      | Affinity brand/logo artwork                                                                             |
 
-## Engineering Guardrails
+## Scripts & Dev Workflow
 
-- **Svelte 5 idioms only:** Use `$props`, `$state`, `$derived`, `$effect`, `$bindable`, and `Snippet` — no Svelte 4 syntax (`export let`, `<slot>`, `createEventDispatcher`).
-- **No SvelteKit imports in library code:** Never import `$app/*` in library components. Default dev-only tools to `import.meta.env.DEV` with an explicit `isShown` override.
-- **Modern Sass & tree-shaking:** Use `@use`/`@forward` (zero legacy `@import` deprecations), CSS logical properties for RTL, and keep components/styles cleanly tree-shakeable.
-- **WCAG 2.2 strictly enforced:** Prefer native web-platform semantics (native CSS `outline` focus indicators, native `<dialog>`, `<input type="checkbox" role="switch">`), enforce ≥ 4.5:1 AA contrast, require accessible labels on `IconButton`, never use floating labels, and verify both light and dark modes.
-- **Minimal dependencies & subpath isolation:** Prefer in-house implementations over heavy runtime deps (e.g., no Floating UI, SortableJS, or TanStack Table). Isolate pragmatic optional peers (Tiptap, Shiki) on dedicated subpath exports so unused consumers never install or bundle them.
+- `npm run dev` — start SvelteKit docs site (or use VS Code **`🧰 DEV`** for parallel SvelteKit + `svelte-check --watch`).
+- `npm run dev:stop` — gracefully stop this repo's running dev watchers (`scripts/stop-dev.mjs`).
+- `npm run css:build` — compile `dist/css/switchback.css` and `dist/css/switchback.min.css`. **Always run after any Sass/style edit.**
+- `npm run check` — `svelte-kit sync && svelte-check`.
+- `npm run build` — `vite build && npm run prepack` (`svelte-kit sync && svelte-package && npm run css:build && publint`).
+  - **Build order gotcha:** `svelte-package` clears `dist/`, so `npm run css:build` must always run **after** `svelte-package`.
+
+## Engineering Guardrails & Gotchas
+
+- **Svelte 5.57+ / SvelteKit 3 idioms:**
+  - Use `$props`, `$state`, `$derived`, `$effect`, `$bindable`, and `Snippet` — no Svelte 4 syntax (`export let`, `<slot>`, `createEventDispatcher`).
+  - Avoid deprecated `class:foo={cond}` (use `class={['base', { foo: cond }]}`) and avoid `{@const ...}` in runes mode.
+  - `$app/environment` is removed in SvelteKit 3 — use `typeof window !== 'undefined'` or `$effect` for browser-only logic.
+- **No SvelteKit imports in library code:** Never import `$app/*` in `src/lib/`. Default dev-only tools to `import.meta.env.DEV` with an explicit `isShown` override.
+- **Modern Sass & CSS rules:** Follow `.agents/skills/style-development/SKILL.md` — strict `@use`/`@forward`, Baseline Widely Available CSS only, extensible `[data-theme="..."]` themes, CSS custom properties first, `@layer` with zero `!important`, logical properties for RTL, and use `@if` / `@else` (avoid deprecated Dart Sass `if()` function).
+- **WCAG 2.2 strictly enforced:** Prefer native web-platform semantics (native CSS `outline` focus indicators, native `<dialog>`, `<input type="checkbox" role="switch">`), enforce ≥ 4.5:1 AA contrast, require accessible labels on `IconButton`, never use floating labels, and verify across `light`, `dark`, and custom themes.
+- **Minimal dependencies & subpath isolation:** Prefer in-house implementations over heavy runtime deps (no Floating UI, SortableJS, or TanStack Table). Isolate optional peers (`Tiptap` on `switchback-ui/rich-text`; `Shiki` as a graceful optional peer with plain monospace fallback on `switchback-ui/dev`).
+- **Docs authoring conventions:** Author docs pages as **`+page.md`** (never `.svx`), keep one component per page under `/docs/components/[slug]`, avoid temporary card styles or premature mobile breakpoints in `outline.css`, and keep `mdsvex` docs + `llms.txt` synced with public APIs.
+- **Formatting:** Prettier uses **2 spaces** (`useTabs: false`, `tabWidth: 2`).
 - **Zero-CLS icons:** Never introduce runtime icon API fetches that cause layout shift.
 - **Idiomatic public naming:** Use community-standard Svelte 5 names for public exports (avoid personal `$`-suffixed store names).
-- **Docs & `llms.txt` parity:** Keep `mdsvex` docs and `llms.txt` synced with public APIs.
 
 ## Release Notes & Changelog
 

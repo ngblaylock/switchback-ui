@@ -7,83 +7,134 @@
 /// Deep-merges `$overrides` into `$defaults`.
 /// Setting any key's value to `null` removes that key from the resolved map.
 @function resolve-map($defaults, $overrides: ()) {
-	@if meta.type-of($defaults) != 'map' {
-		@return $defaults;
-	}
-	@if meta.type-of($overrides) != 'map' or list-empty($overrides) {
-		@return $defaults;
-	}
+  @if meta.type-of($defaults) != 'map' {
+    @return $defaults;
+  }
+  @if meta.type-of($overrides) != 'map' or list-empty($overrides) {
+    @return $defaults;
+  }
 
-	$result: $defaults;
+  $result: $defaults;
 
-	@each $key, $value in $overrides {
-		@if $value == null {
-			$result: map.remove($result, $key);
-		} @else if
-			map.has-key($result, $key) and
-			meta.type-of(map.get($result, $key)) == 'map' and
-			meta.type-of($value) == 'map'
-		{
-			$result: map.set($result, $key, resolve-map(map.get($result, $key), $value));
-		} @else {
-			$result: map.set($result, $key, $value);
-		}
-	}
+  @each $key, $value in $overrides {
+    @if $value == null {
+      $result: map.remove($result, $key);
+    } @else if
+      map.has-key($result, $key) and
+      meta.type-of(map.get($result, $key)) == 'map' and
+      meta.type-of($value) == 'map'
+    {
+      $result: map.set($result, $key, resolve-map(map.get($result, $key), $value));
+    } @else {
+      $result: map.set($result, $key, $value);
+    }
+  }
 
-	@return $result;
+  @return $result;
 }
 
 @function list-empty($value) {
-	@return meta.type-of($value) == 'list' and list.length($value) == 0;
+  @return meta.type-of($value) == 'list' and list.length($value) == 0;
 }
 
 /// Builds a prefixed CSS custom property name, e.g. `--s-brand`.
 @function var-name($prefix, $name) {
-	@return --#{$prefix}-#{$name};
+  @return --#{$prefix}-#{$name};
 }
 
 /// Returns a `var(--<prefix>-<name>)` reference with an optional fallback.
 @function css-var($prefix, $name, $fallback: null) {
-	@if $fallback != null {
-		@return var(#{var-name($prefix, $name)}, #{$fallback});
-	}
-	@return var(#{var-name($prefix, $name)});
+  @if $fallback != null {
+    @return var(#{var-name($prefix, $name)}, #{$fallback});
+  }
+  @return var(#{var-name($prefix, $name)});
 }
 
 @function _linearize-channel($channel) {
-	@if $channel <= 0.03928 {
-		@return math.div($channel, 12.92);
-	}
-	@return math.pow(math.div($channel + 0.055, 1.055), 2.4);
+  @if $channel <= 0.03928 {
+    @return math.div($channel, 12.92);
+  }
+  @return math.pow(math.div($channel + 0.055, 1.055), 2.4);
 }
 
 /// Computes WCAG 2.x relative luminance for an sRGB Sass color.
 @function luminance($c) {
-	$r: _linearize-channel(math.div(color.channel($c, 'red', $space: rgb), 255));
-	$g: _linearize-channel(math.div(color.channel($c, 'green', $space: rgb), 255));
-	$b: _linearize-channel(math.div(color.channel($c, 'blue', $space: rgb), 255));
+  $r: _linearize-channel(math.div(color.channel($c, 'red', $space: rgb), 255));
+  $g: _linearize-channel(math.div(color.channel($c, 'green', $space: rgb), 255));
+  $b: _linearize-channel(math.div(color.channel($c, 'blue', $space: rgb), 255));
 
-	@return 0.2126 * $r + 0.7152 * $g + 0.0722 * $b;
+  @return 0.2126 * $r + 0.7152 * $g + 0.0722 * $b;
 }
 
 /// Computes the WCAG 2.x contrast ratio between two Sass colors.
 @function contrast-ratio($c1, $c2) {
-	$l1: luminance($c1);
-	$l2: luminance($c2);
-	$lighter: math.max($l1, $l2);
-	$darker: math.min($l1, $l2);
-	@return math.div($lighter + 0.05, $darker + 0.05);
+  $l1: luminance($c1);
+  $l2: luminance($c2);
+  $lighter: math.max($l1, $l2);
+  $darker: math.min($l1, $l2);
+  @return math.div($lighter + 0.05, $darker + 0.05);
 }
 
 /// Picks whichever of `$light` or `$dark` achieves higher WCAG contrast on `$bg`.
 @function contrast-color($bg, $light: #ffffff, $dark: #060506) {
-	@if meta.type-of($bg) != 'color' {
-		@return $light;
-	}
-	$vs-light: contrast-ratio($bg, $light);
-	$vs-dark: contrast-ratio($bg, $dark);
-	@if $vs-light >= $vs-dark {
-		@return $light;
-	}
-	@return $dark;
+  @if meta.type-of($bg) != 'color' {
+    @return $light;
+  }
+  $vs-light: contrast-ratio($bg, $light);
+  $vs-dark: contrast-ratio($bg, $dark);
+  @if $vs-light >= $vs-dark {
+    @return $light;
+  }
+  @return $dark;
+}
+
+/// Extracts the rounded unitless OKLCH hue angle (0-360) from a Sass color.
+/// Falls back to `$fallback` for non-colors or achromatic colors (`none` hue).
+@function oklch-hue($c, $fallback: 0) {
+  @if meta.type-of($c) != 'color' {
+    @return $fallback;
+  }
+  $in-oklch: color.to-space($c, oklch);
+  @if color.is-missing($in-oklch, 'hue') {
+    @return $fallback;
+  }
+  $hue: color.channel($in-oklch, 'hue');
+  @if math.unit($hue) == 'deg' {
+    $hue: math.div($hue, 1deg);
+  }
+  @return math.div(math.round($hue * 100), 100);
+}
+
+/// Returns true when a Sass color has negligible OKLCH chroma (grayscale/neutral).
+@function is-achromatic($c, $threshold: 0.005) {
+  @if meta.type-of($c) != 'color' {
+    @return true;
+  }
+  $in-oklch: color.to-space($c, oklch);
+  @if color.is-missing($in-oklch, 'chroma') {
+    @return true;
+  }
+  @return color.channel($in-oklch, 'chroma') < $threshold;
+}
+
+/// Converts any Sass color (including wide-gamut OKLCH) to a gamut-mapped sRGB hex fallback.
+@function to-srgb($c) {
+  @if meta.type-of($c) != 'color' {
+    @return $c;
+  }
+  $in-rgb: color.to-gamut(color.to-space($c, rgb), $space: rgb, $method: local-minde);
+  $r: math.max(0, math.min(255, math.round(color.channel($in-rgb, 'red'))));
+  $g: math.max(0, math.min(255, math.round(color.channel($in-rgb, 'green'))));
+  $b: math.max(0, math.min(255, math.round(color.channel($in-rgb, 'blue'))));
+  @return color.change(#000000, $red: $r, $green: $g, $blue: $b);
+}
+
+/// Mixes two Sass colors in the given color space (default `oklch`) and returns a
+/// gamut-mapped sRGB hex fallback. `$weight` is the percentage of `$c1` (matching `color.mix`).
+/// Use `$method: oklab` when mixing a chromatic color with a tinted neutral to avoid polar hue swing.
+@function mix-srgb($c1, $c2, $weight, $method: oklch) {
+  @if meta.type-of($c1) != 'color' or meta.type-of($c2) != 'color' {
+    @return $c1;
+  }
+  @return to-srgb(color.mix($c1, $c2, $weight, $method: $method));
 }

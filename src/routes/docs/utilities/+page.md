@@ -10,12 +10,12 @@ Single-purpose utility classes inside `@layer switchback.utilities` — overridi
 
 ## Color & surface utilities
 
-- `bg-*`, `bg-*-subtle`, `fg-*`, `fg-contrast-*`, `border-*` across all semantic roles.
-- `bg-surface-0`–`bg-surface-900` and `fg-surface-0`–`fg-surface-900` plus `.fg-muted`.
+- `bg-*`, `bg-*-subtle`, `fg-*` (theme-adaptive `--s-*-text`), `fg-contrast-*`, `border-*`, and `border-*-subtle` across all semantic roles.
+- `bg-surface`, `bg-surface-100`–`bg-surface-900`, `fg-surface`, and `fg-surface-100`–`fg-surface-900` plus `.fg-muted`.
 
 ## Spacing, radii & elevation
 
-- Logical spacing (`0`–`8` = `0`, `4px`, `8px`, `12px`, `16px`, `24px`, `32px`, `48px`, `64px`): `p-*`, `px-*`, `py-*`, `pt-*`, `pb-*`, `ps-*`, `pe-*`, `m-*`, `mx-*`, `my-*`, `mt-*`, `mb-*`, `ms-*`, `me-*`, and `gap-*`.
+- Logical spacing (`0`–`8` = `0`, `4px`, `8px`, `12px`, `16px`, `24px`, `32px`, `48px`, `64px`): `p-*`, `px-*`, `py-*`, `pt-*`, `pb-*`, `ps-*`, `pe-*`, `m-*`, `mx-*`, `my-*`, `mt-*`, `mb-*`, `ms-*`, `me-*`, negative margins (`m-n1`–`m-n8`, `mx-n*`, `my-n*`, `mt-n*`, `mb-n*`, `ms-n*`, `me-n*`), and `gap-*`.
 - Border radius: `rounded-0`, `rounded-sm` (`4px`), `rounded-md` (`8px`), `rounded-lg` (`12px`), `rounded-pill`.
 - Elevation: `elevation-0` through `elevation-4` (light shadow depth + subtle dark-mode lift).
 

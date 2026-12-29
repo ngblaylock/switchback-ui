@@ -9,189 +9,193 @@
 // ==========================================================================
 
 @layer switchback.base {
-	:focus-visible {
-		@include mx.focus-ring;
-	}
+  :focus-visible {
+    @include mx.focus-ring;
+  }
 
-	h1,
-	h2,
-	h3,
-	h4,
-	h5,
-	h6 {
-		margin-block-end: fn.css-var(cfg.$prefix, 'space-2');
-		font-weight: fn.css-var(cfg.$prefix, 'font-weight-bold');
-		line-height: fn.css-var(cfg.$prefix, 'line-height-heading');
-		letter-spacing: fn.css-var(cfg.$prefix, 'letter-spacing-tight');
-		color: fn.css-var(cfg.$prefix, 'text');
-	}
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin-block-end: fn.css-var(cfg.$prefix, 'space-2');
+    font-weight: fn.css-var(cfg.$prefix, 'font-weight-bold');
+    line-height: fn.css-var(cfg.$prefix, 'line-height-heading');
+    letter-spacing: fn.css-var(cfg.$prefix, 'letter-spacing-tight');
+    color: fn.css-var(cfg.$prefix, 'text');
+  }
 
-	h1 {
-		font-size: fn.css-var(cfg.$prefix, 'font-size-h1');
-	}
+  h1 {
+    font-size: fn.css-var(cfg.$prefix, 'font-size-h1');
+  }
 
-	h2 {
-		font-size: fn.css-var(cfg.$prefix, 'font-size-h2');
-	}
+  h2 {
+    font-size: fn.css-var(cfg.$prefix, 'font-size-h2');
+  }
 
-	h3 {
-		font-size: fn.css-var(cfg.$prefix, 'font-size-h3');
-	}
+  h3 {
+    font-size: fn.css-var(cfg.$prefix, 'font-size-h3');
+  }
 
-	h4 {
-		font-size: fn.css-var(cfg.$prefix, 'font-size-h4');
-	}
+  h4 {
+    font-size: fn.css-var(cfg.$prefix, 'font-size-h4');
+  }
 
-	h5 {
-		font-size: fn.css-var(cfg.$prefix, 'font-size-h5');
-	}
+  h5 {
+    font-size: fn.css-var(cfg.$prefix, 'font-size-h5');
+  }
 
-	h6 {
-		font-size: fn.css-var(cfg.$prefix, 'font-size-h6');
-	}
+  h6 {
+    font-size: fn.css-var(cfg.$prefix, 'font-size-h6');
+  }
 
-	p {
-		margin-block-end: fn.css-var(cfg.$prefix, 'space-4');
-	}
+  p {
+    margin-block-end: fn.css-var(cfg.$prefix, 'space-4');
+  }
 
-	a {
-		color: fn.css-var(cfg.$prefix, 'link');
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
+  a {
+    color: fn.css-var(cfg.$prefix, 'link');
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
 
-		&:hover {
-			text-decoration-thickness: fn.css-var(cfg.$prefix, 'border-width-thick');
-		}
-	}
+    &:hover {
+      text-decoration-thickness: fn.css-var(cfg.$prefix, 'border-width-thick');
+    }
+  }
 
-	b,
-	strong {
-		font-weight: fn.css-var(cfg.$prefix, 'font-weight-bold');
-	}
+  b,
+  strong {
+    font-weight: fn.css-var(cfg.$prefix, 'font-weight-bold');
+  }
 
-	em,
-	i {
-		font-style: italic;
-	}
+  em,
+  i {
+    font-style: italic;
+  }
 
-	small {
-		font-size: fn.css-var(cfg.$prefix, 'font-size-sm');
-	}
+  small {
+    font-size: fn.css-var(cfg.$prefix, 'font-size-sm');
+  }
 
-	mark {
-		padding-inline: fn.css-var(cfg.$prefix, 'space-1');
-		border-radius: fn.css-var(cfg.$prefix, 'radius-sm');
-		background-color: fn.css-var(cfg.$prefix, 'warning-subtle');
-		color: fn.css-var(cfg.$prefix, 'text');
-	}
+  mark {
+    padding-inline: fn.css-var(cfg.$prefix, 'space-1');
+    border-radius: fn.css-var(cfg.$prefix, 'radius-sm');
+    background-color: fn.css-var(cfg.$prefix, 'mark-bg', #f5ece4);
+    color: fn.css-var(cfg.$prefix, 'text');
+  }
 
-	abbr[title] {
-		text-decoration: underline dotted;
-		text-underline-offset: 0.2em;
-		cursor: help;
-	}
+  abbr[title] {
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+    cursor: help;
+  }
 
-	sub,
-	sup {
-		font-size: 0.75em;
-	}
+  sub,
+  sup {
+    font-size: 0.75em;
+  }
 
-	sub {
-		inset-block-end: -0.25em;
-	}
+  sub {
+    inset-block-end: -0.25em;
+  }
 
-	sup {
-		inset-block-start: -0.5em;
-	}
+  sup {
+    inset-block-start: -0.5em;
+  }
 
-	ul,
-	ol {
-		padding-inline-start: fn.css-var(cfg.$prefix, 'space-5');
-		margin-block-end: fn.css-var(cfg.$prefix, 'space-4');
+  ul,
+  ol {
+    padding-inline-start: fn.css-var(cfg.$prefix, 'space-5');
+    margin-block-end: fn.css-var(cfg.$prefix, 'space-4');
 
-		ul,
-		ol {
-			margin-block-end: 0;
-		}
-	}
+    ul,
+    ol {
+      margin-block-end: 0;
+    }
+  }
 
-	dl {
-		margin-block-end: fn.css-var(cfg.$prefix, 'space-4');
-	}
+  dl {
+    margin-block-end: fn.css-var(cfg.$prefix, 'space-4');
+  }
 
-	dt {
-		font-weight: fn.css-var(cfg.$prefix, 'font-weight-semibold');
-	}
+  dt {
+    font-weight: fn.css-var(cfg.$prefix, 'font-weight-semibold');
+  }
 
-	dd {
-		margin-block-end: fn.css-var(cfg.$prefix, 'space-2');
-		color: fn.css-var(cfg.$prefix, 'text-muted');
-	}
+  dd {
+    margin-block-end: fn.css-var(cfg.$prefix, 'space-2');
+    color: fn.css-var(cfg.$prefix, 'text-muted');
+  }
 
-	blockquote {
-		margin-block-end: fn.css-var(cfg.$prefix, 'space-4');
-		padding-block: fn.css-var(cfg.$prefix, 'space-1');
-		padding-inline-start: fn.css-var(cfg.$prefix, 'space-4');
-		border-inline-start: fn.css-var(cfg.$prefix, 'border-width-thick')
-			fn.css-var(cfg.$prefix, 'border-style') fn.css-var(cfg.$prefix, 'border-color-strong');
-		color: fn.css-var(cfg.$prefix, 'text-muted');
+  blockquote {
+    margin-block-end: fn.css-var(cfg.$prefix, 'space-4');
+    padding-block: fn.css-var(cfg.$prefix, 'space-1');
+    padding-inline-start: fn.css-var(cfg.$prefix, 'space-4');
+    border-inline-start: fn.css-var(cfg.$prefix, 'border-width-thick')
+      fn.css-var(cfg.$prefix, 'border-style') fn.css-var(cfg.$prefix, 'border-color-strong');
+    color: fn.css-var(cfg.$prefix, 'text-muted');
 
-		p:last-child {
-			margin-block-end: 0;
-		}
+    p:last-child {
+      margin-block-end: 0;
+    }
 
-		footer,
-		cite {
-			font-size: fn.css-var(cfg.$prefix, 'font-size-sm');
-		}
-	}
+    footer,
+    cite {
+      font-size: fn.css-var(cfg.$prefix, 'font-size-sm');
+    }
+  }
 
-	code,
-	kbd,
-	pre,
-	samp {
-		font-family: fn.css-var(cfg.$prefix, 'font-mono');
-	}
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: fn.css-var(cfg.$prefix, 'font-mono');
+  }
 
-	code {
-		font-size: 0.875em;
-		padding-block: 0.1em;
-		padding-inline: fn.css-var(cfg.$prefix, 'space-1');
-		border-radius: fn.css-var(cfg.$prefix, 'radius-sm');
-		background-color: fn.css-var(cfg.$prefix, 'bg-muted');
-		border: fn.css-var(cfg.$prefix, 'border-width') fn.css-var(cfg.$prefix, 'border-style')
-			fn.css-var(cfg.$prefix, 'border-color');
-	}
+  code {
+    font-size: 0.875em;
+    padding-block: 0.1em;
+    padding-inline: fn.css-var(cfg.$prefix, 'space-1');
+    border-radius: fn.css-var(cfg.$prefix, 'radius-sm');
+    background-color: fn.css-var(cfg.$prefix, 'bg-muted');
+    border: fn.css-var(cfg.$prefix, 'border-width') fn.css-var(cfg.$prefix, 'border-style')
+      fn.css-var(cfg.$prefix, 'border-color');
+  }
 
-	kbd {
-		font-size: fn.css-var(cfg.$prefix, 'font-size-xs');
-		padding-block: 0.15em;
-		padding-inline: fn.css-var(cfg.$prefix, 'space-2');
-		border-radius: fn.css-var(cfg.$prefix, 'radius-sm');
-		background-color: fn.css-var(cfg.$prefix, 'bg-subtle');
-		border: fn.css-var(cfg.$prefix, 'border-width') fn.css-var(cfg.$prefix, 'border-style')
-			fn.css-var(cfg.$prefix, 'border-color-strong');
-		border-block-end-width: fn.css-var(cfg.$prefix, 'border-width-thick');
-	}
+  kbd {
+    font-size: fn.css-var(cfg.$prefix, 'font-size-xs');
+    padding-block: 0.15em;
+    padding-inline: fn.css-var(cfg.$prefix, 'space-2');
+    border-radius: fn.css-var(cfg.$prefix, 'radius-sm');
+    background-color: fn.css-var(cfg.$prefix, 'bg-subtle');
+    border: fn.css-var(cfg.$prefix, 'border-width') fn.css-var(cfg.$prefix, 'border-style')
+      fn.css-var(cfg.$prefix, 'border-color-strong');
+    border-block-end-width: fn.css-var(cfg.$prefix, 'border-width-thick');
+  }
 
-	pre {
-		overflow-x: auto;
-		padding: fn.css-var(cfg.$prefix, 'space-4');
-		margin-block-end: fn.css-var(cfg.$prefix, 'space-4');
-		border-radius: fn.css-var(cfg.$prefix, 'radius-md');
-		background-color: fn.css-var(cfg.$prefix, 'bg-muted');
-		border: fn.css-var(cfg.$prefix, 'border-width') fn.css-var(cfg.$prefix, 'border-style')
-			fn.css-var(cfg.$prefix, 'border-color');
+  pre {
+    color-scheme: dark;
+    overflow-x: auto;
+    tab-size: fn.css-var(cfg.$prefix, 'tab-size');
+    padding: fn.css-var(cfg.$prefix, 'space-4');
+    margin-block-end: fn.css-var(cfg.$prefix, 'space-4');
+    border-radius: fn.css-var(cfg.$prefix, 'radius-md');
+    color: fn.css-var(cfg.$prefix, 'code-block-color');
+    background-color: fn.css-var(cfg.$prefix, 'code-block-bg');
+    border: fn.css-var(cfg.$prefix, 'border-width') fn.css-var(cfg.$prefix, 'border-style')
+      fn.css-var(cfg.$prefix, 'code-block-border');
 
-		code {
-			padding: 0;
-			background: transparent;
-			border: 0;
-			font-size: fn.css-var(cfg.$prefix, 'font-size-sm');
-		}
-	}
+    code {
+      padding: 0;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      font-size: fn.css-var(cfg.$prefix, 'font-size-sm');
+    }
+  }
 
-	hr {
-		margin-block: fn.css-var(cfg.$prefix, 'space-5');
-	}
+  hr {
+    margin-block: fn.css-var(cfg.$prefix, 'space-5');
+  }
 }
