@@ -4,21 +4,66 @@
 
 <div class="demo-stack">
   <div class="demo-row">
-    <input type="text" class="demo-input demo-input-sm" value="Small input (28px)" readonly />
-    <Button size="sm" color="brand">Small</Button>
-    <Button size="sm" variant="outline">Cancel</Button>
+    <input
+      type="text"
+      class="demo-input demo-input-sm"
+      value="Small input (28px)"
+      readonly
+    />
+    <Button
+      size="sm"
+      color="brand"
+    >
+      Small
+    </Button>
+    <Button
+      size="sm"
+      variant="outline"
+    >
+      Cancel
+    </Button>
   </div>
 
   <div class="demo-row">
-    <input type="text" class="demo-input demo-input-md" value="Medium input (36px)" readonly />
-    <Button size="md" color="brand">Medium</Button>
-    <Button size="md" variant="outline">Cancel</Button>
+    <input
+      type="text"
+      class="demo-input demo-input-md"
+      value="Medium input (36px)"
+      readonly
+    />
+    <Button
+      size="md"
+      color="brand"
+    >
+      Medium
+    </Button>
+    <Button
+      size="md"
+      variant="outline"
+    >
+      Cancel
+    </Button>
   </div>
 
   <div class="demo-row">
-    <input type="text" class="demo-input demo-input-lg" value="Large input (44px)" readonly />
-    <Button size="lg" color="brand">Large</Button>
-    <Button size="lg" variant="outline">Cancel</Button>
+    <input
+      type="text"
+      class="demo-input demo-input-lg"
+      value="Large input (44px)"
+      readonly
+    />
+    <Button
+      size="lg"
+      color="brand"
+    >
+      Large
+    </Button>
+    <Button
+      size="lg"
+      variant="outline"
+    >
+      Cancel
+    </Button>
   </div>
 </div>
 

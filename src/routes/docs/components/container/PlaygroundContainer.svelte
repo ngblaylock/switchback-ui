@@ -32,7 +32,12 @@
     if (resolvedFluid === true) attrs.push('fluid');
     else if (typeof resolvedFluid === 'string') attrs.push(`fluid="${resolvedFluid}"`);
     if (resolvedCap) attrs.push(`cap="${resolvedCap}"`);
-    const open = attrs.length > 0 ? `<Container ${attrs.join(' ')}>` : '<Container>';
+    const open =
+      attrs.length > 1
+        ? `<Container\n  ${attrs.join('\n  ')}\n>`
+        : attrs.length === 1
+          ? `<Container ${attrs[0]}>`
+          : '<Container>';
     return `${open}\n  ...\n</Container>`;
   });
 </script>
@@ -40,8 +45,17 @@
 <div class="playground-card rounded-md mb-5">
   <div class="playground-controls p-3">
     <div class="control-field">
-      <label for="container-fluid" class="text-sm fw-semibold">fluid</label>
-      <select id="container-fluid" class="control-select" bind:value={fluidChoice}>
+      <label
+        for="container-fluid"
+        class="text-sm fw-semibold"
+      >
+        fluid
+      </label>
+      <select
+        id="container-fluid"
+        class="control-select"
+        bind:value={fluidChoice}
+      >
         <option value="default">false (default stepped)</option>
         <option value="true">true (always 100%)</option>
         <option value="sm">"sm" (fluid until 576px)</option>
@@ -53,8 +67,17 @@
     </div>
 
     <div class="control-field">
-      <label for="container-cap" class="text-sm fw-semibold">cap</label>
-      <select id="container-cap" class="control-select" bind:value={capChoice}>
+      <label
+        for="container-cap"
+        class="text-sm fw-semibold"
+      >
+        cap
+      </label>
+      <select
+        id="container-cap"
+        class="control-select"
+        bind:value={capChoice}
+      >
         <option value="none">undefined (no cap)</option>
         <option value="sm">"sm" (max 540px)</option>
         <option value="md">"md" (max 720px)</option>
@@ -80,7 +103,11 @@
     </Container>
   </div>
 
-  <CodeBlock code={codePreview} lang="svelte" flush />
+  <CodeBlock
+    code={codePreview}
+    lang="svelte"
+    flush
+  />
 </div>
 
 <style>

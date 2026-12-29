@@ -21,9 +21,19 @@
     onclick={triggerSync}
   />
 
-  <IconButton color="info" variant="outline" icon="search" label="Searching" loading />
+  <IconButton
+    color="info"
+    variant="outline"
+    icon="search"
+    label="Searching"
+    loading
+  />
 
-  <IconButton icon="copy" label="Copy unavailable" disabled />
+  <IconButton
+    icon="copy"
+    label="Copy unavailable"
+    disabled
+  />
 
   <IconButton
     color="danger"
@@ -42,7 +52,12 @@
     label="Open Button documentation"
   />
 
-  <IconButton color="inverse" icon="plus" label="Circular icon button" class="rounded-pill" />
+  <IconButton
+    color="inverse"
+    icon="plus"
+    label="Circular icon button"
+    class="rounded-pill"
+  />
 </div>
 
 <style>

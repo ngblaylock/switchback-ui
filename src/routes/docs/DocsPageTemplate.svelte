@@ -38,7 +38,10 @@
   <title>{resolvedTitle} — Switchback UI</title>
 </svelte:head>
 
-<nav class="breadcrumb mb-3 text-sm" aria-label="Breadcrumb">
+<nav
+  class="breadcrumb mb-3 text-sm"
+  aria-label="Breadcrumb"
+>
   <a href="/">Home</a>
   {#if group}
     <span aria-hidden="true">/</span>

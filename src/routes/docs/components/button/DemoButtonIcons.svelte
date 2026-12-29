@@ -10,15 +10,27 @@
     New item
   </Button>
 
-  <Button color="brand" variant="outline">
+  <Button
+    color="brand"
+    variant="outline"
+  >
     Continue
-    <Icon name="arrow-right" rtlFlip />
+    <Icon
+      name="arrow-right"
+      rtlFlip
+    />
   </Button>
 
-  <Button color="accent" variant="ghost">
+  <Button
+    color="accent"
+    variant="ghost"
+  >
     <Icon name="sparkles" />
     Upgrade
-    <Icon name="external-link" rtlFlip />
+    <Icon
+      name="external-link"
+      rtlFlip
+    />
   </Button>
 </div>
 

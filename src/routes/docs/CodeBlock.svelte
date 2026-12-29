@@ -53,8 +53,19 @@
 <div class={['sb-code-block', { 'sb-code-block-flush': flush }, className]}>
   {#if copyable}
     <div class="sb-code-actions">
-      <span class="sb-code-status" role="status">{copied ? 'Copied' : ''}</span>
-      <button type="button" class="sb-code-copy" onclick={copyCode}>Copy</button>
+      <span
+        class="sb-code-status"
+        role="status"
+      >
+        {copied ? 'Copied' : ''}
+      </span>
+      <button
+        type="button"
+        class="sb-code-copy"
+        onclick={copyCode}
+      >
+        Copy
+      </button>
     </div>
   {/if}
 

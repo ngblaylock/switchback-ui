@@ -36,17 +36,32 @@
 </script>
 
 <svelte:head>
-  <link rel="icon" href={favicon} />
+  <link
+    rel="icon"
+    href={favicon}
+  />
   <title>Switchback UI — Webpage Outline</title>
 </svelte:head>
 
-<a href="#main-content" class="skip-link visually-hidden-focusable">Skip to content</a>
+<a
+  href="#main-content"
+  class="skip-link visually-hidden-focusable"
+>
+  Skip to content
+</a>
 
 <header class="site-header">
   <div class="site-header-inner">
     <div class="header-left">
-      <a href="/" class="brand-link">
-        <svg class="brand-logo" viewBox="0 0 1247 936" aria-hidden="true">
+      <a
+        href="/"
+        class="brand-link"
+      >
+        <svg
+          class="brand-logo"
+          viewBox="0 0 1247 936"
+          aria-hidden="true"
+        >
           <g transform="matrix(1,0,0,1,-2695.312532,-286)">
             <g transform="matrix(0.66971,0,0,0.502282,1841.432296,-436.282223)">
               <g transform="matrix(1.924619,0,0,2.566159,-1805.055007,-3273.590155)">
@@ -61,7 +76,10 @@
       </a>
       <span class="version-pill">v0.0.1 outline</span>
 
-      <nav class="top-nav" aria-label="Primary">
+      <nav
+        class="top-nav"
+        aria-label="Primary"
+      >
         <a
           href="/docs/philosophy"
           aria-current={isDocsRoute && !page.url.pathname.startsWith('/docs/components')
@@ -92,7 +110,11 @@
     </div>
 
     <div class="header-right">
-      <div class="theme-segmented" role="group" aria-label="Color theme">
+      <div
+        class="theme-segmented"
+        role="group"
+        aria-label="Color theme"
+      >
         <button
           type="button"
           aria-pressed={themeMode === 'light'}
@@ -100,7 +122,11 @@
         >
           Light
         </button>
-        <button type="button" aria-pressed={themeMode === 'dark'} onclick={() => setTheme('dark')}>
+        <button
+          type="button"
+          aria-pressed={themeMode === 'dark'}
+          onclick={() => setTheme('dark')}
+        >
           Dark
         </button>
         <button

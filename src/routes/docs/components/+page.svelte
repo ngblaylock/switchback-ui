@@ -20,7 +20,10 @@
   <title>Components — Switchback UI</title>
 </svelte:head>
 
-<nav class="breadcrumb mb-3 text-sm" aria-label="Breadcrumb">
+<nav
+  class="breadcrumb mb-3 text-sm"
+  aria-label="Breadcrumb"
+>
   <a href="/">Home</a>
   <span aria-hidden="true">/</span>
   <span aria-current="page">Components</span>
@@ -33,12 +36,20 @@
 </p>
 
 {#each componentGroups as group}
-  <section class="mb-5" aria-labelledby={groupId(group.title)}>
+  <section
+    class="mb-5"
+    aria-labelledby={groupId(group.title)}
+  >
     <h2 id={groupId(group.title)}>{group.title}</h2>
     <ul>
       {#each group.items as item}
         <li class="mb-2">
-          <a href={`/docs/components/${item.slug}`} class="fw-semibold">{item.name}</a>
+          <a
+            href={`/docs/components/${item.slug}`}
+            class="fw-semibold"
+          >
+            {item.name}
+          </a>
           {#if item.subpath}
             <span class="text-sm"> · <code>{item.subpath}</code></span>
           {/if}

@@ -28,7 +28,12 @@
     <p class="text-xs fw-semibold text-uppercase fg-muted mb-2">Outline</p>
     <div class="demo-row">
       {#each colors as color (color)}
-        <Button {color} variant="outline">{color}</Button>
+        <Button
+          {color}
+          variant="outline"
+        >
+          {color}
+        </Button>
       {/each}
     </div>
   </div>
@@ -37,7 +42,12 @@
     <p class="text-xs fw-semibold text-uppercase fg-muted mb-2">Ghost</p>
     <div class="demo-row">
       {#each colors as color (color)}
-        <Button {color} variant="ghost">{color}</Button>
+        <Button
+          {color}
+          variant="ghost"
+        >
+          {color}
+        </Button>
       {/each}
     </div>
   </div>

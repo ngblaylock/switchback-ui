@@ -77,17 +77,36 @@
       );
     }
 
-    const rowOpen = rowAttrs.length > 0 ? `<Row ${rowAttrs.join(' ')}>` : '<Row>';
-    const colOpen = colAttrs.length > 0 ? `<Col ${colAttrs.join(' ')}>` : '<Col>';
-    return `${rowOpen}\n  ${colOpen}Active Col</Col>\n  <Col>Col 2</Col>\n  <Col>Col 3</Col>\n</Row>`;
+    const rowOpen =
+      rowAttrs.length > 1
+        ? `<Row\n  ${rowAttrs.join('\n  ')}\n>`
+        : rowAttrs.length === 1
+          ? `<Row ${rowAttrs[0]}>`
+          : '<Row>';
+    const colBlock =
+      colAttrs.length > 1
+        ? `  <Col\n    ${colAttrs.join('\n    ')}\n  >\n    Active Col\n  </Col>`
+        : colAttrs.length === 1
+          ? `  <Col ${colAttrs[0]}>Active Col</Col>`
+          : '  <Col>Active Col</Col>';
+    return `${rowOpen}\n${colBlock}\n  <Col>Col 2</Col>\n  <Col>Col 3</Col>\n</Row>`;
   });
 </script>
 
 <div class="playground-card rounded-md mb-5">
   <div class="playground-controls p-3">
     <div class="control-field">
-      <label for="rc-cols" class="text-sm fw-semibold">Row: cols</label>
-      <select id="rc-cols" class="control-select" bind:value={colsChoice}>
+      <label
+        for="rc-cols"
+        class="text-sm fw-semibold"
+      >
+        Row: cols
+      </label>
+      <select
+        id="rc-cols"
+        class="control-select"
+        bind:value={colsChoice}
+      >
         <option value="none">undefined</option>
         <option value="auto">"auto"</option>
         <option value="1">1</option>
@@ -99,8 +118,17 @@
     </div>
 
     <div class="control-field">
-      <label for="rc-gap-x" class="text-sm fw-semibold">Row: gapX</label>
-      <select id="rc-gap-x" class="control-select" bind:value={gapXChoice}>
+      <label
+        for="rc-gap-x"
+        class="text-sm fw-semibold"
+      >
+        Row: gapX
+      </label>
+      <select
+        id="rc-gap-x"
+        class="control-select"
+        bind:value={gapXChoice}
+      >
         <option value="default">default (16px)</option>
         <option value="0">0 (0px)</option>
         <option value="1">1 (4px)</option>
@@ -113,8 +141,17 @@
     </div>
 
     <div class="control-field">
-      <label for="rc-gap-y" class="text-sm fw-semibold">Row: gapY</label>
-      <select id="rc-gap-y" class="control-select" bind:value={gapYChoice}>
+      <label
+        for="rc-gap-y"
+        class="text-sm fw-semibold"
+      >
+        Row: gapY
+      </label>
+      <select
+        id="rc-gap-y"
+        class="control-select"
+        bind:value={gapYChoice}
+      >
         <option value="default">default (0px)</option>
         <option value="0">0 (0px)</option>
         <option value="1">1 (4px)</option>
@@ -127,8 +164,17 @@
     </div>
 
     <div class="control-field">
-      <label for="rc-span" class="text-sm fw-semibold">Active Col: span</label>
-      <select id="rc-span" class="control-select" bind:value={spanChoice}>
+      <label
+        for="rc-span"
+        class="text-sm fw-semibold"
+      >
+        Active Col: span
+      </label>
+      <select
+        id="rc-span"
+        class="control-select"
+        bind:value={spanChoice}
+      >
         <option value="default">undefined (.col)</option>
         <option value="auto">"auto"</option>
         <option value="3">3 (25%)</option>
@@ -140,8 +186,17 @@
     </div>
 
     <div class="control-field">
-      <label for="rc-offset" class="text-sm fw-semibold">Active Col: offset</label>
-      <select id="rc-offset" class="control-select" bind:value={offsetChoice}>
+      <label
+        for="rc-offset"
+        class="text-sm fw-semibold"
+      >
+        Active Col: offset
+      </label>
+      <select
+        id="rc-offset"
+        class="control-select"
+        bind:value={offsetChoice}
+      >
         <option value="0">0 (none)</option>
         <option value="1">1</option>
         <option value="2">2</option>
@@ -151,8 +206,17 @@
     </div>
 
     <div class="control-field">
-      <label for="rc-order" class="text-sm fw-semibold">Active Col: order</label>
-      <select id="rc-order" class="control-select" bind:value={orderChoice}>
+      <label
+        for="rc-order"
+        class="text-sm fw-semibold"
+      >
+        Active Col: order
+      </label>
+      <select
+        id="rc-order"
+        class="control-select"
+        bind:value={orderChoice}
+      >
         <option value="none">undefined</option>
         <option value="first">"first" (-1)</option>
         <option value="last">"last" (6)</option>
@@ -164,8 +228,16 @@
   </div>
 
   <div class="playground-preview p-4">
-    <Row cols={resolvedCols} gapX={resolvedGapX} gapY={resolvedGapY}>
-      <Col span={resolvedSpan} offset={resolvedOffset} order={resolvedOrder}>
+    <Row
+      cols={resolvedCols}
+      gapX={resolvedGapX}
+      gapY={resolvedGapY}
+    >
+      <Col
+        span={resolvedSpan}
+        offset={resolvedOffset}
+        order={resolvedOrder}
+      >
         <div class="bg-accent-subtle fg-accent rounded-sm p-2 text-sm text-center fw-semibold">
           Active Col
         </div>
@@ -179,7 +251,11 @@
     </Row>
   </div>
 
-  <CodeBlock code={codePreview} lang="svelte" flush />
+  <CodeBlock
+    code={codePreview}
+    lang="svelte"
+    flush
+  />
 </div>
 
 <style>

@@ -11,7 +11,11 @@
 </script>
 
 <div class="docs-shell">
-  <aside id="docs-sidebar" class="docs-sidebar" aria-label="Documentation navigation">
+  <aside
+    id="docs-sidebar"
+    class="docs-sidebar"
+    aria-label="Documentation navigation"
+  >
     {#each topDocGroups as group}
       <section class="mb-4">
         <h2 class="h6 text-uppercase mb-2">{group.title}</h2>
@@ -80,13 +84,23 @@
   </aside>
 
   <div class="docs-content">
-    <Container cap="xl" class="py-5">
+    <Container
+      cap="xl"
+      class="py-5"
+    >
       <Row gap={5}>
-        <Col as="main" id="main-content" span={{ lg: 9 }}>
+        <Col
+          as="main"
+          id="main-content"
+          span={{ lg: 9 }}
+        >
           {@render children()}
 
           {#if pager.prev || pager.next}
-            <nav class="page-pager" aria-label="Pagination">
+            <nav
+              class="page-pager"
+              aria-label="Pagination"
+            >
               {#if pager.prev}
                 <a href={pager.prev.href}>&larr; {pager.prev.label}</a>
               {:else}
@@ -99,7 +113,11 @@
           {/if}
         </Col>
 
-        <Col as="aside" span={{ lg: 3 }} aria-label="On this page">
+        <Col
+          as="aside"
+          span={{ lg: 3 }}
+          aria-label="On this page"
+        >
           <h2 class="h6 text-uppercase mb-2">On this page</h2>
           {#if tocState.items.length > 0}
             <ul class="toc-list mb-0">

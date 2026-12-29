@@ -55,15 +55,27 @@
     if (spin) attrs.push('spin');
     if (rtlFlip) attrs.push('rtlFlip');
     if (resolvedLabel) attrs.push(`label="${resolvedLabel}"`);
-    return `<Icon ${attrs.join(' ')} />`;
+    if (attrs.length > 1) {
+      return `<Icon\n  ${attrs.join('\n  ')}\n/>`;
+    }
+    return `<Icon ${attrs[0]} />`;
   });
 </script>
 
 <div class="playground-card rounded-md mb-5">
   <div class="playground-controls p-3">
     <div class="control-field">
-      <label for="icon-name" class="text-sm fw-semibold">name</label>
-      <select id="icon-name" class="control-select" bind:value={name}>
+      <label
+        for="icon-name"
+        class="text-sm fw-semibold"
+      >
+        name
+      </label>
+      <select
+        id="icon-name"
+        class="control-select"
+        bind:value={name}
+      >
         {#each iconChoices as choice (choice)}
           <option value={choice}>{choice}</option>
         {/each}
@@ -71,8 +83,17 @@
     </div>
 
     <div class="control-field">
-      <label for="icon-size" class="text-sm fw-semibold">size</label>
-      <select id="icon-size" class="control-select" bind:value={sizeChoice}>
+      <label
+        for="icon-size"
+        class="text-sm fw-semibold"
+      >
+        size
+      </label>
+      <select
+        id="icon-size"
+        class="control-select"
+        bind:value={sizeChoice}
+      >
         <option value="inherit">inherit (1em)</option>
         <option value="xs">"xs" (0.75rem)</option>
         <option value="sm">"sm" (0.875rem)</option>
@@ -84,8 +105,17 @@
     </div>
 
     <div class="control-field">
-      <label for="icon-rotate" class="text-sm fw-semibold">rotate</label>
-      <select id="icon-rotate" class="control-select" bind:value={rotateChoice}>
+      <label
+        for="icon-rotate"
+        class="text-sm fw-semibold"
+      >
+        rotate
+      </label>
+      <select
+        id="icon-rotate"
+        class="control-select"
+        bind:value={rotateChoice}
+      >
         <option value="none">none</option>
         <option value="90">90</option>
         <option value="180">180</option>
@@ -94,8 +124,17 @@
     </div>
 
     <div class="control-field">
-      <label for="icon-flip" class="text-sm fw-semibold">flip</label>
-      <select id="icon-flip" class="control-select" bind:value={flipChoice}>
+      <label
+        for="icon-flip"
+        class="text-sm fw-semibold"
+      >
+        flip
+      </label>
+      <select
+        id="icon-flip"
+        class="control-select"
+        bind:value={flipChoice}
+      >
         <option value="none">none</option>
         <option value="horizontal">"horizontal"</option>
         <option value="vertical">"vertical"</option>
@@ -105,15 +144,24 @@
 
     <div class="control-toggles">
       <label class="control-check text-sm">
-        <input type="checkbox" bind:checked={spin} />
+        <input
+          type="checkbox"
+          bind:checked={spin}
+        />
         <span>spin</span>
       </label>
       <label class="control-check text-sm">
-        <input type="checkbox" bind:checked={rtlFlip} />
+        <input
+          type="checkbox"
+          bind:checked={rtlFlip}
+        />
         <span>rtlFlip</span>
       </label>
       <label class="control-check text-sm">
-        <input type="checkbox" bind:checked={semanticLabel} />
+        <input
+          type="checkbox"
+          bind:checked={semanticLabel}
+        />
         <span>label</span>
       </label>
     </div>
@@ -140,7 +188,11 @@
     </div>
   </div>
 
-  <CodeBlock code={codePreview} lang="svelte" flush />
+  <CodeBlock
+    code={codePreview}
+    lang="svelte"
+    flush
+  />
 </div>
 
 <style>

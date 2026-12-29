@@ -19,7 +19,11 @@
     <p class="text-xs fw-semibold text-uppercase fg-muted mb-2">Solid (default)</p>
     <div class="demo-row">
       {#each items as item (item.color)}
-        <IconButton color={item.color} icon={item.icon} label={item.label} />
+        <IconButton
+          color={item.color}
+          icon={item.icon}
+          label={item.label}
+        />
       {/each}
     </div>
   </div>
@@ -28,7 +32,12 @@
     <p class="text-xs fw-semibold text-uppercase fg-muted mb-2">Outline</p>
     <div class="demo-row">
       {#each items as item (item.color)}
-        <IconButton color={item.color} variant="outline" icon={item.icon} label={item.label} />
+        <IconButton
+          color={item.color}
+          variant="outline"
+          icon={item.icon}
+          label={item.label}
+        />
       {/each}
     </div>
   </div>
@@ -37,7 +46,12 @@
     <p class="text-xs fw-semibold text-uppercase fg-muted mb-2">Ghost</p>
     <div class="demo-row">
       {#each items as item (item.color)}
-        <IconButton color={item.color} variant="ghost" icon={item.icon} label={item.label} />
+        <IconButton
+          color={item.color}
+          variant="ghost"
+          icon={item.icon}
+          label={item.label}
+        />
       {/each}
     </div>
   </div>

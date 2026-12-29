@@ -11,15 +11,35 @@
 
 <div class="d-flex flex-wrap align-items-center gap-4">
   <span class="d-inline-flex align-items-center gap-2">
-    <Icon name={switchbackTrail} size="xl" class="fg-brand" />
+    <Icon
+      name={switchbackTrail}
+      size="xl"
+      class="fg-brand"
+    />
     <span class="text-sm">Inline <code>IconData</code> custom glyph</span>
   </span>
 
   <span class="d-inline-flex align-items-center gap-2">
-    <Icon name="success" size="lg" class="fg-success" />
-    <Icon name="warning" size="lg" class="fg-warning" />
-    <Icon name="danger" size="lg" class="fg-danger" />
-    <Icon name="info" size="lg" class="fg-info" />
+    <Icon
+      name="success"
+      size="lg"
+      class="fg-success"
+    />
+    <Icon
+      name="warning"
+      size="lg"
+      class="fg-warning"
+    />
+    <Icon
+      name="danger"
+      size="lg"
+      class="fg-danger"
+    />
+    <Icon
+      name="info"
+      size="lg"
+      class="fg-info"
+    />
     <span class="text-sm fg-muted">Built-in semantic slots (mapped to Tabler)</span>
   </span>
 </div>

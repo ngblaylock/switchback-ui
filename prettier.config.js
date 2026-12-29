@@ -3,6 +3,7 @@ const config = {
   useTabs: false,
   tabWidth: 2,
   singleQuote: true,
+  singleAttributePerLine: true,
   trailingComma: 'none',
   printWidth: 100,
   plugins: ['prettier-plugin-svelte', '@mdsvex/prettier-plugin'],

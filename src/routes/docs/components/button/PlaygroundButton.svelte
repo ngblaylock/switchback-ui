@@ -36,26 +36,40 @@
     if (loading) attrs.push('loading');
     if (pill) attrs.push('class="rounded-pill"');
 
-    const open = attrs.length > 0 ? `<Button ${attrs.join(' ')}>` : '<Button>';
+    const multiline = attrs.length > 1;
+    const open = multiline
+      ? `<Button\n  ${attrs.join('\n  ')}\n>`
+      : attrs.length === 1
+        ? `<Button ${attrs[0]}>`
+        : '<Button>';
 
     if (iconLayout === 'start') {
       return `${open}\n  <Icon name="plus" />\n  Save changes\n</Button>`;
     }
     if (iconLayout === 'end') {
-      return `${open}\n  Continue\n  <Icon name="arrow-right" rtlFlip />\n</Button>`;
+      return `${open}\n  Continue\n  <Icon\n    name="arrow-right"\n    rtlFlip\n  />\n</Button>`;
     }
     if (iconLayout === 'both') {
-      return `${open}\n  <Icon name="sparkles" />\n  Launch\n  <Icon name="arrow-right" rtlFlip />\n</Button>`;
+      return `${open}\n  <Icon name="sparkles" />\n  Launch\n  <Icon\n    name="arrow-right"\n    rtlFlip\n  />\n</Button>`;
     }
-    return `${open}Save changes</Button>`;
+    return multiline ? `${open}\n  Save changes\n</Button>` : `${open}Save changes</Button>`;
   });
 </script>
 
 <div class="playground-card rounded-md mb-5">
   <div class="playground-controls p-3">
     <div class="control-field">
-      <label for="btn-color" class="text-sm fw-semibold">color</label>
-      <select id="btn-color" class="control-select" bind:value={color}>
+      <label
+        for="btn-color"
+        class="text-sm fw-semibold"
+      >
+        color
+      </label>
+      <select
+        id="btn-color"
+        class="control-select"
+        bind:value={color}
+      >
         {#each colors as item (item)}
           <option value={item}>{item === 'surface' ? '"surface" (default)' : `"${item}"`}</option>
         {/each}
@@ -63,8 +77,17 @@
     </div>
 
     <div class="control-field">
-      <label for="btn-variant" class="text-sm fw-semibold">variant</label>
-      <select id="btn-variant" class="control-select" bind:value={variant}>
+      <label
+        for="btn-variant"
+        class="text-sm fw-semibold"
+      >
+        variant
+      </label>
+      <select
+        id="btn-variant"
+        class="control-select"
+        bind:value={variant}
+      >
         {#each variants as item (item)}
           <option value={item}>{item === 'solid' ? '"solid" (default)' : `"${item}"`}</option>
         {/each}
@@ -72,8 +95,17 @@
     </div>
 
     <div class="control-field">
-      <label for="btn-size" class="text-sm fw-semibold">size</label>
-      <select id="btn-size" class="control-select" bind:value={size}>
+      <label
+        for="btn-size"
+        class="text-sm fw-semibold"
+      >
+        size
+      </label>
+      <select
+        id="btn-size"
+        class="control-select"
+        bind:value={size}
+      >
         {#each sizes as item (item)}
           <option value={item}>
             {item === 'sm' ? '"sm" (28px)' : item === 'md' ? '"md" (36px, default)' : '"lg" (44px)'}
@@ -83,8 +115,17 @@
     </div>
 
     <div class="control-field">
-      <label for="btn-icons" class="text-sm fw-semibold">icons (children)</label>
-      <select id="btn-icons" class="control-select" bind:value={iconLayout}>
+      <label
+        for="btn-icons"
+        class="text-sm fw-semibold"
+      >
+        icons (children)
+      </label>
+      <select
+        id="btn-icons"
+        class="control-select"
+        bind:value={iconLayout}
+      >
         <option value="none">none</option>
         <option value="start">leading icon</option>
         <option value="end">trailing icon</option>
@@ -94,15 +135,24 @@
 
     <div class="control-toggles">
       <label class="control-check text-sm">
-        <input type="checkbox" bind:checked={disabled} />
+        <input
+          type="checkbox"
+          bind:checked={disabled}
+        />
         <span>disabled</span>
       </label>
       <label class="control-check text-sm">
-        <input type="checkbox" bind:checked={loading} />
+        <input
+          type="checkbox"
+          bind:checked={loading}
+        />
         <span>loading</span>
       </label>
       <label class="control-check text-sm">
-        <input type="checkbox" bind:checked={pill} />
+        <input
+          type="checkbox"
+          bind:checked={pill}
+        />
         <span>.rounded-pill</span>
       </label>
     </div>
@@ -123,11 +173,17 @@
           Save changes
         {:else if iconLayout === 'end'}
           Continue
-          <Icon name="arrow-right" rtlFlip />
+          <Icon
+            name="arrow-right"
+            rtlFlip
+          />
         {:else if iconLayout === 'both'}
           <Icon name="sparkles" />
           Launch
-          <Icon name="arrow-right" rtlFlip />
+          <Icon
+            name="arrow-right"
+            rtlFlip
+          />
         {:else}
           Save changes
         {/if}
@@ -135,7 +191,11 @@
     </div>
   </div>
 
-  <CodeBlock code={codePreview} lang="svelte" flush />
+  <CodeBlock
+    code={codePreview}
+    lang="svelte"
+    flush
+  />
 </div>
 
 <style>

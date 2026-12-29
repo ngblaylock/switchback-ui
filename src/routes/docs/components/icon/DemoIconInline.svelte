@@ -4,13 +4,22 @@
 
 <div class="d-flex flex-column gap-3">
   <h3 class="mb-0">
-    <Icon name="rocket" class="fg-brand" /> Ready for launch
+    <Icon
+      name="rocket"
+      class="fg-brand"
+    /> Ready for launch
   </h3>
 
   <p class="mb-0">
     Icons default to <code>1em</code> with optical baseline alignment, so
-    <Icon name="sparkles" class="fg-accent" /> inline badges,
-    <Icon name="heart-filled" class="fg-danger" /> status accents, and
+    <Icon
+      name="sparkles"
+      class="fg-accent"
+    /> inline badges,
+    <Icon
+      name="heart-filled"
+      class="fg-danger"
+    /> status accents, and
     <a href="#examples--code">
       external links <Icon name="external-link" />
     </a>
@@ -18,17 +27,30 @@
   </p>
 
   <div class="d-flex flex-wrap align-items-center gap-3">
-    <button type="button" class="demo-btn">
+    <button
+      type="button"
+      class="demo-btn"
+    >
       <Icon name="plus" />
       <span>Add item</span>
     </button>
 
-    <button type="button" class="demo-btn">
+    <button
+      type="button"
+      class="demo-btn"
+    >
       <span>Continue</span>
-      <Icon name="arrow-right" rtlFlip />
+      <Icon
+        name="arrow-right"
+        rtlFlip
+      />
     </button>
 
-    <button type="button" class="demo-icon-btn" aria-label="Settings">
+    <button
+      type="button"
+      class="demo-icon-btn"
+      aria-label="Settings"
+    >
       <Icon name="settings" />
     </button>
   </div>

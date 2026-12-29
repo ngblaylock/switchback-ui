@@ -46,15 +46,24 @@
     if (disabled) attrs.push('disabled');
     if (loading) attrs.push('loading');
     if (pill) attrs.push('class="rounded-pill"');
-    return `<IconButton ${attrs.join(' ')} />`;
+    return `<IconButton\n  ${attrs.join('\n  ')}\n/>`;
   });
 </script>
 
 <div class="playground-card rounded-md mb-5">
   <div class="playground-controls p-3">
     <div class="control-field">
-      <label for="icon-btn-icon" class="text-sm fw-semibold">icon</label>
-      <select id="icon-btn-icon" class="control-select" bind:value={iconIndex}>
+      <label
+        for="icon-btn-icon"
+        class="text-sm fw-semibold"
+      >
+        icon
+      </label>
+      <select
+        id="icon-btn-icon"
+        class="control-select"
+        bind:value={iconIndex}
+      >
         {#each iconChoices as choice, i (choice.icon)}
           <option value={i}>"{choice.icon}"</option>
         {/each}
@@ -62,8 +71,17 @@
     </div>
 
     <div class="control-field">
-      <label for="icon-btn-color" class="text-sm fw-semibold">color</label>
-      <select id="icon-btn-color" class="control-select" bind:value={color}>
+      <label
+        for="icon-btn-color"
+        class="text-sm fw-semibold"
+      >
+        color
+      </label>
+      <select
+        id="icon-btn-color"
+        class="control-select"
+        bind:value={color}
+      >
         {#each colors as item (item)}
           <option value={item}>{item === 'surface' ? '"surface" (default)' : `"${item}"`}</option>
         {/each}
@@ -71,8 +89,17 @@
     </div>
 
     <div class="control-field">
-      <label for="icon-btn-variant" class="text-sm fw-semibold">variant</label>
-      <select id="icon-btn-variant" class="control-select" bind:value={variant}>
+      <label
+        for="icon-btn-variant"
+        class="text-sm fw-semibold"
+      >
+        variant
+      </label>
+      <select
+        id="icon-btn-variant"
+        class="control-select"
+        bind:value={variant}
+      >
         {#each variants as item (item)}
           <option value={item}>{item === 'solid' ? '"solid" (default)' : `"${item}"`}</option>
         {/each}
@@ -80,8 +107,17 @@
     </div>
 
     <div class="control-field">
-      <label for="icon-btn-size" class="text-sm fw-semibold">size</label>
-      <select id="icon-btn-size" class="control-select" bind:value={size}>
+      <label
+        for="icon-btn-size"
+        class="text-sm fw-semibold"
+      >
+        size
+      </label>
+      <select
+        id="icon-btn-size"
+        class="control-select"
+        bind:value={size}
+      >
         {#each sizes as item (item)}
           <option value={item}>
             {item === 'sm' ? '"sm" (28px)' : item === 'md' ? '"md" (36px, default)' : '"lg" (44px)'}
@@ -92,15 +128,24 @@
 
     <div class="control-toggles">
       <label class="control-check text-sm">
-        <input type="checkbox" bind:checked={disabled} />
+        <input
+          type="checkbox"
+          bind:checked={disabled}
+        />
         <span>disabled</span>
       </label>
       <label class="control-check text-sm">
-        <input type="checkbox" bind:checked={loading} />
+        <input
+          type="checkbox"
+          bind:checked={loading}
+        />
         <span>loading</span>
       </label>
       <label class="control-check text-sm">
-        <input type="checkbox" bind:checked={pill} />
+        <input
+          type="checkbox"
+          bind:checked={pill}
+        />
         <span>.rounded-pill</span>
       </label>
     </div>
@@ -124,7 +169,11 @@
     </div>
   </div>
 
-  <CodeBlock code={codePreview} lang="svelte" flush />
+  <CodeBlock
+    code={codePreview}
+    lang="svelte"
+    flush
+  />
 </div>
 
 <style>

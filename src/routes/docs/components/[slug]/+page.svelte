@@ -18,7 +18,10 @@
   <title>{data.component.name} — Switchback UI</title>
 </svelte:head>
 
-<nav class="breadcrumb mb-3 text-sm" aria-label="Breadcrumb">
+<nav
+  class="breadcrumb mb-3 text-sm"
+  aria-label="Breadcrumb"
+>
   <a href="/">Home</a>
   <span aria-hidden="true">/</span>
   <a href="/docs/components">Components</a>

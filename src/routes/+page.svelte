@@ -36,8 +36,16 @@
   <title>Switchback UI — Svelte 5+ Component Library Outline</title>
 </svelte:head>
 
-<Container as="main" id="main-content" cap="lg" class="py-6">
-  <section class="mb-6" aria-labelledby="hero-title">
+<Container
+  as="main"
+  id="main-content"
+  cap="lg"
+  class="py-6"
+>
+  <section
+    class="mb-6"
+    aria-labelledby="hero-title"
+  >
     <p class="text-xs text-uppercase mb-2">Svelte 5+ • TypeScript-First • WCAG 2.2</p>
     <h1 id="hero-title">A Sass-powered, full-app UI library built for Svelte 5.</h1>
     <p>
@@ -48,12 +56,20 @@
       <code>llms.txt</code> for AI coding assistants.
     </p>
     <p>
-      <a href="/docs/philosophy" class="me-4">Explore Docs</a>
+      <a
+        href="/docs/philosophy"
+        class="me-4"
+      >
+        Explore Docs
+      </a>
       <a href="/docs/components">Browse Components ({totalComponents})</a>
     </p>
   </section>
 
-  <section class="mb-6" aria-labelledby="palette-heading">
+  <section
+    class="mb-6"
+    aria-labelledby="palette-heading"
+  >
     <h2 id="palette-heading">Semantic Color Baseline</h2>
     <p>
       All six core roles meet WCAG AA (&ge; 4.5:1) against white. Toggle Light / Dark / System in
@@ -78,7 +94,10 @@
     </div>
   </section>
 
-  <section class="mb-6" aria-labelledby="pillars-heading">
+  <section
+    class="mb-6"
+    aria-labelledby="pillars-heading"
+  >
     <h2 id="pillars-heading">Core Design Pillars</h2>
     <dl>
       {#each pillars as pillar}

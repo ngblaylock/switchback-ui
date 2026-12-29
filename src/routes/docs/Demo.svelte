@@ -44,7 +44,11 @@
   </div>
 
   {#if sourceCode}
-    <CodeBlock code={sourceCode} lang="svelte" flush />
+    <CodeBlock
+      code={sourceCode}
+      lang="svelte"
+      flush
+    />
   {/if}
 </div>
 

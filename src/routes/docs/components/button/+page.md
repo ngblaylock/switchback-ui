@@ -55,11 +55,37 @@ Place `<Icon>` (or any inline SVG) directly inside `<Button>`—leading, trailin
 All button styling is available as orthogonal CSS classes in `@layer switchback.components`:
 
 ```html
-<button type="button" class="button">Surface solid</button>
-<button type="button" class="button button-brand">Brand solid</button>
-<button type="button" class="button button-danger button-outline">Danger outline</button>
-<button type="button" class="button button-inverse button-ghost button-sm">Small ghost</button>
-<button type="button" class="button button-brand" data-loading aria-busy="true" disabled>
+<button
+  type="button"
+  class="button"
+>
+  Surface solid
+</button>
+<button
+  type="button"
+  class="button button-brand"
+>
+  Brand solid
+</button>
+<button
+  type="button"
+  class="button button-danger button-outline"
+>
+  Danger outline
+</button>
+<button
+  type="button"
+  class="button button-inverse button-ghost button-sm"
+>
+  Small ghost
+</button>
+<button
+  type="button"
+  class="button button-brand"
+  data-loading
+  aria-busy="true"
+  disabled
+>
   Saving
 </button>
 ```
