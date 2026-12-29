@@ -41,6 +41,6 @@ Or configure defaults at build time through the single Sass entry point (`@use` 
 - `switchback-ui` — Core Svelte 5 components, stores, and TypeScript types
 - `switchback-ui/css` — Precompiled `switchback.css` and `switchback.min.css`
 - `switchback-ui/scss` — Modern Sass source (`@use` / `@forward`) and design tokens
-- `switchback-ui/vite` — Optional Vite plugin (type-safe theme config, opt-in `S*` auto-imports, locale/RTL)
+- `switchback-ui/vite` — Optional Vite plugin (build-time Iconify icon preloading, planned theme type generation & opt-in `S*` auto-imports)
 - `switchback-ui/rich-text` — Tiptap-backed `RichTextEditor` (optional peer isolated)
 - `switchback-ui/dev` — Dev-only helpers (`DevToolbar`, `DevMqHelper`, `DevNote`, `Debug`)

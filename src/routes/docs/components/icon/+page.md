@@ -1,0 +1,175 @@
+---
+title: Icon
+group: Media
+status: Ready
+---
+
+<script lang="ts">
+  import Demo from '../../Demo.svelte';
+  import PlaygroundIcon from './PlaygroundIcon.svelte';
+</script>
+
+# Icon
+
+Zero-CLS inline SVG icon component powered by [Iconify](https://icon-sets.iconify.design/) icon sets, build-time Vite preloading, one-off `prefix:name` overrides, and built-in fallback glyphs for Switchback UI's own components.
+
+```ts
+import { Icon } from 'switchback-ui';
+```
+
+## Interactive Playground
+
+<PlaygroundIcon />
+
+## Setup with `switchback-ui/vite`
+
+Configure your default Iconify set once in `vite.config.ts`. Switchback scans your source files at build time and bundles **only the exact icons you use** into a virtual module—so production apps ship zero runtime Iconify API fetches, full SSR markup, and zero layout shift.
+
+```ts
+// vite.config.ts
+import { sveltekit } from '@sveltejs/kit/vite';
+import { switchback } from 'switchback-ui/vite';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  plugins: [
+    switchback({
+      icons: {
+        // Unprefixed names like <Icon name="home" /> resolve to tabler:home
+        defaultSet: 'tabler',
+        // Safelist dynamic icon names (e.g. loaded from a database or API)
+        include: ['mdi:github'],
+        // Optional: allow runtime Iconify API fallback for unknown dynamic icons in production
+        // (defaults to false; known/static icons are always bundled at build time)
+        runtimeFallback: false,
+        // Optional per-slot overrides for Switchback's internal UI chrome
+        slots: {
+          close: 'tabler:circle-x'
+        },
+        // Optional custom local SVG strings or IconData payloads
+        custom: {
+          'brand-mark': '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>'
+        }
+      }
+    }),
+    sveltekit()
+  ]
+});
+```
+
+### Installing Icon Sets for Production Builds
+
+To keep production and CI builds **100% deterministic, offline, and free of runtime API dependencies**, `vite build` requires local icon data for every Iconify set you use:
+
+1. **Install each set you use as a devDependency (recommended):**
+   ```bash
+   npm install -D @iconify-json/tabler
+   ```
+   Using a one-off icon from a second set (e.g. `<Icon name="mdi:github" />`)? Install that set as a devDependency too (`npm install -D @iconify-json/mdi`). These packages stay in `devDependencies` only—**zero unused icons ever reach your production bundle**.
+2. **Or install all Iconify sets at once:**
+   ```bash
+   npm install -D @iconify/json
+   ```
+   Covers every Iconify collection in one devDependency (still tree-shaken to only the icons you reference).
+3. **Or pass custom SVGs for 1–2 one-offs:** Pass an `IconData` object directly to `<Icon name={myIcon} />` or register it via `icons.custom` / `registerIcons()`.
+
+> **Development convenience:** During `vite dev`, if `@iconify-json/<set>` is not installed yet, Switchback fetches missing icons on the dev server from `api.iconify.design` and caches them in `node_modules/.cache/switchback-icons/`. If you render a dynamic icon name not found by static scanning, dev mode loads it and prints a console warning telling you to add it to `icons.include` (or annotate it inline with `// @switchback-icon <name>`) before building for production.
+>
+> **Dynamic runtime icons in production (opt-in):** If your app renders user-chosen or CMS-driven icon names that cannot be known at build time, set `runtimeFallback: true` in `switchback({ icons: { ... } })` (or `configureIcons({ runtimeFallback: true })`). All statically scanned icons, `icons.include`, and built-in slots still bundle locally with zero network requests, while only unknown dynamic names fall back to `api.iconify.design` at runtime (cached in memory for the session, with zero layout shift).
+
+### One-Off Sets with `prefix:name`
+
+Unprefixed names use your configured `defaultSet`. Prefix any icon with `set:` to pull a one-off icon from another Iconify collection—this works identically on `<Icon>` and icon-bearing props across Switchback (`Button`, `IconButton`, `Alert`, form adornments):
+
+```svelte
+<Icon name="home" />
+<!-- resolves to tabler:home -->
+<Icon name="home-filled" />
+<!-- outline & filled in the same set -->
+<Icon name="mdi:account-badge" />
+<!-- one-off from Material Design Icons -->
+<Icon name="bx:rocket" />
+<!-- one-off from Boxicons -->
+```
+
+## Examples & Code
+
+### Inline with Text & Inside Controls
+
+Icons default to `1em` with optical baseline alignment (`vertical-align: -0.125em`) for running text, while flex containers (`Button`, `IconButton`, `Alert`, input adornments) center them geometrically without affecting control height.
+
+<Demo component="DemoIconInline" />
+
+### Sizes
+
+Use named scale tokens (`xs`–`xl`), a pixel number, any CSS length string, or omit `size` to inherit the surrounding `font-size`.
+
+<Demo component="DemoIconSizes" />
+
+### Outline, Filled, Transforms & RTL
+
+<Demo component="DemoIconTransforms" />
+
+### Custom Inline SVG & Built-in Component Slots
+
+Switchback ships 27 lightweight, zero-dependency fallback glyphs for its internal UI chrome (`close`, `check`, `chevron-down`, `search`, `eye`, `eye-off`, `info`, `warning`, `danger`, `success`, `sun`, `moon`, etc.). When you set `defaultSet` to a supported preset (`tabler`, `lucide`, `mdi`, `ph`, `bi`, `bx`, `heroicons`, `fa6-solid`), those slots automatically map to your chosen set.
+
+<Demo component="DemoIconCustom" />
+
+## Manual Registration (Without the Vite Plugin)
+
+Using Switchback UI without `switchback-ui/vite`? Call `configureIcons()` or `registerIcons()` at app startup:
+
+```ts
+import { configureIcons, registerIcons } from 'switchback-ui';
+
+configureIcons({
+  defaultSet: 'tabler',
+  icons: {
+    'tabler:home': {
+      width: 24,
+      height: 24,
+      body: '<path fill="none" stroke="currentColor" stroke-width="2" d="..."/>'
+    }
+  }
+});
+
+registerIcons({
+  'custom:spark': { width: 24, height: 24, body: '<circle cx="12" cy="12" r="6"/>' }
+});
+```
+
+## Accessibility (WCAG 2.2)
+
+- **Decorative by default:** When `label` is omitted, `<Icon>` sets `aria-hidden="true"` and `focusable="false"` so screen readers skip redundant graphics next to text or inside labeled buttons (`IconButton`).
+- **Standalone semantic icons:** Pass `label="Verified"` when an icon conveys meaning on its own without visible text; Switchback switches to `role="img"` and `aria-label="Verified"`.
+- **Reduced motion:** The `spin` animation automatically pauses when `prefers-reduced-motion: reduce` is active.
+
+## API Reference
+
+### Props
+
+| Prop      | Type                                                       | Default     | Description                                                                                                                                                                    |
+| :-------- | :--------------------------------------------------------- | :---------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `class`   | `ClassValue`                                               | `undefined` | Additional CSS classes merged after Switchback's `.icon` classes.                                                                                                              |
+| `flip`    | `'horizontal' \| 'vertical' \| 'both'`                     | `undefined` | Mirrors the icon horizontally, vertically, or on both axes.                                                                                                                    |
+| `label`   | `string`                                                   | `undefined` | Accessible label. Omitted = decorative (`aria-hidden="true"`); provided = semantic (`role="img"`, `aria-label`).                                                               |
+| `name`    | `IconName \| IconData`                                     | _required_  | Unprefixed default-set name (`"home"`), one-off `prefix:name` (`"mdi:home"`), built-in slot, or inline `IconData`.                                                             |
+| `ref`     | `SVGSVGElement \| null`                                    | `null`      | `$bindable` DOM `<svg>` element reference.                                                                                                                                     |
+| `rotate`  | `90 \| 180 \| 270`                                         | `undefined` | Rotates the icon clockwise by 90°, 180°, or 270°.                                                                                                                              |
+| `rtlFlip` | `boolean`                                                  | `false`     | Horizontally mirrors directional icons (arrows, chevrons, undo/redo, external-link) inside `[dir="rtl"]` contexts. Keep off for checkmarks, clocks, media controls, and logos. |
+| `size`    | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| number \| string` | `'1em'`     | Named scale token, pixel number, or any CSS length. Defaults to `1em` to scale with surrounding typography.                                                                    |
+| `spin`    | `boolean`                                                  | `false`     | Continuous rotation animation (disabled automatically under `prefers-reduced-motion: reduce`).                                                                                 |
+| `...rest` | `SVGAttributes<SVGSVGElement>`                             | —           | Forwarded to the root `<svg>` element.                                                                                                                                         |
+
+### CSS Custom Properties
+
+| Token                    | Default    | Purpose                                      |
+| :----------------------- | :--------- | :------------------------------------------- |
+| `--s-icon-size`          | `1em`      | Active inline/block size of `.icon`.         |
+| `--s-icon-size-xs`       | `0.75rem`  | Size for `size="xs"` (`.icon-xs`).           |
+| `--s-icon-size-sm`       | `0.875rem` | Size for `size="sm"` (`.icon-sm`).           |
+| `--s-icon-size-md`       | `1rem`     | Size for `size="md"` (`.icon-md`).           |
+| `--s-icon-size-lg`       | `1.25rem`  | Size for `size="lg"` (`.icon-lg`).           |
+| `--s-icon-size-xl`       | `1.5rem`   | Size for `size="xl"` (`.icon-xl`).           |
+| `--s-icon-spin-duration` | `1s`       | Rotation duration for `spin` (`.icon-spin`). |

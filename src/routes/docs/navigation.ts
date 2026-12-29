@@ -395,6 +395,14 @@ export const componentGroups: ComponentGroup[] = [
         summary: 'Stacked overlapping avatar cluster with accessible overflow count.'
       },
       {
+        name: 'Icon',
+        slug: 'icon',
+        group: 'Media',
+        aliases: ['Icons', 'Iconify', 'SVG'],
+        summary:
+          'Zero-CLS inline SVG icon powered by Iconify sets, Vite build-time preloading, one-off prefix:name overrides, and built-in component chrome fallbacks.'
+      },
+      {
         name: 'Image',
         slug: 'image',
         group: 'Media',

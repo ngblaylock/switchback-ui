@@ -28,10 +28,9 @@ When using Sass, all configurable defaults live behind one `@use 'switchback-ui/
 
 - `$prefix` — CSS variable prefix (`'s'` → `--s-*`)
 - `$colors`, `$palette`, `$brand-role`, `$surface-hue`, `$surface-tint`, `$surface`, `$themes`
-- `$spacers` (`0`–`8`), `$radii`, `$typography`, `$borders`, `$focus`, `$elevation`, `$motion`, `$z-index`, `$controls`, `$breakpoints`, `$grid`
+- `$spacers` (`0`–`8`), `$radii`, `$typography`, `$borders`, `$focus`, `$elevation`, `$motion`, `$z-index`, `$controls`, `$icons`, `$breakpoints`, `$grid`
 
-## Vite plugin (planned)
+## Vite plugin (`switchback-ui/vite`)
 
-- Extend, replace, or exclude theme variants with auto-generated TypeScript declarations.
-- Opt-in `S*` component auto-importing (plus optional `globalDir`) while preserving tree-shaking.
-- Global `en-US` / BCP 47 locale, RTL configuration, and opt-in default component props.
+- **Zero-CLS Iconify preloading (ready):** Configure `icons.defaultSet` (e.g. `'tabler'`, `'lucide'`, `'mdi'`, `'bx'`), safelist dynamic names via `icons.include`, override built-in component slots via `icons.slots`, optionally enable `icons.runtimeFallback` for CMS/user-chosen dynamic icons, and bundle all known SVGs offline at build time. See [Icon](/docs/components/icon).
+- **Planned:** Extend/exclude theme variants with auto-generated TypeScript declarations, opt-in `S*` component auto-importing, and global BCP 47 locale/RTL defaults.

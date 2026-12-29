@@ -9,6 +9,7 @@ import adapter from '@sveltejs/adapter-auto';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { createHighlighter } from 'shiki';
 import { defineConfig } from 'vite';
+import { switchback } from './src/lib/vite/index.js';
 
 const SHIKI_LANGS = [
   'svelte',
@@ -38,10 +39,17 @@ export default defineConfig(async () => {
   return {
     resolve: {
       alias: {
+        'switchback-ui/vite': new URL('./src/lib/vite/index.ts', import.meta.url).pathname,
         'switchback-ui': new URL('./src/lib/index.ts', import.meta.url).pathname
       }
     },
     plugins: [
+      switchback({
+        icons: {
+          defaultSet: 'tabler'
+        }
+      }),
+
       mdsvex({
         extensions: ['.svx', '.md'],
         heading_ids: true,

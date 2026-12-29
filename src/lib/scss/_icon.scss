@@ -1,0 +1,101 @@
+@use 'sass:map';
+@use 'config' as cfg;
+@use 'functions' as fn;
+
+// ==========================================================================
+// Switchback UI — Icon Component
+// ==========================================================================
+
+$_size-var: fn.var-name(cfg.$prefix, 'icon-size');
+$_spin-duration-ref: fn.css-var(cfg.$prefix, 'icon-spin-duration', 1s);
+$_rotate-var: fn.var-name(cfg.$prefix, 'icon-rotate');
+$_scale-x-var: fn.var-name(cfg.$prefix, 'icon-scale-x');
+$_scale-y-var: fn.var-name(cfg.$prefix, 'icon-scale-y');
+
+@keyframes switchback-icon-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@layer switchback.components {
+  .icon {
+    display: inline-block;
+    inline-size: var(#{$_size-var}, 1em);
+    block-size: var(#{$_size-var}, 1em);
+    flex-shrink: 0;
+    vertical-align: -0.125em;
+    color: currentColor;
+    line-height: 1;
+    overflow: visible;
+  }
+
+  // Named size modifiers (inherit/override via `--s-icon-size`)
+  @each $key in ('xs', 'sm', 'md', 'lg', 'xl') {
+    @if map.has-key(cfg.$resolved-icons, 'size-#{$key}') {
+      .icon-#{$key} {
+        #{$_size-var}: #{fn.css-var(cfg.$prefix, 'icon-size-#{$key}')};
+      }
+    }
+  }
+
+  // Rotation & flip transforms (applied only when a modifier is active to avoid extra stacking contexts)
+  .icon-rotate-90,
+  .icon-rotate-180,
+  .icon-rotate-270,
+  .icon-flip-h,
+  .icon-flip-v,
+  .icon-flip-both,
+  [dir='rtl'] .icon-rtl-flip {
+    transform: rotate(var(#{$_rotate-var}, 0deg))
+      scale(var(#{$_scale-x-var}, 1), var(#{$_scale-y-var}, 1));
+  }
+
+  .icon-rotate-90 {
+    #{$_rotate-var}: 90deg;
+  }
+
+  .icon-rotate-180 {
+    #{$_rotate-var}: 180deg;
+  }
+
+  .icon-rotate-270 {
+    #{$_rotate-var}: 270deg;
+  }
+
+  .icon-flip-h {
+    #{$_scale-x-var}: -1;
+  }
+
+  .icon-flip-v {
+    #{$_scale-y-var}: -1;
+  }
+
+  .icon-flip-both {
+    #{$_scale-x-var}: -1;
+    #{$_scale-y-var}: -1;
+  }
+
+  [dir='rtl'] .icon-rtl-flip {
+    #{$_scale-x-var}: -1;
+  }
+
+  [dir='rtl'] .icon-rtl-flip.icon-flip-h,
+  [dir='rtl'] .icon-rtl-flip.icon-flip-both {
+    #{$_scale-x-var}: 1;
+  }
+
+  .icon-spin {
+    animation: switchback-icon-spin #{$_spin-duration-ref} linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .icon-spin {
+      animation: none;
+    }
+  }
+}

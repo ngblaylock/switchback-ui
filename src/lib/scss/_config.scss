@@ -470,6 +470,19 @@ $_default-controls: (
 $controls: () !default;
 $resolved-controls: fn.resolve-map($_default-controls, $controls);
 
+/// Icon sizing & motion tokens.
+$_default-icons: (
+  'size': 1em,
+  'size-xs': 0.75rem,
+  'size-sm': 0.875rem,
+  'size-md': 1rem,
+  'size-lg': 1.25rem,
+  'size-xl': 1.5rem,
+  'spin-duration': 1s
+);
+$icons: () !default;
+$resolved-icons: fn.resolve-map($_default-icons, $icons);
+
 /// Responsive breakpoints (Bootstrap 6 widths with clean `xxl` default name;
 /// consumers may also configure leading-digit names like `2xl` or `3xl`).
 $_default-breakpoints: (
