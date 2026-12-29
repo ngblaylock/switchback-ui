@@ -3,6 +3,7 @@
 @use 'sass:map';
 @use 'sass:math';
 @use 'sass:meta';
+@use 'sass:string';
 
 /// Deep-merges `$overrides` into `$defaults`.
 /// Setting any key's value to `null` removes that key from the resolved map.
@@ -48,6 +49,44 @@
     @return var(#{var-name($prefix, $name)}, #{$fallback});
   }
   @return var(#{var-name($prefix, $name)});
+}
+
+/// Returns `0px` for unitless `0` so custom properties remain valid inside `calc()`.
+@function calc-length($value) {
+  @if $value == 0 {
+    @return 0px;
+  }
+  @return $value;
+}
+
+/// Escapes a leading digit for CSS class selectors (e.g. `2xl` -> `\32 xl`).
+@function css-escape-ident($name) {
+  $name-str: '#{$name}';
+  $digits: ('0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
+  $first: string.slice($name-str, 1, 1);
+
+  @if list.index($digits, $first) != null {
+    @return '\\3#{$first} #{string.slice($name-str, 2)}';
+  }
+
+  @return $name-str;
+}
+
+/// Returns the minimum viewport width for a breakpoint, or `null` for base (`0`).
+@function breakpoint-min($name, $breakpoints) {
+  $min: map.get($breakpoints, $name);
+  @if $min != null and $min != 0 {
+    @return $min;
+  }
+  @return null;
+}
+
+/// Returns a Bootstrap 6-style responsive class prefix (`""` for base, `"md\\:"` for `md`, `"\\32 xl\\:"` for `2xl`).
+@function breakpoint-prefix($name, $breakpoints) {
+  @if breakpoint-min($name, $breakpoints) == null {
+    @return '';
+  }
+  @return '#{css-escape-ident($name)}\\:';
 }
 
 @function _linearize-channel($channel) {

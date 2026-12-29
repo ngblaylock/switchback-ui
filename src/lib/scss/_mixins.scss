@@ -4,53 +4,59 @@
 
 /// Emits CSS custom properties from a flat map.
 @mixin emit-vars($map, $key-prefix: '') {
-	@each $key, $value in $map {
-		$name: '#{$key}';
-		@if $key-prefix != '' {
-			$name: '#{$key-prefix}-#{$key}';
-		}
-		#{fn.var-name(cfg.$prefix, $name)}: #{$value};
-	}
+  @each $key, $value in $map {
+    $name: '#{$key}';
+    @if $key-prefix != '' {
+      $name: '#{$key-prefix}-#{$key}';
+    }
+    #{fn.var-name(cfg.$prefix, $name)}: #{$value};
+  }
 }
 
-/// Mobile-first breakpoint query (`min-width`).
-@mixin media-up($breakpoint) {
-	$min: map.get(cfg.$resolved-breakpoints, $breakpoint);
-	@if $min == null {
-		@error "Unknown Switchback UI breakpoint `#{$breakpoint}`.";
-	}
-	@media (min-width: $min) {
-		@content;
-	}
+/// Mobile-first breakpoint query (`min-width`). Yields directly for base (`0`) breakpoints.
+@mixin media-up($breakpoint, $breakpoints: cfg.$resolved-breakpoints) {
+  @if not map.has-key($breakpoints, $breakpoint) {
+    @error "Unknown Switchback UI breakpoint `#{$breakpoint}`.";
+  }
+  $min: fn.breakpoint-min($breakpoint, $breakpoints);
+  @if $min != null {
+    @media (min-width: $min) {
+      @content;
+    }
+  } @else {
+    @content;
+  }
 }
 
 /// Desktop-down breakpoint query (`max-width: breakpoint - 0.02px`).
-@mixin media-down($breakpoint) {
-	$max: map.get(cfg.$resolved-breakpoints, $breakpoint);
-	@if $max == null {
-		@error "Unknown Switchback UI breakpoint `#{$breakpoint}`.";
-	}
-	@media (max-width: ($max - 0.02px)) {
-		@content;
-	}
+@mixin media-down($breakpoint, $breakpoints: cfg.$resolved-breakpoints) {
+  @if not map.has-key($breakpoints, $breakpoint) {
+    @error "Unknown Switchback UI breakpoint `#{$breakpoint}`.";
+  }
+  $max: fn.breakpoint-min($breakpoint, $breakpoints);
+  @if $max != null {
+    @media (max-width: ($max - 0.02px)) {
+      @content;
+    }
+  }
 }
 
 /// Native CSS outline focus indicator (WCAG 2.2).
 @mixin focus-ring {
-	outline: fn.css-var(cfg.$prefix, 'focus-width') fn.css-var(cfg.$prefix, 'focus-style')
-		fn.css-var(cfg.$prefix, 'focus-color');
-	outline-offset: fn.css-var(cfg.$prefix, 'focus-offset');
+  outline: fn.css-var(cfg.$prefix, 'focus-width') fn.css-var(cfg.$prefix, 'focus-style')
+    fn.css-var(cfg.$prefix, 'focus-color');
+  outline-offset: fn.css-var(cfg.$prefix, 'focus-offset');
 }
 
 /// Accessible visually-hidden utility rules.
 @mixin visually-hidden {
-	position: absolute;
-	inline-size: 1px;
-	block-size: 1px;
-	padding: 0;
-	margin: -1px;
-	overflow: hidden;
-	clip-path: inset(50%);
-	white-space: nowrap;
-	border: 0;
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }

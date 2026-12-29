@@ -65,7 +65,7 @@ $_surface-steps: (100, 200, 300, 400, 500, 600, 700, 800, 900);
 
   // Logical spacing utilities (0-8)
   @each $step, $_ in cfg.$resolved-spacers {
-    $val: fn.css-var(cfg.$prefix, 'space-#{$step}');
+    $val: fn.css-var(cfg.$prefix, 'spacer-#{$step}');
 
     .p-#{$step} {
       padding: $val;
@@ -136,9 +136,45 @@ $_surface-steps: (100, 200, 300, 400, 500, 600, 700, 800, 900);
         margin-inline-end: $neg;
       }
     }
+  }
 
-    .gap-#{$step} {
-      gap: $val;
+  // Responsive gap utilities (unified across .row, Stack, Grid, and flex/grid containers;
+  // .gap-* and .gap-x-* also update --s-gap-x so .row column calc() widths stay in sync)
+  $_gap-x-name: fn.var-name(cfg.$prefix, 'gap-x');
+
+  @each $breakpoint in map.keys(cfg.$resolved-breakpoints) {
+    $bp-prefix: fn.breakpoint-prefix($breakpoint, cfg.$resolved-breakpoints);
+
+    @include mx.media-up($breakpoint) {
+      @each $step, $raw in cfg.$resolved-spacers {
+        $val: fn.css-var(cfg.$prefix, 'spacer-#{$step}');
+        $calc-val: $val;
+        @if $raw == 0 {
+          $calc-val: 0px;
+        }
+
+        .#{$bp-prefix}gap-#{$step} {
+          #{$_gap-x-name}: #{$calc-val};
+          gap: #{$calc-val};
+        }
+      }
+
+      @each $step, $raw in cfg.$resolved-spacers {
+        $val: fn.css-var(cfg.$prefix, 'spacer-#{$step}');
+        $calc-val: $val;
+        @if $raw == 0 {
+          $calc-val: 0px;
+        }
+
+        .#{$bp-prefix}gap-x-#{$step} {
+          #{$_gap-x-name}: #{$calc-val};
+          column-gap: #{$calc-val};
+        }
+
+        .#{$bp-prefix}gap-y-#{$step} {
+          row-gap: #{$val};
+        }
+      }
     }
   }
 

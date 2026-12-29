@@ -1,0 +1,74 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'config' as cfg;
+@use 'functions' as fn;
+@use 'mixins' as mx;
+
+// ==========================================================================
+// Switchback UI — Containers (Bootstrap 6-inspired + `.container-cap-<bp>`)
+// ==========================================================================
+
+$_containers: map.get(cfg.$resolved-grid, 'containers');
+$_size-var: fn.var-name(cfg.$prefix, 'container-size');
+$_cap-var: fn.var-name(cfg.$prefix, 'container-cap');
+$_pad-ref: fn.css-var(cfg.$prefix, 'container-padding-x');
+
+@layer switchback.components {
+  @if $_containers != null {
+    $base-selectors: ('.container', '.container-fluid');
+
+    @each $breakpoint, $_ in $_containers {
+      @if map.has-key(cfg.$resolved-breakpoints, $breakpoint) {
+        $bp-prefix: fn.breakpoint-prefix($breakpoint, cfg.$resolved-breakpoints);
+        @if $bp-prefix != '' {
+          $base-selectors: list.append($base-selectors, '.#{$bp-prefix}container', comma);
+        }
+      }
+    }
+
+    #{$base-selectors} {
+      #{$_size-var}: 100%;
+      #{$_cap-var}: 100%;
+      inline-size: 100%;
+      max-inline-size: var(#{$_size-var});
+      max-inline-size: min(var(#{$_size-var}), var(#{$_cap-var}));
+      padding-inline: #{$_pad-ref};
+      margin-inline: auto;
+    }
+
+    // Stepped max-inline-size at each breakpoint (mobile-first)
+    @each $breakpoint, $_ in $_containers {
+      @if map.has-key(cfg.$resolved-breakpoints, $breakpoint) {
+        @include mx.media-up($breakpoint) {
+          $step-selectors: ('.container');
+          $extend: true;
+
+          @each $name, $_width in cfg.$resolved-breakpoints {
+            @if $extend {
+              $bp-prefix: fn.breakpoint-prefix($name, cfg.$resolved-breakpoints);
+              @if $bp-prefix != '' and map.has-key($_containers, $name) {
+                $step-selectors: list.append($step-selectors, '.#{$bp-prefix}container', comma);
+              }
+              @if $name == $breakpoint {
+                $extend: false;
+              }
+            }
+          }
+
+          #{$step-selectors} {
+            #{$_size-var}: #{fn.css-var(cfg.$prefix, 'container-#{$breakpoint}')};
+          }
+        }
+      }
+    }
+
+    // Upper-bound container caps (`.container-cap-<bp>`)
+    // Defined after base rules so `--s-container-cap` wins cleanly on the element
+    // without leaking into nested containers (which reset `--s-container-cap: 100%`).
+    @each $breakpoint, $_ in $_containers {
+      .container-cap-#{$breakpoint} {
+        #{$_cap-var}: #{fn.css-var(cfg.$prefix, 'container-#{$breakpoint}')};
+      }
+    }
+  }
+}

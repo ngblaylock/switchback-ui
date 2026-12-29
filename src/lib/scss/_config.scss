@@ -462,21 +462,23 @@ $_default-controls: (
   'control-height-sm': 28px,
   'control-height-md': 36px,
   'control-height-lg': 44px,
-  'control-padding-x-sm': fn.css-var($prefix, 'space-2'),
-  'control-padding-x-md': fn.css-var($prefix, 'space-3'),
-  'control-padding-x-lg': fn.css-var($prefix, 'space-4'),
+  'control-padding-x-sm': fn.css-var($prefix, 'spacer-2'),
+  'control-padding-x-md': fn.css-var($prefix, 'spacer-3'),
+  'control-padding-x-lg': fn.css-var($prefix, 'spacer-4'),
   'disabled-opacity': 0.5
 );
 $controls: () !default;
 $resolved-controls: fn.resolve-map($_default-controls, $controls);
 
-/// Responsive breakpoints.
+/// Responsive breakpoints (Bootstrap 6 widths with clean `xxl` default name;
+/// consumers may also configure leading-digit names like `2xl` or `3xl`).
 $_default-breakpoints: (
+  'xs': 0,
   'sm': 576px,
   'md': 768px,
-  'lg': 992px,
-  'xl': 1200px,
-  'xxl': 1400px
+  'lg': 1024px,
+  'xl': 1280px,
+  'xxl': 1536px
 );
 $breakpoints: () !default;
 $resolved-breakpoints: fn.resolve-map($_default-breakpoints, $breakpoints);
@@ -484,14 +486,16 @@ $resolved-breakpoints: fn.resolve-map($_default-breakpoints, $breakpoints);
 /// Grid & container configuration.
 $_default-grid: (
   'columns': 12,
-  'gutter-x': fn.css-var($prefix, 'space-4'),
-  'gutter-y': fn.css-var($prefix, 'space-4'),
+  'row-columns': 6,
+  'gap-x': fn.css-var($prefix, 'spacer-4'),
+  'gap-y': 0px,
+  'container-padding-x': fn.css-var($prefix, 'spacer-4'),
   'containers': (
     'sm': 540px,
     'md': 720px,
     'lg': 960px,
-    'xl': 1140px,
-    'xxl': 1320px
+    'xl': 1200px,
+    'xxl': 1440px
   )
 );
 $grid: () !default;

@@ -1,0 +1,108 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'config' as cfg;
+@use 'functions' as fn;
+@use 'mixins' as mx;
+
+// ==========================================================================
+// Switchback UI — Responsive Flexbox Grid (Bootstrap 6 gap-powered math)
+// ==========================================================================
+
+$_columns: map.get(cfg.$resolved-grid, 'columns');
+$_row-columns: map.get(cfg.$resolved-grid, 'row-columns');
+$_gap-x-name: fn.var-name(cfg.$prefix, 'gap-x');
+$_gap-x-ref: fn.css-var(cfg.$prefix, 'gap-x', 0px);
+$_grid-gap-x: fn.css-var(cfg.$prefix, 'grid-gap-x');
+$_grid-gap-y: fn.css-var(cfg.$prefix, 'grid-gap-y');
+
+@layer switchback.components {
+  .row {
+    #{$_gap-x-name}: #{$_grid-gap-x};
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(#{$_gap-x-name});
+    row-gap: #{$_grid-gap-y};
+
+    > * {
+      flex-shrink: 0;
+      inline-size: 100%;
+      max-inline-size: 100%;
+    }
+  }
+
+  @each $breakpoint in map.keys(cfg.$resolved-breakpoints) {
+    $bp-prefix: fn.breakpoint-prefix($breakpoint, cfg.$resolved-breakpoints);
+
+    @include mx.media-up($breakpoint) {
+      .#{$bp-prefix}col {
+        flex: 1 0 0;
+      }
+
+      .#{$bp-prefix}row-cols-auto > * {
+        flex: 0 0 auto;
+        inline-size: auto;
+      }
+
+      @if $_row-columns != null and $_row-columns > 0 {
+        @for $i from 1 through $_row-columns {
+          .#{$bp-prefix}row-cols-#{$i} > * {
+            flex: 0 0 auto;
+            inline-size: calc((100% + #{$_gap-x-ref}) / #{$i} - #{$_gap-x-ref});
+          }
+        }
+      }
+
+      .#{$bp-prefix}col-auto {
+        flex: 0 0 auto;
+        inline-size: auto;
+      }
+
+      @if $_columns != null and $_columns > 0 {
+        @for $i from 1 through $_columns {
+          $ratio: math.div($i, $_columns);
+
+          .#{$bp-prefix}col-#{$i} {
+            flex: 0 0 auto;
+            inline-size: math.percentage($ratio);
+
+            :where(.row) > & {
+              inline-size: calc((100% + #{$_gap-x-ref}) * #{$ratio} - #{$_gap-x-ref});
+            }
+          }
+        }
+
+        @for $i from 0 through ($_columns - 1) {
+          @if not($bp-prefix == '' and $i == 0) {
+            $ratio: math.div($i, $_columns);
+
+            .#{$bp-prefix}offset-#{$i} {
+              @if $i == 0 {
+                margin-inline-start: 0;
+              } @else {
+                margin-inline-start: math.percentage($ratio);
+
+                :where(.row) > & {
+                  margin-inline-start: calc((100% + #{$_gap-x-ref}) * #{$ratio});
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .#{$bp-prefix}order-first {
+        order: -1;
+      }
+
+      @for $i from 0 through 5 {
+        .#{$bp-prefix}order-#{$i} {
+          order: $i;
+        }
+      }
+
+      .#{$bp-prefix}order-last {
+        order: 6;
+      }
+    }
+  }
+}

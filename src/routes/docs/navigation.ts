@@ -13,6 +13,7 @@ export interface ComponentEntry {
   slug: string;
   group: string;
   subpath?: string;
+  aliases?: string[];
   summary: string;
 }
 
@@ -70,19 +71,22 @@ export const componentGroups: ComponentGroup[] = [
         name: 'Container',
         slug: 'container',
         group: 'Layout & Grid',
-        summary: 'Responsive max-width container with optional maxBreakpoint capping.'
+        summary: 'Responsive max-width container with fluid breakpoints and optional cap modifiers.'
       },
       {
-        name: 'Row',
-        slug: 'row',
+        name: 'Rows & Columns',
+        slug: 'rows-columns',
         group: 'Layout & Grid',
-        summary: 'Responsive grid row with configurable horizontal and vertical gutters.'
+        aliases: ['Row', 'Col', 'Flex Grid', 'Grid'],
+        summary:
+          'Gap-powered 12-column Flexbox grid (Row + Col) with responsive column counts, spans, offsets, ordering, and unified gap controls.'
       },
       {
-        name: 'Col',
-        slug: 'col',
+        name: 'Grid',
+        slug: 'grid',
         group: 'Layout & Grid',
-        summary: 'Responsive grid column supporting breakpoint spans and offsets.'
+        summary:
+          'Container-query-powered CSS Grid layout primitive (planned MVP companion to Row & Col).'
       },
       {
         name: 'Stack',

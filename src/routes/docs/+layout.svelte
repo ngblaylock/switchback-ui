@@ -121,7 +121,7 @@
 
   .docs-main :global(:is(h1, h2, h3, h4, h5, h6) > a[href^='#']::after) {
     content: '#';
-    margin-inline-start: var(--s-space-2);
+    margin-inline-start: var(--s-spacer-2);
     font-size: 0.65em;
     font-weight: var(--s-font-weight-normal);
     color: var(--s-border-color-strong);

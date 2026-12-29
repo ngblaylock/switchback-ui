@@ -262,13 +262,13 @@ Tracked in [Issue #74](https://github.com/ngblaylock/switchback-ui/issues/74): a
 	.color-scale-list {
 		display: flex;
 		flex-direction: column;
-		gap: var(--s-space-2);
+		gap: var(--s-spacer-2);
 	}
 
 	.color-scale-row {
 		display: grid;
 		grid-template-columns: 11rem minmax(0, 1fr);
-		gap: var(--s-space-2);
+		gap: var(--s-spacer-2);
 		align-items: stretch;
 	}
 
@@ -276,7 +276,7 @@ Tracked in [Issue #74](https://github.com/ngblaylock/switchback-ui/issues/74): a
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: var(--s-space-2);
+		gap: var(--s-spacer-2);
 		border: var(--s-border-width) var(--s-border-style) var(--s-border-color);
 	}
 
@@ -291,13 +291,13 @@ Tracked in [Issue #74](https://github.com/ngblaylock/switchback-ui/issues/74): a
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		padding-block: var(--s-space-2);
+		padding-block: var(--s-spacer-2);
 	}
 
 	.subtle-strip {
 		display: grid;
 		grid-template-columns: repeat(6, minmax(0, 1fr));
-		gap: var(--s-space-2);
+		gap: var(--s-spacer-2);
 	}
 
 	.subtle-chip {
@@ -310,7 +310,7 @@ Tracked in [Issue #74](https://github.com/ngblaylock/switchback-ui/issues/74): a
 	.theme-demos {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--s-space-3);
+		gap: var(--s-spacer-3);
 	}
 
 	.theme-demo {
@@ -335,6 +335,6 @@ Tracked in [Issue #74](https://github.com/ngblaylock/switchback-ui/issues/74): a
 	.utility-demo {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--s-space-2);
+		gap: var(--s-spacer-2);
 	}
 </style>

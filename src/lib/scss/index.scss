@@ -8,12 +8,20 @@
 //   );
 // ==========================================================================
 
+// Public API (configuration, functions, and mixins)
 @forward 'config';
 @forward 'functions';
 @forward 'mixins';
 
+// Required foundations (layer order, reset, tokens, and base typography)
 @use 'layers';
 @use 'reset';
 @use 'tokens';
 @use 'typography';
+
+// Components (layout primitives first, followed by UI components)
+@use 'containers';
+@use 'grid';
+
+// Utilities (highest cascade layer — overrides components without !important)
 @use 'utilities';

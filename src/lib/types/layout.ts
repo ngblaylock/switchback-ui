@@ -1,0 +1,101 @@
+import type { Snippet } from 'svelte';
+import type { ClassValue, HTMLAttributes } from 'svelte/elements';
+
+/**
+ * Augmentable interface for customizing Switchback UI layout & theme types
+ * (e.g. via module augmentation or the planned Vite plugin).
+ *
+ * @example
+ * ```ts
+ * declare module 'switchback-ui' {
+ *   interface SwitchbackTypeOverrides {
+ *     breakpoint: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl';
+ *   }
+ * }
+ * ```
+ */
+export interface SwitchbackTypeOverrides {}
+
+type ResolveSwitchbackType<K extends string, Default> = K extends keyof SwitchbackTypeOverrides
+  ? SwitchbackTypeOverrides[K]
+  : Default;
+
+export type DefaultBreakpoint = 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
+
+/** Named responsive breakpoint (excluding the base `xs` tier). */
+export type Breakpoint = ResolveSwitchbackType<'breakpoint', DefaultBreakpoint | (string & {})>;
+
+/** Breakpoint key accepted in responsive maps (`xs` targets the base/default tier). */
+export type BreakpointKey = 'xs' | Breakpoint;
+
+/** Responsive value map keyed by breakpoint (`xs`, `sm`, `md`, `lg`, `xl`, `xxl`, ...). */
+export type Responsive<T> = Partial<Record<BreakpointKey, T>>;
+
+export type DefaultRowCols = 1 | 2 | 3 | 4 | 5 | 6;
+export type RowColsValue = ResolveSwitchbackType<'rowCols', DefaultRowCols> | 'auto';
+
+export type DefaultColSpan = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
+export type ColSpanValue = ResolveSwitchbackType<'colSpan', DefaultColSpan> | 'auto' | 'fill';
+
+export type DefaultColOffset = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11;
+export type ColOffsetValue = ResolveSwitchbackType<'colOffset', DefaultColOffset>;
+
+export type ColOrderValue = 0 | 1 | 2 | 3 | 4 | 5 | 'first' | 'last';
+
+export type DefaultSpacer = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+export type GapValue = ResolveSwitchbackType<'spacer', DefaultSpacer>;
+
+export type LayoutElementTag = keyof HTMLElementTagNameMap;
+
+interface BaseLayoutProps extends Omit<HTMLAttributes<HTMLElement>, 'class' | 'children'> {
+  /** HTML element tag to render (defaults to `'div'`). */
+  as?: LayoutElementTag;
+  /** Bindable reference to the rendered DOM element. */
+  ref?: HTMLElement | null;
+  /** Additional CSS classes merged after Switchback layout classes. */
+  class?: ClassValue;
+  /** Child content snippet. */
+  children?: Snippet;
+}
+
+export interface ContainerProps extends BaseLayoutProps {
+  /**
+   * Controls container fluidity:
+   * - `false` (default): stepped max-width across breakpoints (`.container`)
+   * - `true`: 100% wide at all viewports (`.container-fluid`)
+   * - `Breakpoint` (e.g. `'md'`): fluid below that breakpoint, then stepped (`.md:container`)
+   */
+  fluid?: boolean | Breakpoint;
+  /**
+   * Caps the container's maximum width at the given breakpoint (`.container-cap-<bp>`),
+   * preventing it from growing wider on larger viewports.
+   */
+  cap?: Breakpoint;
+}
+
+export interface RowProps extends BaseLayoutProps {
+  /**
+   * Forces immediate children into equal-width columns per line (`.row-cols-*` / `.{bp}:row-cols-*`),
+   * or `'auto'` for natural content width.
+   */
+  cols?: RowColsValue | Responsive<RowColsValue>;
+  /** Sets both horizontal and vertical row gaps (`.gap-*` / `.{bp}:gap-*`). */
+  gap?: GapValue | Responsive<GapValue>;
+  /** Sets horizontal column gap (`.gap-x-*` / `.{bp}:gap-x-*`). */
+  gapX?: GapValue | Responsive<GapValue>;
+  /** Sets vertical row gap between wrapped lines (`.gap-y-*` / `.{bp}:gap-y-*`). */
+  gapY?: GapValue | Responsive<GapValue>;
+}
+
+export interface ColProps extends BaseLayoutProps {
+  /**
+   * Column track span out of 12, `'auto'` (content width), or `'fill'` (equal flexible width).
+   * Accepts a single value or responsive breakpoint map (e.g. `{ md: 6, xl: 4 }`).
+   * Omit for a default equal-width `.col`.
+   */
+  span?: ColSpanValue | Responsive<ColSpanValue>;
+  /** Offsets the column from inline-start by `0`–`11` tracks (`.offset-*` / `.{bp}:offset-*`). */
+  offset?: ColOffsetValue | Responsive<ColOffsetValue>;
+  /** Controls visual flex order (`'first'`, `'last'`, or `0`–`5`; `.order-*` / `.{bp}:order-*`). */
+  order?: ColOrderValue | Responsive<ColOrderValue>;
+}

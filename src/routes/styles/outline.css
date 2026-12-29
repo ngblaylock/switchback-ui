@@ -6,140 +6,140 @@
 
 /* Header */
 .site-header {
-	border-block-end: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-	background-color: var(--s-bg-subtle);
-	padding-block: var(--s-space-3);
-	padding-inline: var(--s-space-4);
+  border-block-end: var(--s-border-width) var(--s-border-style) var(--s-border-color);
+  background-color: var(--s-bg-subtle);
+  padding-block: var(--s-spacer-3);
+  padding-inline: var(--s-spacer-4);
 }
 
 .site-header-inner {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: var(--s-space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-spacer-4);
 }
 
 .header-left,
 .header-right,
 .top-nav {
-	display: flex;
-	align-items: center;
-	gap: var(--s-space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--s-spacer-3);
 }
 
 .brand-link {
-	display: inline-flex;
-	align-items: center;
-	gap: var(--s-space-2);
-	color: var(--s-text);
-	font-weight: var(--s-font-weight-bold);
-	text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-spacer-2);
+  color: var(--s-text);
+  font-weight: var(--s-font-weight-bold);
+  text-decoration: none;
 }
 
 .brand-logo {
-	inline-size: 1.5rem;
-	block-size: 1.15rem;
-	fill: var(--s-brand);
+  inline-size: 1.5rem;
+  block-size: 1.15rem;
+  fill: var(--s-brand);
 }
 
 [data-theme='dark'] .brand-logo {
-	fill: var(--s-accent);
+  fill: var(--s-accent);
 }
 
 /* 3-Column Desktop Docs Shell */
 .docs-shell {
-	display: grid;
-	grid-template-columns: 16rem minmax(0, 1fr) 13rem;
-	gap: var(--s-space-5);
-	padding: var(--s-space-4);
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr) 13rem;
+  gap: var(--s-spacer-5);
+  padding: var(--s-spacer-4);
 }
 
 .docs-sidebar {
-	border-inline-end: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-	padding-inline-end: var(--s-space-4);
+  border-inline-end: var(--s-border-width) var(--s-border-style) var(--s-border-color);
+  padding-inline-end: var(--s-spacer-4);
 }
 
 .docs-toc {
-	border-inline-start: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-	padding-inline-start: var(--s-space-4);
+  border-inline-start: var(--s-border-width) var(--s-border-style) var(--s-border-color);
+  padding-inline-start: var(--s-spacer-4);
 }
 
 .sidebar-list,
 .toc-list {
-	list-style: none;
-	padding-inline-start: 0;
+  list-style: none;
+  padding-inline-start: 0;
 }
 
 .sidebar-component-list {
-	padding-inline-start: var(--s-space-4);
-	margin-block-end: var(--s-space-3);
+  padding-inline-start: var(--s-spacer-4);
+  margin-block-end: var(--s-spacer-3);
 }
 
 .landing-wrap {
-	max-inline-size: 64rem;
-	margin-inline: auto;
-	padding-block: var(--s-space-6);
-	padding-inline: var(--s-space-4);
+  max-inline-size: 64rem;
+  margin-inline: auto;
+  padding-block: var(--s-spacer-6);
+  padding-inline: var(--s-spacer-4);
 }
 
 /* Minimal Swatch Strip & Wireframe Placeholders */
 .palette-strip {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--s-space-2);
-	margin-block-end: var(--s-space-5);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-spacer-2);
+  margin-block-end: var(--s-spacer-5);
 }
 
 .swatch {
-	border: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-	border-radius: var(--s-radius-md);
-	overflow: hidden;
-	min-inline-size: 8.5rem;
-	background-color: var(--s-bg-subtle);
+  border: var(--s-border-width) var(--s-border-style) var(--s-border-color);
+  border-radius: var(--s-radius-md);
+  overflow: hidden;
+  min-inline-size: 8.5rem;
+  background-color: var(--s-bg-subtle);
 }
 
 .swatch-chip {
-	padding: var(--s-space-3);
-	font-weight: var(--s-font-weight-bold);
+  padding: var(--s-spacer-3);
+  font-weight: var(--s-font-weight-bold);
 }
 
 .swatch-info {
-	padding-block: var(--s-space-1);
-	padding-inline: var(--s-space-2);
-	display: flex;
-	justify-content: space-between;
-	gap: var(--s-space-2);
-	font-family: var(--s-font-mono);
-	font-size: var(--s-font-size-xs);
-	color: var(--s-text-muted);
+  padding-block: var(--s-spacer-1);
+  padding-inline: var(--s-spacer-2);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-spacer-2);
+  font-family: var(--s-font-mono);
+  font-size: var(--s-font-size-xs);
+  color: var(--s-text-muted);
 }
 
 .wireframe-box {
-	border: var(--s-border-width) dashed var(--s-border-color-strong);
-	border-radius: var(--s-radius-md);
-	padding: var(--s-space-4);
-	margin-block-end: var(--s-space-4);
-	color: var(--s-text-muted);
+  border: var(--s-border-width) dashed var(--s-border-color-strong);
+  border-radius: var(--s-radius-md);
+  padding: var(--s-spacer-4);
+  margin-block-end: var(--s-spacer-4);
+  color: var(--s-text-muted);
 }
 
 .page-pager {
-	margin-block-start: var(--s-space-6);
-	padding-block-start: var(--s-space-4);
-	border-block-start: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-	display: flex;
-	justify-content: space-between;
-	gap: var(--s-space-4);
+  margin-block-start: var(--s-spacer-6);
+  padding-block-start: var(--s-spacer-4);
+  border-block-start: var(--s-border-width) var(--s-border-style) var(--s-border-color);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-spacer-4);
 }
 
 .site-footer {
-	border-block-start: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-	padding-block: var(--s-space-3);
-	padding-inline: var(--s-space-4);
-	font-size: var(--s-font-size-sm);
+  border-block-start: var(--s-border-width) var(--s-border-style) var(--s-border-color);
+  padding-block: var(--s-spacer-3);
+  padding-inline: var(--s-spacer-4);
+  font-size: var(--s-font-size-sm);
 }
 
 .site-footer-inner {
-	display: flex;
-	justify-content: space-between;
-	gap: var(--s-space-4);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-spacer-4);
 }

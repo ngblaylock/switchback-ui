@@ -227,7 +227,7 @@ $_shade-stops: (
     #{fn.var-name(cfg.$prefix, 'code-block-border')}: #{map.get($dark-surface-fallback, 300)};
 
     // 4. Spacers, radii, typography, borders, focus, motion, z-index, controls, grid
-    @include mx.emit-vars(cfg.$resolved-spacers, 'space');
+    @include mx.emit-vars(cfg.$resolved-spacers, 'spacer');
     @include mx.emit-vars(cfg.$resolved-radii, 'radius');
     @include mx.emit-vars(cfg.$resolved-typography);
     @include mx.emit-vars(cfg.$resolved-borders);
@@ -237,8 +237,16 @@ $_shade-stops: (
     @include mx.emit-vars(cfg.$resolved-controls);
 
     #{fn.var-name(cfg.$prefix, 'grid-columns')}: #{map.get(cfg.$resolved-grid, 'columns')};
-    #{fn.var-name(cfg.$prefix, 'gutter-x')}: #{map.get(cfg.$resolved-grid, 'gutter-x')};
-    #{fn.var-name(cfg.$prefix, 'gutter-y')}: #{map.get(cfg.$resolved-grid, 'gutter-y')};
+    #{fn.var-name(cfg.$prefix, 'grid-gap-x')}: #{fn.calc-length(
+        map.get(cfg.$resolved-grid, 'gap-x')
+      )};
+    #{fn.var-name(cfg.$prefix, 'grid-gap-y')}: #{fn.calc-length(
+        map.get(cfg.$resolved-grid, 'gap-y')
+      )};
+    #{fn.var-name(cfg.$prefix, 'container-padding-x')}: #{map.get(
+        cfg.$resolved-grid,
+        'container-padding-x'
+      )};
 
     @if map.has-key(cfg.$resolved-grid, 'containers') {
       @include mx.emit-vars(map.get(cfg.$resolved-grid, 'containers'), 'container');
