@@ -99,3 +99,20 @@ export interface ColProps extends BaseLayoutProps {
    */
   span?: ColSpanValue | Responsive<ColSpanValue>;
 }
+
+interface BaseStackProps extends BaseLayoutProps {
+  /**
+   * Sets both horizontal and vertical stack gaps (`0`–`8`, `.gap-*` / `.{bp}:gap-*`).
+   * Omit to use `--s-stack-gap` (`var(--s-spacer-2)` by default).
+   */
+  gap?: GapValue | Responsive<GapValue>;
+  /** Sets horizontal column gap (`0`–`8`, `.gap-x-*` / `.{bp}:gap-x-*`). */
+  gapX?: GapValue | Responsive<GapValue>;
+  /** Sets vertical row gap (`0`–`8`, `.gap-y-*` / `.{bp}:gap-y-*`). */
+  gapY?: GapValue | Responsive<GapValue>;
+  /** Prevents stack children from wrapping onto additional lines (`.stack-nowrap`). */
+  nowrap?: boolean;
+}
+
+export interface HStackProps extends BaseStackProps {}
+export interface VStackProps extends BaseStackProps {}

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { IconButton } from 'switchback-ui';
+  import { HStack, IconButton, VStack } from 'switchback-ui';
   import type { ButtonSize, ButtonVariant, DefaultButtonColor } from 'switchback-ui';
   import CodeBlock from '../../CodeBlock.svelte';
 
@@ -51,8 +51,11 @@
 </script>
 
 <div class="playground-card rounded-md mb-5">
-  <div class="playground-controls p-3">
-    <div class="control-field">
+  <HStack
+    gap={4}
+    class="playground-controls p-3"
+  >
+    <VStack gap={1}>
       <label
         for="icon-btn-icon"
         class="text-sm fw-semibold"
@@ -68,9 +71,9 @@
           <option value={i}>"{choice.icon}"</option>
         {/each}
       </select>
-    </div>
+    </VStack>
 
-    <div class="control-field">
+    <VStack gap={1}>
       <label
         for="icon-btn-color"
         class="text-sm fw-semibold"
@@ -86,9 +89,9 @@
           <option value={item}>{item === 'surface' ? '"surface" (default)' : `"${item}"`}</option>
         {/each}
       </select>
-    </div>
+    </VStack>
 
-    <div class="control-field">
+    <VStack gap={1}>
       <label
         for="icon-btn-variant"
         class="text-sm fw-semibold"
@@ -104,9 +107,9 @@
           <option value={item}>{item === 'solid' ? '"solid" (default)' : `"${item}"`}</option>
         {/each}
       </select>
-    </div>
+    </VStack>
 
-    <div class="control-field">
+    <VStack gap={1}>
       <label
         for="icon-btn-size"
         class="text-sm fw-semibold"
@@ -124,9 +127,12 @@
           </option>
         {/each}
       </select>
-    </div>
+    </VStack>
 
-    <div class="control-toggles">
+    <HStack
+      gap={3}
+      class="py-1"
+    >
       <label class="control-check text-sm">
         <input
           type="checkbox"
@@ -148,11 +154,14 @@
         />
         <span>.rounded-pill</span>
       </label>
-    </div>
-  </div>
+    </HStack>
+  </HStack>
 
   <div class="playground-preview p-4">
-    <div class="preview-stage">
+    <HStack
+      gap={3}
+      class="preview-stage"
+    >
       <IconButton
         icon={selectedIcon.icon}
         label={selectedIcon.label}
@@ -166,7 +175,7 @@
       <span class="text-sm fg-muted">
         <code>aria-label="{selectedIcon.label}"</code>
       </span>
-    </div>
+    </HStack>
   </div>
 
   <CodeBlock
@@ -183,19 +192,10 @@
     overflow: hidden;
   }
 
-  .playground-controls {
-    display: flex;
-    flex-wrap: wrap;
+  .playground-card :global(.playground-controls) {
     align-items: end;
-    gap: var(--s-spacer-4);
     background-color: var(--s-bg-muted);
     border-block-end: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-  }
-
-  .control-field {
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-spacer-1);
   }
 
   .control-select {
@@ -207,14 +207,6 @@
     color: var(--s-text);
   }
 
-  .control-toggles {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-spacer-3);
-    padding-block: var(--s-spacer-1);
-  }
-
   .control-check {
     display: inline-flex;
     align-items: center;
@@ -222,10 +214,7 @@
     cursor: pointer;
   }
 
-  .preview-stage {
-    display: flex;
-    align-items: center;
-    gap: var(--s-spacer-3);
+  .playground-card :global(.preview-stage) {
     min-block-size: 48px;
   }
 </style>

@@ -6,14 +6,16 @@ status: In Progress
 
 # Layout & Grid
 
-Bootstrap 6-inspired responsive layout primitives (`Container`, `Row`, `Col`, plus planned MVP `Grid` and `Stack`), colon-prefix breakpoint classes, upper-bound container caps, and unified `gap` utilities powered by native Flexbox `gap` (zero negative margins).
+Bootstrap 6-inspired responsive layout primitives (`Container`, `Row`, `Col`, `HStack`, `VStack`, plus planned MVP `Grid`), colon-prefix breakpoint classes, upper-bound container caps, and unified `gap` utilities powered by native Flexbox `gap` (zero negative margins).
 
 ## Layout & grid components
 
 - [Container](/docs/components/container) — Responsive max-width wrapper supporting `fluid` breakpoints (`.md:container`) and `cap` upper-bound modifiers (`.container-cap-lg`).
-- [Rows & Columns](/docs/components/rows-columns) (`Row` & `Col`) — 12-column Flexbox grid using native CSS `gap` (defaulting to `--s-grid-gap-x: var(--s-spacer-4)` and `--s-grid-gap-y: 0px`), responsive `row-cols-*`, `span`, `offset`, and `order`.
+- [Divider](/docs/components/divider) — Planned horizontal (`<hr>`) and vertical (`.vr`) separator component.
 - [Grid](/docs/components/grid) — Planned MVP CSS Grid + container-query layout companion.
-- [Stack](/docs/components/stack) — Vertical or horizontal flex layout with a built-in default gap (plus `VStack` and `HStack` wrappers).
+- [Rows & Columns](/docs/components/rows-columns) (`Row` & `Col`) — 12-column Flexbox grid using native CSS `gap` (defaulting to `--s-grid-gap-x: var(--s-spacer-4)` and `--s-grid-gap-y: 0px`), responsive `row-cols-*`, `span`, `offset`, and `order`.
+- [Spacer](/docs/components/spacer) — Planned empty flex-fill layout primitive for pushing sibling items apart inside stacks and flex containers.
+- [Stacks](/docs/components/stack) (`HStack` & `VStack`) — Horizontal and vertical flex layout primitives with a built-in 2-spacer default gap (`--s-stack-gap: var(--s-spacer-2)`), automatic wrapping, `nowrap` opt-out, and unified responsive `gap` props.
 
 ## Breakpoints & container widths
 

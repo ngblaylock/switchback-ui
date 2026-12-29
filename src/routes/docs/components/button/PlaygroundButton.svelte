@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, Icon } from 'switchback-ui';
+  import { Button, HStack, Icon, VStack } from 'switchback-ui';
   import type { ButtonSize, ButtonVariant, DefaultButtonColor } from 'switchback-ui';
   import CodeBlock from '../../CodeBlock.svelte';
 
@@ -57,8 +57,11 @@
 </script>
 
 <div class="playground-card rounded-md mb-5">
-  <div class="playground-controls p-3">
-    <div class="control-field">
+  <HStack
+    gap={4}
+    class="playground-controls p-3"
+  >
+    <VStack gap={1}>
       <label
         for="btn-color"
         class="text-sm fw-semibold"
@@ -74,9 +77,9 @@
           <option value={item}>{item === 'surface' ? '"surface" (default)' : `"${item}"`}</option>
         {/each}
       </select>
-    </div>
+    </VStack>
 
-    <div class="control-field">
+    <VStack gap={1}>
       <label
         for="btn-variant"
         class="text-sm fw-semibold"
@@ -92,9 +95,9 @@
           <option value={item}>{item === 'solid' ? '"solid" (default)' : `"${item}"`}</option>
         {/each}
       </select>
-    </div>
+    </VStack>
 
-    <div class="control-field">
+    <VStack gap={1}>
       <label
         for="btn-size"
         class="text-sm fw-semibold"
@@ -112,9 +115,9 @@
           </option>
         {/each}
       </select>
-    </div>
+    </VStack>
 
-    <div class="control-field">
+    <VStack gap={1}>
       <label
         for="btn-icons"
         class="text-sm fw-semibold"
@@ -131,9 +134,12 @@
         <option value="end">trailing icon</option>
         <option value="both">leading + trailing</option>
       </select>
-    </div>
+    </VStack>
 
-    <div class="control-toggles">
+    <HStack
+      gap={3}
+      class="py-1"
+    >
       <label class="control-check text-sm">
         <input
           type="checkbox"
@@ -155,11 +161,11 @@
         />
         <span>.rounded-pill</span>
       </label>
-    </div>
-  </div>
+    </HStack>
+  </HStack>
 
   <div class="playground-preview p-4">
-    <div class="preview-stage">
+    <HStack class="preview-stage">
       <Button
         {color}
         {variant}
@@ -188,7 +194,7 @@
           Save changes
         {/if}
       </Button>
-    </div>
+    </HStack>
   </div>
 
   <CodeBlock
@@ -205,19 +211,10 @@
     overflow: hidden;
   }
 
-  .playground-controls {
-    display: flex;
-    flex-wrap: wrap;
+  .playground-card :global(.playground-controls) {
     align-items: end;
-    gap: var(--s-spacer-4);
     background-color: var(--s-bg-muted);
     border-block-end: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-  }
-
-  .control-field {
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-spacer-1);
   }
 
   .control-select {
@@ -229,14 +226,6 @@
     color: var(--s-text);
   }
 
-  .control-toggles {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-spacer-3);
-    padding-block: var(--s-spacer-1);
-  }
-
   .control-check {
     display: inline-flex;
     align-items: center;
@@ -244,9 +233,7 @@
     cursor: pointer;
   }
 
-  .preview-stage {
-    display: flex;
-    align-items: center;
+  .playground-card :global(.preview-stage) {
     min-block-size: 48px;
   }
 </style>

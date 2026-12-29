@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { IconButton } from 'switchback-ui';
+  import { HStack, IconButton, VStack } from 'switchback-ui';
   import type { DefaultButtonColor } from 'switchback-ui';
 
   const items: Array<{ color: DefaultButtonColor; icon: string; label: string }> = [
@@ -14,10 +14,10 @@
   ];
 </script>
 
-<div class="demo-stack">
+<VStack gap={4}>
   <div>
     <p class="text-xs fw-semibold text-uppercase fg-muted mb-2">Solid (default)</p>
-    <div class="demo-row">
+    <HStack>
       {#each items as item (item.color)}
         <IconButton
           color={item.color}
@@ -25,12 +25,12 @@
           label={item.label}
         />
       {/each}
-    </div>
+    </HStack>
   </div>
 
   <div>
     <p class="text-xs fw-semibold text-uppercase fg-muted mb-2">Outline</p>
-    <div class="demo-row">
+    <HStack>
       {#each items as item (item.color)}
         <IconButton
           color={item.color}
@@ -39,12 +39,12 @@
           label={item.label}
         />
       {/each}
-    </div>
+    </HStack>
   </div>
 
   <div>
     <p class="text-xs fw-semibold text-uppercase fg-muted mb-2">Ghost</p>
-    <div class="demo-row">
+    <HStack>
       {#each items as item (item.color)}
         <IconButton
           color={item.color}
@@ -53,21 +53,6 @@
           label={item.label}
         />
       {/each}
-    </div>
+    </HStack>
   </div>
-</div>
-
-<style>
-  .demo-stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-spacer-4);
-  }
-
-  .demo-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-spacer-2);
-  }
-</style>
+</VStack>

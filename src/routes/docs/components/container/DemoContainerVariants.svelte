@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { Container } from 'switchback-ui';
+  import { Container, VStack } from 'switchback-ui';
 </script>
 
-<div class="demo-stack">
+<VStack gap={3}>
   <Container class="bg-brand-subtle fg-brand rounded-sm py-2 text-sm">
     <code>&lt;Container&gt;</code> — stepped across all breakpoints
   </Container>
@@ -29,12 +29,4 @@
   >
     <code>&lt;Container fluid&gt;</code> — 100% width at every viewport
   </Container>
-</div>
-
-<style>
-  .demo-stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-spacer-3);
-  }
-</style>
+</VStack>

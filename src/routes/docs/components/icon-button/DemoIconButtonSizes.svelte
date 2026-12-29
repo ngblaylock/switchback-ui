@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { Button, IconButton } from 'switchback-ui';
+  import { Button, HStack, IconButton, VStack } from 'switchback-ui';
 </script>
 
-<div class="demo-stack">
-  <div class="demo-row">
+<VStack gap={3}>
+  <HStack>
     <Button
       size="sm"
       color="brand"
@@ -28,9 +28,9 @@
       icon="close"
       label="Close small panel"
     />
-  </div>
+  </HStack>
 
-  <div class="demo-row">
+  <HStack>
     <Button
       size="md"
       color="brand"
@@ -55,9 +55,9 @@
       icon="close"
       label="Close medium panel"
     />
-  </div>
+  </HStack>
 
-  <div class="demo-row">
+  <HStack>
     <Button
       size="lg"
       color="brand"
@@ -82,20 +82,5 @@
       icon="close"
       label="Close large panel"
     />
-  </div>
-</div>
-
-<style>
-  .demo-stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-spacer-3);
-  }
-
-  .demo-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-spacer-2);
-  }
-</style>
+  </HStack>
+</VStack>

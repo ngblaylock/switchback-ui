@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, Icon } from 'switchback-ui';
+  import { Button, HStack, Icon } from 'switchback-ui';
 
   let saving = $state(false);
   let bold = $state(false);
@@ -12,7 +12,7 @@
   }
 </script>
 
-<div class="demo-row">
+<HStack>
   <Button
     color="brand"
     loading={saving}
@@ -58,13 +58,4 @@
   >
     Pill utility
   </Button>
-</div>
-
-<style>
-  .demo-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-spacer-2);
-  }
-</style>
+</HStack>

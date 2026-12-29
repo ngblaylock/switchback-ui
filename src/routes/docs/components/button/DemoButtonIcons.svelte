@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { Button, Icon } from 'switchback-ui';
+  import { Button, HStack, Icon } from 'switchback-ui';
 </script>
 
-<div class="demo-row">
+<HStack>
   <Button color="brand">Text only</Button>
 
   <Button color="brand">
@@ -32,13 +32,4 @@
       rtlFlip
     />
   </Button>
-</div>
-
-<style>
-  .demo-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-spacer-2);
-  }
-</style>
+</HStack>

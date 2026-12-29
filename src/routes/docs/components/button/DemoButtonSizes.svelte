@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { Button } from 'switchback-ui';
+  import { Button, HStack, VStack } from 'switchback-ui';
 </script>
 
-<div class="demo-stack">
-  <div class="demo-row">
+<VStack gap={3}>
+  <HStack>
     <input
       type="text"
       class="demo-input demo-input-sm"
@@ -22,9 +22,9 @@
     >
       Cancel
     </Button>
-  </div>
+  </HStack>
 
-  <div class="demo-row">
+  <HStack>
     <input
       type="text"
       class="demo-input demo-input-md"
@@ -43,9 +43,9 @@
     >
       Cancel
     </Button>
-  </div>
+  </HStack>
 
-  <div class="demo-row">
+  <HStack>
     <input
       type="text"
       class="demo-input demo-input-lg"
@@ -64,23 +64,10 @@
     >
       Cancel
     </Button>
-  </div>
-</div>
+  </HStack>
+</VStack>
 
 <style>
-  .demo-stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-spacer-3);
-  }
-
-  .demo-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-spacer-2);
-  }
-
   .demo-input {
     border: var(--s-border-width) var(--s-border-style) var(--s-border-color-strong);
     border-radius: var(--s-radius-md);

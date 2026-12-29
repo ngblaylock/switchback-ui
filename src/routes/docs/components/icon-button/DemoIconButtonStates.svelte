@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { IconButton } from 'switchback-ui';
+  import { HStack, IconButton } from 'switchback-ui';
 
   let syncing = $state(false);
   let liked = $state(false);
@@ -12,7 +12,7 @@
   }
 </script>
 
-<div class="demo-row">
+<HStack>
   <IconButton
     color="brand"
     icon="upload"
@@ -58,13 +58,4 @@
     label="Circular icon button"
     class="rounded-pill"
   />
-</div>
-
-<style>
-  .demo-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-spacer-2);
-  }
-</style>
+</HStack>

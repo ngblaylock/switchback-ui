@@ -349,6 +349,14 @@ export const componentGroups: ComponentGroup[] = [
         summary: 'Responsive max-width container with fluid breakpoints and optional cap modifiers.'
       },
       {
+        name: 'Divider',
+        slug: 'divider',
+        group: 'Layout & Grid',
+        aliases: ['hr', 'vr', 'Separator'],
+        summary:
+          'Horizontal (<hr>) and vertical (.vr) visual separator for dividing sections and stack items.'
+      },
+      {
         name: 'Grid',
         slug: 'grid',
         group: 'Layout & Grid',
@@ -364,11 +372,20 @@ export const componentGroups: ComponentGroup[] = [
           'Gap-powered 12-column Flexbox grid (Row + Col) with responsive column counts, spans, offsets, ordering, and unified gap controls.'
       },
       {
-        name: 'Stack',
+        name: 'Spacer',
+        slug: 'spacer',
+        group: 'Layout & Grid',
+        aliases: ['Flex Fill'],
+        summary:
+          'Empty flex-fill primitive that expands to push sibling items apart inside HStack, VStack, and flex bars.'
+      },
+      {
+        name: 'Stacks',
         slug: 'stack',
         group: 'Layout & Grid',
+        aliases: ['Stack', 'VStack', 'HStack'],
         summary:
-          'Vertical or horizontal flex stack component with a built-in default gap (plus VStack and HStack convenience wrappers).'
+          'Vertical (VStack) and horizontal (HStack) flex layout primitives with a 2-spacer default gap, automatic wrapping, and nowrap / responsive gap controls.'
       }
     ]
   },
