@@ -5,8 +5,8 @@ status: Ready
 ---
 
 <script lang="ts">
-  import { Col, Row } from '#lib';
-  import RowsColumnsPlayground from './RowsColumnsPlayground.svelte';
+  import Demo from '../../Demo.svelte';
+  import PlaygroundRowsColumns from './PlaygroundRowsColumns.svelte';
 </script>
 
 # Rows & Columns
@@ -19,7 +19,7 @@ import { Row, Col } from 'switchback-ui';
 
 ## Interactive Playground
 
-<RowsColumnsPlayground />
+<PlaygroundRowsColumns />
 
 ## Examples & Code
 
@@ -27,102 +27,25 @@ import { Row, Col } from 'switchback-ui';
 
 Passing a breakpoint map on `span` without `xs` automatically stacks columns at `100%` on mobile and applies track widths starting at the configured breakpoint.
 
-<div class="demo-stage rounded-md p-3 mb-3">
-  <Row gapY={3}>
-    <Col span={{ md: 8, lg: 9 }}>
-      <div class="demo-cell rounded-sm p-2 text-sm text-center">Main (md:8, lg:9)</div>
-    </Col>
-    <Col span={{ md: 4, lg: 3 }}>
-      <div class="demo-cell rounded-sm p-2 text-sm text-center">Sidebar (md:4, lg:3)</div>
-    </Col>
-  </Row>
-</div>
-
-```svelte
-<Row gapY={3}>
-  <Col span={{ md: 8, lg: 9 }}>Main content</Col>
-  <Col span={{ md: 4, lg: 3 }}>Sidebar</Col>
-</Row>
-```
+<Demo component="DemoRowsColumnsSpans" />
 
 ### Responsive Row Columns (`cols`)
 
 Use `cols` on `Row` to set equal-width columns per line across breakpoints without repeating spans on each child `Col`.
 
-<div class="demo-stage rounded-md p-3 mb-3">
-  <Row cols={{ xs: 1, sm: 2, lg: 4 }} gap={3}>
-    {#each ['Alpha', 'Beta', 'Gamma', 'Delta'] as name}
-      <Col>
-        <div class="demo-cell rounded-sm p-2 text-sm text-center">{name}</div>
-      </Col>
-    {/each}
-  </Row>
-</div>
-
-```svelte
-<Row cols={{ xs: 1, sm: 2, lg: 4 }} gap={3}>
-  <Col>Alpha</Col>
-  <Col>Beta</Col>
-  <Col>Gamma</Col>
-  <Col>Delta</Col>
-</Row>
-```
+<Demo component="DemoRowsColumnsRowCols" />
 
 ### Offsets & Visual Ordering
 
 Use `offset` to shift a column from inline-start (`{ md: 0 }` resets a lower-breakpoint offset) and `order` to change visual flex order responsively.
 
-<div class="demo-stage rounded-md p-3 mb-3">
-  <Row gapY={3}>
-    <Col span={{ md: 6 }} offset={{ md: 3 }}>
-      <div class="demo-cell rounded-sm p-2 text-sm text-center">Centered (md:col-6 md:offset-3)</div>
-    </Col>
-  </Row>
-</div>
-
-```svelte
-<Row gapY={3}>
-  <Col span={{ md: 6 }} offset={{ md: 3 }}>Centered at md+</Col>
-</Row>
-
-<Row gapY={3}>
-  <Col span={{ md: 6 }} order={{ xs: 'last', md: 'first' }}>First on desktop, last on mobile</Col>
-  <Col span={{ md: 6 }}>Second on desktop</Col>
-</Row>
-```
+<Demo component="DemoRowsColumnsOffsetOrder" />
 
 ### Nested Rows Never Leak Gaps
 
 Each `.row` resets `--s-gap-x` back to `var(--s-grid-gap-x)` so an outer `gap={6}` never distorts nested rows inside child columns.
 
-<div class="demo-stage rounded-md p-3 mb-3">
-  <Row gap={6}>
-    <Col span={{ md: 6 }}>
-      <div class="demo-cell rounded-sm p-3 text-sm">
-        <div class="fw-semibold mb-2">Outer Col (gap=6)</div>
-        <Row gap={2}>
-          <Col span={6}><div class="demo-cell-inner rounded-sm p-2 text-xs text-center">Inner 6</div></Col>
-          <Col span={6}><div class="demo-cell-inner rounded-sm p-2 text-xs text-center">Inner 6</div></Col>
-        </Row>
-      </div>
-    </Col>
-    <Col span={{ md: 6 }}>
-      <div class="demo-cell rounded-sm p-3 text-sm text-center">Outer Col (gap=6)</div>
-    </Col>
-  </Row>
-</div>
-
-```svelte
-<Row gap={6}>
-  <Col span={{ md: 6 }}>
-    <Row gap={2}>
-      <Col span={6}>Inner 6</Col>
-      <Col span={6}>Inner 6</Col>
-    </Row>
-  </Col>
-  <Col span={{ md: 6 }}>Outer Col</Col>
-</Row>
-```
+<Demo component="DemoRowsColumnsNested" />
 
 ## API Reference
 
@@ -174,20 +97,3 @@ Each `.row` resets `--s-gap-x` back to `var(--s-grid-gap-x)` so an outer `gap={6
 | `--s-grid-gap-x`   | `var(--s-spacer-4)` (`16px`) | Global default horizontal column gap for `.row`.                                                             |
 | `--s-grid-gap-y`   | `0px`                        | Global default vertical row gap between wrapped lines.                                                       |
 | `--s-gap-x`        | `var(--s-grid-gap-x)`        | Row-scoped active horizontal gap consumed by child `.col-*`, `.offset-*`, and `.row-cols-*` `calc()` widths. |
-
-<style>
-  .demo-stage {
-    background-color: var(--s-bg-subtle);
-    border: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-  }
-
-  .demo-cell {
-    background-color: var(--s-brand-subtle);
-    border: var(--s-border-width) var(--s-border-style) var(--s-brand-border);
-  }
-
-  .demo-cell-inner {
-    background-color: var(--s-info-subtle);
-    border: var(--s-border-width) var(--s-border-style) var(--s-info-border);
-  }
-</style>

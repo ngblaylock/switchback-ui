@@ -133,10 +133,24 @@
     color: var(--s-link);
   }
 
+  .docs-main :global(.code-block-actions) {
+    inset-block-start: var(--s-spacer-2);
+    inset-inline-end: var(--s-spacer-2);
+    gap: var(--s-spacer-2);
+    font-size: var(--s-font-size-xs);
+  }
+
   .docs-main :global(.code-block-copy),
   .docs-main :global(.code-block-status) {
+    padding-block: var(--s-spacer-1);
+    padding-inline: var(--s-spacer-2);
+    border-radius: var(--s-radius-sm);
     color: var(--s-code-block-color);
     background-color: var(--s-code-block-bg);
     border-color: var(--s-code-block-border);
+  }
+
+  .docs-main :global(.code-block-copy) {
+    font-weight: var(--s-font-weight-medium);
   }
 </style>

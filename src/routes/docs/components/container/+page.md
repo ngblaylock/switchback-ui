@@ -5,8 +5,8 @@ status: Ready
 ---
 
 <script lang="ts">
-  import { Container } from '#lib';
-  import ContainerPlayground from './ContainerPlayground.svelte';
+  import Demo from '../../Demo.svelte';
+  import PlaygroundContainer from './PlaygroundContainer.svelte';
 </script>
 
 # Container
@@ -19,36 +19,13 @@ import { Container } from 'switchback-ui';
 
 ## Interactive Playground
 
-<ContainerPlayground />
+<PlaygroundContainer />
 
 ## Examples & Code
 
 ### Default, Fluid & Capped Containers
 
-<div class="demo-stage rounded-md p-3 mb-3 demo-stack">
-  <Container class="demo-container rounded-sm py-2 text-sm">
-    <code>&lt;Container&gt;</code> — stepped across all breakpoints
-  </Container>
-  <Container cap="sm" class="demo-container rounded-sm py-2 text-sm">
-    <code>&lt;Container cap="sm"&gt;</code> — capped at 540px
-  </Container>
-  <Container fluid="md" cap="lg" class="demo-container rounded-sm py-2 text-sm">
-    <code>&lt;Container fluid="md" cap="lg"&gt;</code> — fluid until <code>md</code>, capped at <code>lg</code> (960px)
-  </Container>
-  <Container fluid class="demo-container rounded-sm py-2 text-sm">
-    <code>&lt;Container fluid&gt;</code> — 100% width at every viewport
-  </Container>
-</div>
-
-```svelte
-<Container>Stepped across all breakpoints</Container>
-
-<Container cap="sm">Stepped up to sm, never wider than 540px</Container>
-
-<Container fluid="md" cap="lg">Fluid until md, then stepped and capped at lg (960px)</Container>
-
-<Container fluid as="main">Full-width semantic main container</Container>
-```
+<Demo component="DemoContainerVariants" />
 
 ## Responsive Width Matrix
 
@@ -82,21 +59,3 @@ import { Container } from 'switchback-ui';
 | `--s-container-sm` – `--s-container-xxl` | `540px` – `1440px`              | Breakpoint container max-widths (shared by stepped tiers and `.container-cap-*`). |
 | `--s-container-size`                     | `100%` (stepped per breakpoint) | Active container width resolved by breakpoint rules.                              |
 | `--s-container-cap`                      | `100%`                          | Active upper-bound cap set by `.container-cap-<bp>`.                              |
-
-<style>
-  .demo-stage {
-    background-color: var(--s-bg-subtle);
-    border: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-  }
-
-  .demo-stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-spacer-3);
-  }
-
-  :global(.demo-container) {
-    background-color: var(--s-brand-subtle);
-    border: var(--s-border-width) var(--s-border-style) var(--s-brand-border);
-  }
-</style>

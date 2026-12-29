@@ -7,32 +7,80 @@ import { code_blocks } from '@mdsvex/plugin-code-blocks';
 import { mdsvex } from 'mdsvex';
 import adapter from '@sveltejs/adapter-auto';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { createHighlighter } from 'shiki';
 import { defineConfig } from 'vite';
 
-export default defineConfig({
-	plugins: [
-		mdsvex({
-			extensions: ['.svx', '.md'],
-			heading_ids: true,
-			unwrap_images: true,
-			templates: {
-				default: new URL('./src/routes/docs/DocsPageTemplate.svelte', import.meta.url)
-			},
-			plugins: [code_blocks(), figures(), anchors(), toc(), external_links(), page_data()]
-		}),
+const SHIKI_LANGS = [
+  'svelte',
+  'ts',
+  'typescript',
+  'js',
+  'javascript',
+  'scss',
+  'css',
+  'html',
+  'bash',
+  'sh',
+  'json',
+  'markdown',
+  'md',
+  'diff'
+] as const;
 
-		sveltekit({
-			extensions: ['.svelte', '.svx', '.md'],
-			compilerOptions: {
-				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
-				runes: ({ filename }) =>
-					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
-			},
+export default defineConfig(async () => {
+  const highlighter = await createHighlighter({
+    themes: ['material-theme'],
+    langs: [...SHIKI_LANGS]
+  });
 
-			// adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
-			// If your environment is not supported, or you settled on a specific environment, switch out the adapter.
-			// See https://svelte.dev/docs/kit/adapters for more information about adapters.
-			adapter: adapter()
-		})
-	]
+  const loadedLangs = new Set(highlighter.getLoadedLanguages());
+
+  return {
+    resolve: {
+      alias: {
+        'switchback-ui': new URL('./src/lib/index.ts', import.meta.url).pathname
+      }
+    },
+    plugins: [
+      mdsvex({
+        extensions: ['.svx', '.md'],
+        heading_ids: true,
+        unwrap_images: true,
+        templates: {
+          default: new URL('./src/routes/docs/DocsPageTemplate.svelte', import.meta.url)
+        },
+        highlight: (code, { lang, inline }) => {
+          if (inline) return null;
+          const resolvedLang = lang && loadedLangs.has(lang) ? lang : 'text';
+          return highlighter.codeToHtml(code, {
+            lang: resolvedLang,
+            theme: 'material-theme',
+            transformers: [
+              {
+                pre(node) {
+                  delete node.properties.style;
+                  delete node.properties.tabindex;
+                }
+              }
+            ]
+          });
+        },
+        plugins: [code_blocks(), figures(), anchors(), toc(), external_links(), page_data()]
+      }),
+
+      sveltekit({
+        extensions: ['.svelte', '.svx', '.md'],
+        compilerOptions: {
+          // Force runes mode for the project, except for libraries. Can be removed in svelte 6.
+          runes: ({ filename }) =>
+            filename.split(/[/\\]/).includes('node_modules') ? undefined : true
+        },
+
+        // adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
+        // If your environment is not supported, or you settled on a specific environment, switch out the adapter.
+        // See https://svelte.dev/docs/kit/adapters for more information about adapters.
+        adapter: adapter()
+      })
+    ]
+  };
 });
