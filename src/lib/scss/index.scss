@@ -23,6 +23,7 @@
 @use 'containers';
 @use 'grid';
 @use 'icon';
+@use 'button';
 
 // Utilities (highest cascade layer — overrides components without !important)
 @use 'utilities';

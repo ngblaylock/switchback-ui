@@ -1,0 +1,370 @@
+@use 'config' as cfg;
+@use 'functions' as fn;
+@use 'mixins' as mx;
+
+// ==========================================================================
+// Switchback UI — Button & IconButton Components
+// Orthogonal class architecture:
+//   .button                         -> default solid surface (md)
+//   .button-{surface|inverse|role}  -> color role
+//   .button-{outline|ghost}         -> visual treatment
+//   .button-{sm|lg}                 -> control-height parity sizes
+//   .button-icon                    -> 1:1 icon-only button
+//   [data-loading]                  -> width-preserving spinner overlay
+// ==========================================================================
+
+$_p: cfg.$prefix;
+
+// Internal role-level custom properties (set by color classes, consumed by variants)
+$_fill: fn.var-name($_p, 'button-fill');
+$_fill-on: fn.var-name($_p, 'button-fill-on');
+$_fill-border: fn.var-name($_p, 'button-fill-border');
+$_fill-hover: fn.var-name($_p, 'button-fill-hover');
+$_fill-hover-on: fn.var-name($_p, 'button-fill-hover-on');
+$_fill-hover-border: fn.var-name($_p, 'button-fill-hover-border');
+$_fill-active: fn.var-name($_p, 'button-fill-active');
+$_fill-active-on: fn.var-name($_p, 'button-fill-active-on');
+$_fill-active-border: fn.var-name($_p, 'button-fill-active-border');
+$_accent: fn.var-name($_p, 'button-accent');
+$_outline-border: fn.var-name($_p, 'button-outline-border');
+$_outline-hover-border: fn.var-name($_p, 'button-outline-hover-border');
+$_outline-active-border: fn.var-name($_p, 'button-outline-active-border');
+$_ghost-hover-bg: fn.var-name($_p, 'button-ghost-hover-bg');
+$_ghost-active-bg: fn.var-name($_p, 'button-ghost-active-bg');
+
+// Active state custom properties (overridable directly by consumers)
+$_bg: fn.var-name($_p, 'button-bg');
+$_color: fn.var-name($_p, 'button-color');
+$_border-color: fn.var-name($_p, 'button-border-color');
+$_hover-bg: fn.var-name($_p, 'button-hover-bg');
+$_hover-color: fn.var-name($_p, 'button-hover-color');
+$_hover-border-color: fn.var-name($_p, 'button-hover-border-color');
+$_active-bg: fn.var-name($_p, 'button-active-bg');
+$_active-color: fn.var-name($_p, 'button-active-color');
+$_active-border-color: fn.var-name($_p, 'button-active-border-color');
+
+// Sizing & layout custom properties
+$_height: fn.var-name($_p, 'button-height');
+$_padding-x: fn.var-name($_p, 'button-padding-x');
+$_padding-y: fn.var-name($_p, 'button-padding-y');
+$_font-size: fn.var-name($_p, 'button-font-size');
+$_gap: fn.var-name($_p, 'button-gap');
+$_icon-size: fn.var-name($_p, 'button-icon-size');
+$_lib-icon-size: fn.var-name($_p, 'icon-size');
+
+@keyframes switchback-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@layer switchback.components {
+  .button {
+    // Default role: surface
+    #{$_fill}: fn.css-var($_p, 'surface-200');
+    #{$_fill-on}: fn.css-var($_p, 'text');
+    #{$_fill-border}: fn.css-var($_p, 'border-color');
+    #{$_fill-hover}: fn.css-var($_p, 'surface-300');
+    #{$_fill-hover-on}: fn.css-var($_p, 'text');
+    #{$_fill-hover-border}: fn.css-var($_p, 'border-color-strong');
+    #{$_fill-active}: fn.css-var($_p, 'surface-400');
+    #{$_fill-active-on}: fn.css-var($_p, 'text');
+    #{$_fill-active-border}: fn.css-var($_p, 'surface-500');
+    #{$_accent}: fn.css-var($_p, 'text');
+    #{$_outline-border}: fn.css-var($_p, 'border-color-strong');
+    #{$_outline-hover-border}: fn.css-var($_p, 'border-color-strong');
+    #{$_outline-active-border}: fn.css-var($_p, 'surface-500');
+    #{$_ghost-hover-bg}: fn.css-var($_p, 'surface-200');
+    #{$_ghost-active-bg}: fn.css-var($_p, 'surface-300');
+
+    // Default variant: solid
+    #{$_bg}: var(#{$_fill});
+    #{$_color}: var(#{$_fill-on});
+    #{$_border-color}: var(#{$_fill-border}, var(#{$_fill}));
+    #{$_hover-bg}: var(#{$_fill-hover});
+    #{$_hover-color}: var(#{$_fill-hover-on});
+    #{$_hover-border-color}: var(#{$_fill-hover-border}, var(#{$_fill-hover}));
+    #{$_active-bg}: var(#{$_fill-active});
+    #{$_active-color}: var(#{$_fill-active-on});
+    #{$_active-border-color}: var(#{$_fill-active-border}, var(#{$_fill-active}));
+
+    // Default size: md (height parity with text inputs)
+    #{$_height}: fn.css-var($_p, 'control-height-md');
+    #{$_padding-x}: fn.css-var($_p, 'control-padding-x-md');
+    #{$_padding-y}: fn.css-var($_p, 'spacer-1');
+    #{$_font-size}: fn.css-var($_p, 'button-font-size-md');
+    #{$_icon-size}: fn.css-var($_p, 'button-icon-size-md');
+    #{$_lib-icon-size}: var(#{$_icon-size});
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(#{$_gap});
+    min-block-size: var(#{$_height});
+    padding-block: var(#{$_padding-y});
+    padding-inline: var(#{$_padding-x});
+    font-family: fn.css-var($_p, 'font-sans');
+    font-size: var(#{$_font-size});
+    font-weight: fn.css-var($_p, 'button-font-weight');
+    line-height: fn.css-var($_p, 'line-height-tight');
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    vertical-align: middle;
+    user-select: none;
+    cursor: pointer;
+    color: var(#{$_color});
+    background-color: var(#{$_bg});
+    border: fn.css-var($_p, 'button-border-width') fn.css-var($_p, 'border-style')
+      var(#{$_border-color});
+    border-radius: fn.css-var($_p, 'button-radius');
+    transition:
+      color fn.css-var($_p, 'duration-base') fn.css-var($_p, 'ease-standard'),
+      background-color fn.css-var($_p, 'duration-base') fn.css-var($_p, 'ease-standard'),
+      border-color fn.css-var($_p, 'duration-base') fn.css-var($_p, 'ease-standard'),
+      opacity fn.css-var($_p, 'duration-base') fn.css-var($_p, 'ease-standard');
+
+    &:hover:not(:disabled):not([aria-disabled='true']):not([data-loading]),
+    &:hover:not(:disabled):not([aria-disabled='true'])[data-loading='false'] {
+      color: var(#{$_hover-color});
+      background-color: var(#{$_hover-bg});
+      border-color: var(#{$_hover-border-color});
+      text-decoration: none;
+    }
+
+    &:active:not(:disabled):not([aria-disabled='true']):not([data-loading]),
+    &:active:not(:disabled):not([aria-disabled='true'])[data-loading='false'],
+    &[aria-pressed='true']:not(:disabled):not([aria-disabled='true']) {
+      color: var(#{$_active-color});
+      background-color: var(#{$_active-bg});
+      border-color: var(#{$_active-border-color});
+    }
+
+    &:focus-visible {
+      @include mx.focus-ring;
+    }
+
+    &:disabled,
+    &[aria-disabled='true'] {
+      opacity: fn.css-var($_p, 'disabled-opacity');
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    // Keep direct-child icons geometrically centered without altering control height
+    .icon {
+      vertical-align: middle;
+    }
+
+    > svg:not(.icon) {
+      inline-size: var(#{$_icon-size});
+      block-size: var(#{$_icon-size});
+      flex-shrink: 0;
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Sizes (strict height parity with --s-control-height-{sm,md,lg})
+  // --------------------------------------------------------------------------
+
+  .button-sm {
+    #{$_height}: fn.css-var($_p, 'control-height-sm');
+    #{$_padding-x}: fn.css-var($_p, 'control-padding-x-sm');
+    #{$_font-size}: fn.css-var($_p, 'button-font-size-sm');
+    #{$_gap}: fn.css-var($_p, 'button-gap-sm');
+    #{$_icon-size}: fn.css-var($_p, 'button-icon-size-sm');
+  }
+
+  .button-lg {
+    #{$_height}: fn.css-var($_p, 'control-height-lg');
+    #{$_padding-x}: fn.css-var($_p, 'control-padding-x-lg');
+    #{$_font-size}: fn.css-var($_p, 'button-font-size-lg');
+    #{$_gap}: fn.css-var($_p, 'button-gap-lg');
+    #{$_icon-size}: fn.css-var($_p, 'button-icon-size-lg');
+  }
+
+  // --------------------------------------------------------------------------
+  // Icon-only button (1:1 aspect ratio matching active control height)
+  // --------------------------------------------------------------------------
+
+  .button-icon {
+    #{$_icon-size}: fn.css-var($_p, 'button-icon-only-size-md');
+
+    inline-size: var(#{$_height});
+    block-size: var(#{$_height});
+    padding: 0;
+    gap: 0;
+    flex-shrink: 0;
+    border-radius: fn.css-var($_p, 'button-icon-radius', fn.css-var($_p, 'button-radius'));
+
+    &.button-sm {
+      #{$_icon-size}: fn.css-var($_p, 'button-icon-only-size-sm');
+    }
+
+    &.button-lg {
+      #{$_icon-size}: fn.css-var($_p, 'button-icon-only-size-lg');
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Color roles (orthogonal to .button-outline and .button-ghost)
+  // --------------------------------------------------------------------------
+
+  .button-surface {
+    #{$_fill}: fn.css-var($_p, 'surface-200');
+    #{$_fill-on}: fn.css-var($_p, 'text');
+    #{$_fill-border}: fn.css-var($_p, 'border-color');
+    #{$_fill-hover}: fn.css-var($_p, 'surface-300');
+    #{$_fill-hover-on}: fn.css-var($_p, 'text');
+    #{$_fill-hover-border}: fn.css-var($_p, 'border-color-strong');
+    #{$_fill-active}: fn.css-var($_p, 'surface-400');
+    #{$_fill-active-on}: fn.css-var($_p, 'text');
+    #{$_fill-active-border}: fn.css-var($_p, 'surface-500');
+    #{$_accent}: fn.css-var($_p, 'text');
+    #{$_outline-border}: fn.css-var($_p, 'border-color-strong');
+    #{$_outline-hover-border}: fn.css-var($_p, 'border-color-strong');
+    #{$_outline-active-border}: fn.css-var($_p, 'surface-500');
+    #{$_ghost-hover-bg}: fn.css-var($_p, 'surface-200');
+    #{$_ghost-active-bg}: fn.css-var($_p, 'surface-300');
+  }
+
+  .button-inverse {
+    #{$_fill}: fn.css-var($_p, 'surface-900');
+    #{$_fill-on}: fn.css-var($_p, 'surface');
+    #{$_fill-border}: fn.css-var($_p, 'surface-900');
+    #{$_fill-hover}: fn.css-var($_p, 'surface-800');
+    #{$_fill-hover-on}: fn.css-var($_p, 'surface');
+    #{$_fill-hover-border}: fn.css-var($_p, 'surface-800');
+    #{$_fill-active}: fn.css-var($_p, 'surface-700');
+    #{$_fill-active-on}: fn.css-var($_p, 'surface');
+    #{$_fill-active-border}: fn.css-var($_p, 'surface-700');
+    #{$_accent}: fn.css-var($_p, 'surface-900');
+    #{$_outline-border}: fn.css-var($_p, 'surface-900');
+    #{$_outline-hover-border}: fn.css-var($_p, 'surface-900');
+    #{$_outline-active-border}: fn.css-var($_p, 'surface-800');
+    #{$_ghost-hover-bg}: fn.css-var($_p, 'surface-200');
+    #{$_ghost-active-bg}: fn.css-var($_p, 'surface-300');
+  }
+
+  @each $role, $_ in cfg.$resolved-colors {
+    .button-#{$role} {
+      #{$_fill}: fn.css-var($_p, $role);
+      #{$_fill-on}: fn.css-var($_p, '#{$role}-on');
+      #{$_fill-border}: fn.css-var($_p, $role);
+      #{$_fill-hover}: fn.css-var($_p, '#{$role}-700');
+      #{$_fill-hover-on}: fn.css-var($_p, '#{$role}-700-on');
+      #{$_fill-hover-border}: fn.css-var($_p, '#{$role}-700');
+      #{$_fill-active}: fn.css-var($_p, '#{$role}-800');
+      #{$_fill-active-on}: fn.css-var($_p, '#{$role}-800-on');
+      #{$_fill-active-border}: fn.css-var($_p, '#{$role}-800');
+      #{$_accent}: fn.css-var($_p, '#{$role}-text');
+      #{$_outline-border}: fn.css-var($_p, '#{$role}-text');
+      #{$_outline-hover-border}: fn.css-var($_p, $role);
+      #{$_outline-active-border}: fn.css-var($_p, '#{$role}-700');
+      #{$_ghost-hover-bg}: fn.css-var($_p, '#{$role}-subtle');
+      #{$_ghost-active-bg}: fn.css-var($_p, '#{$role}-border');
+    }
+  }
+
+  // Progressive upgrade: translucent Vuetify 3 text-style ghost hover/active tints
+  @supports (color: color-mix(in oklab, red, white)) {
+    .button,
+    .button-surface {
+      #{$_ghost-hover-bg}: color-mix(in oklab, #{fn.css-var($_p, 'surface-900')} 8%, transparent);
+      #{$_ghost-active-bg}: color-mix(in oklab, #{fn.css-var($_p, 'surface-900')} 16%, transparent);
+    }
+
+    .button-inverse {
+      #{$_ghost-hover-bg}: color-mix(in oklab, #{fn.css-var($_p, 'surface-900')} 10%, transparent);
+      #{$_ghost-active-bg}: color-mix(in oklab, #{fn.css-var($_p, 'surface-900')} 18%, transparent);
+    }
+
+    @each $role, $_ in cfg.$resolved-colors {
+      .button-#{$role} {
+        #{$_ghost-hover-bg}: color-mix(
+          in oklab,
+          #{fn.css-var($_p, '#{$role}-text')} 12%,
+          transparent
+        );
+        #{$_ghost-active-bg}: color-mix(
+          in oklab,
+          #{fn.css-var($_p, '#{$role}-text')} 20%,
+          transparent
+        );
+      }
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Visual variants (outline = Bootstrap style, ghost = Vuetify 3 text style)
+  // --------------------------------------------------------------------------
+
+  .button-outline {
+    #{$_bg}: transparent;
+    #{$_color}: var(#{$_accent});
+    #{$_border-color}: var(#{$_outline-border}, var(#{$_accent}));
+    #{$_hover-bg}: var(#{$_fill});
+    #{$_hover-color}: var(#{$_fill-on});
+    #{$_hover-border-color}: var(#{$_outline-hover-border}, var(#{$_fill}));
+    #{$_active-bg}: var(#{$_fill-hover});
+    #{$_active-color}: var(#{$_fill-hover-on});
+    #{$_active-border-color}: var(#{$_outline-active-border}, var(#{$_fill-hover}));
+  }
+
+  .button-ghost {
+    #{$_bg}: transparent;
+    #{$_color}: var(#{$_accent});
+    #{$_border-color}: transparent;
+    #{$_hover-bg}: var(#{$_ghost-hover-bg});
+    #{$_hover-color}: var(#{$_accent});
+    #{$_hover-border-color}: transparent;
+    #{$_active-bg}: var(#{$_ghost-active-bg});
+    #{$_active-color}: var(#{$_accent});
+    #{$_active-border-color}: transparent;
+  }
+
+  // --------------------------------------------------------------------------
+  // Width-preserving loading overlay (`data-loading`)
+  // --------------------------------------------------------------------------
+
+  .button[data-loading]:not([data-loading='false']) {
+    pointer-events: none;
+    cursor: progress;
+    opacity: fn.css-var($_p, 'button-loading-opacity');
+    color: transparent;
+
+    > img {
+      opacity: fn.css-var($_p, 'button-loading-text-opacity');
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      inline-size: fn.css-var($_p, 'button-spinner-size');
+      block-size: fn.css-var($_p, 'button-spinner-size');
+      border: fn.css-var($_p, 'button-spinner-border-width') solid var(#{$_color});
+      border-inline-end-color: transparent;
+      border-radius: fn.css-var($_p, 'radius-pill');
+      animation: switchback-button-spin fn.css-var($_p, 'button-spinner-speed') linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &::after {
+        animation-duration: calc(#{fn.css-var($_p, 'button-spinner-speed')} * 2.5);
+      }
+    }
+  }
+
+  @supports (color: color-mix(in oklab, red, white)) {
+    .button[data-loading]:not([data-loading='false']) {
+      color: color-mix(
+        in oklab,
+        var(#{$_color}) #{fn.css-var($_p, 'button-loading-text-opacity')},
+        transparent
+      );
+    }
+  }
+}

@@ -483,6 +483,34 @@ $_default-icons: (
 $icons: () !default;
 $resolved-icons: fn.resolve-map($_default-icons, $icons);
 
+/// Button styling, sizing, and loading indicator tokens.
+/// Set `'icon-radius'` here (or override `--s-button-icon-radius` in CSS) to give
+/// icon-only buttons a different radius than regular buttons (defaults to `--s-button-radius`).
+$_default-buttons: (
+  'radius': fn.css-var($prefix, 'radius-md'),
+  'font-weight': fn.css-var($prefix, 'font-weight-medium'),
+  'border-width': fn.css-var($prefix, 'border-width'),
+  'gap': fn.css-var($prefix, 'spacer-2'),
+  'gap-sm': fn.css-var($prefix, 'spacer-1'),
+  'gap-lg': fn.css-var($prefix, 'spacer-2'),
+  'font-size-sm': fn.css-var($prefix, 'font-size-xs'),
+  'font-size-md': fn.css-var($prefix, 'font-size-sm'),
+  'font-size-lg': fn.css-var($prefix, 'font-size-base'),
+  'icon-size-sm': fn.css-var($prefix, 'icon-size-sm'),
+  'icon-size-md': fn.css-var($prefix, 'icon-size-md'),
+  'icon-size-lg': fn.css-var($prefix, 'icon-size-lg'),
+  'icon-only-size-sm': fn.css-var($prefix, 'icon-size-md'),
+  'icon-only-size-md': fn.css-var($prefix, 'icon-size-lg'),
+  'icon-only-size-lg': fn.css-var($prefix, 'icon-size-xl'),
+  'loading-opacity': 0.8,
+  'loading-text-opacity': 20%,
+  'spinner-size': 1em,
+  'spinner-border-width': 2px,
+  'spinner-speed': 0.75s
+);
+$buttons: () !default;
+$resolved-buttons: fn.resolve-map($_default-buttons, $buttons);
+
 /// Responsive breakpoints (Bootstrap 6 widths with clean `xxl` default name;
 /// consumers may also configure leading-digit names like `2xl` or `3xl`).
 $_default-breakpoints: (

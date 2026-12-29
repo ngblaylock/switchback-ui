@@ -72,7 +72,7 @@ export const componentGroups: ComponentGroup[] = [
         slug: 'button',
         group: 'Buttons & Actions',
         summary:
-          'Text button with iconLeft/iconRight height parity, width-preserving loading overlay, polymorphic href, and semantic/outline/ghost/surface variants.'
+          'Solid, outline, and ghost action button with text-input height parity, direct-child icon support, width-preserving loading overlay, polymorphic href, and surface/inverse/semantic colors.'
       },
       {
         name: 'Dropdown',
@@ -86,7 +86,7 @@ export const componentGroups: ComponentGroup[] = [
         slug: 'icon-button',
         group: 'Buttons & Actions',
         summary:
-          'Dedicated icon-only button enforcing a required accessible label in TypeScript, 1:1 height parity with Button, defaulting to ghost.'
+          'Dedicated 1:1 icon-only button enforcing a required accessible label in TypeScript, strict height parity with Button and text inputs, and solid/outline/ghost variants.'
       }
     ]
   },
