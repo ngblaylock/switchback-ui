@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DevMqHelper } from 'switchback-ui/dev';
+  import { DevMqHelper } from 'switchback-ui';
 </script>
 
 <DevMqHelper alwaysShow />

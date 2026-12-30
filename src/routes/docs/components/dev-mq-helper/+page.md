@@ -11,10 +11,10 @@ status: Ready
 
 # DevMqHelper
 
-Dev-only active breakpoint pill on `switchback-ui/dev` that displays the currently active Switchback UI responsive tier (`XS`–`XXL`, plus any custom `$breakpoints` configured in Sass). Renders inline by default or floats fixed to any viewport corner or edge via `position`. Hidden automatically outside development builds unless `alwaysShow` is passed.
+Dev-only active breakpoint pill that displays the currently active Switchback UI responsive tier (`XS`–`XXL`, plus any custom `$breakpoints` configured in Sass). Renders inline by default or floats fixed to any viewport corner or edge via `position`. Hidden automatically outside development builds unless `alwaysShow` is passed.
 
 ```ts
-import { DevMqHelper } from 'switchback-ui/dev';
+import { DevMqHelper } from 'switchback-ui';
 ```
 
 ## Interactive Playground
@@ -35,7 +35,7 @@ Pass `position` to float `DevMqHelper` fixed to any viewport corner or edge with
 
 ```svelte
 <script lang="ts">
-  import { DevMqHelper } from 'switchback-ui/dev';
+  import { DevMqHelper } from 'switchback-ui';
 </script>
 
 <!-- Default: inline in normal flow -->

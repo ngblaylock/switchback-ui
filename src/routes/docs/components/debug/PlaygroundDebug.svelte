@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Debug } from 'switchback-ui/dev';
+  import { Debug } from 'switchback-ui';
   import CodeBlock from '../../CodeBlock.svelte';
 
   type SampleKey = 'object' | 'array' | 'special' | 'null';

@@ -11,10 +11,10 @@ status: Ready
 
 # DevNote
 
-Inline dev-only callout card on `switchback-ui/dev` for leaving temporary TODOs, QA notes, or local setup reminders directly in your UI during development. Hidden automatically outside development builds unless `alwaysShow` is passed.
+Inline dev-only callout card for leaving temporary TODOs, QA notes, or local setup reminders directly in your UI during development. Hidden automatically outside development builds unless `alwaysShow` is passed.
 
 ```ts
-import { DevNote } from 'switchback-ui/dev';
+import { DevNote } from 'switchback-ui';
 ```
 
 ## Interactive Playground

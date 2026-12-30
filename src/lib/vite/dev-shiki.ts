@@ -44,7 +44,7 @@ function sanitizeTheme(value: string | undefined, fallback: string): string {
 
 /**
  * Progressively wires optional peer `shiki` (fine-grained JS engine + JSON grammar +
- * dual light/dark themes) into `switchback-ui/dev`'s `<Debug>` component when installed,
+ * dual light/dark themes) into `<Debug>` when installed,
  * while emitting a zero-dependency no-op when `shiki` is absent.
  */
 export function createDevShikiPlugin(options: SwitchbackDevPluginOptions = {}): Plugin {

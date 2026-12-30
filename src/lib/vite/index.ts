@@ -9,7 +9,7 @@ export type { SwitchbackIconsPluginOptions } from './icons.js';
 export { parseSvgString } from './icons.js';
 
 export interface SwitchbackViteOptions {
-  /** Optional configuration for `switchback-ui/dev` (e.g. Shiki theme for `<Debug>`). */
+  /** Optional configuration for dev helper components (e.g. Shiki theme for `<Debug>`). */
   dev?: SwitchbackDevPluginOptions;
   /** Build-time icon preloading and Iconify configuration. */
   icons?: SwitchbackIconsPluginOptions;

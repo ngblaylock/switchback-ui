@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { Button, Icon, VStack } from 'switchback-ui';
-  import { DevMqHelper, DevToolbar } from 'switchback-ui/dev';
+  import { Button, DevMqHelper, DevToolbar, Icon, VStack } from 'switchback-ui';
 
   let cleared = $state(false);
 </script>

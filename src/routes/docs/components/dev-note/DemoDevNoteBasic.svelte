@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DevNote } from 'switchback-ui/dev';
+  import { DevNote } from 'switchback-ui';
 </script>
 
 <DevNote alwaysShow>

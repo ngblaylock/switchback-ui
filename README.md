@@ -31,12 +31,11 @@ npm install --save-exact switchback-ui
 
 | Entry point               | Purpose                                                                                            |
 | ------------------------- | -------------------------------------------------------------------------------------------------- |
-| `switchback-ui`           | Core Svelte 5 components, stores, and TypeScript types                                             |
+| `switchback-ui`           | Core Svelte 5 components (including dev helpers), stores, and TypeScript types                     |
 | `switchback-ui/vite`      | Optional Vite plugin (type-safe theme config, opt-in `S*` auto-imports, locale/RTL, default props) |
 | `switchback-ui/css`       | Precompiled CSS (`switchback.css` & `switchback.min.css`) for zero-Sass usage                      |
 | `switchback-ui/scss`      | Modern Sass source (`@use` / `@forward`) and design tokens                                         |
 | `switchback-ui/rich-text` | Tiptap-backed `RichTextEditor` (optional peer isolated)                                            |
-| `switchback-ui/dev`       | Dev-only helpers (`DevToolbar`, `DevMqHelper`, `DevNote`, `Debug`)                                 |
 | `switchback-ui/llms.txt`  | Machine-readable package guide for AI assistants                                                   |
 
 ## Development

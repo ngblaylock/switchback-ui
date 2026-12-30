@@ -19,7 +19,7 @@ Place every new component into this consistent structure:
 - **Svelte component(s):** `src/lib/components/<group>/<Name>.svelte` (e.g., `actions/`, `layout/`, `media/`, `forms/`, `navigation/`, `overlays/`, `data/`). Put shared class or prop helpers in a sibling `utils.ts`.
 - **TypeScript types:** `src/lib/types/<domain>.ts`, supporting consumer type narrowing via `SwitchbackTypeOverrides` (from `src/lib/types/layout.ts`).
 - **Component stylesheet:** `src/lib/scss/_<name>.scss`, imported in `src/lib/scss/index.scss` inside `@layer switchback.components`, with configurable `!default` defaults in `src/lib/scss/_config.scss` emitted by `src/lib/scss/_tokens.scss`.
-- **Public exports:** Re-export components and types **alphabetically** from `src/lib/index.ts` (or the component's dedicated optional-peer subpath such as `switchback-ui/dev` or `switchback-ui/rich-text`).
+- **Public exports:** Re-export components and types **alphabetically** from `src/lib/index.ts` (or a dedicated optional-peer subpath such as `switchback-ui/rich-text`).
 - **Documentation:** `src/routes/docs/components/<slug>/+page.md`, `Playground<Name>.svelte`, and `Demo<Name>*.svelte`, with catalog metadata synced in `src/routes/docs/navigation.ts`.
 
 ## 2. Svelte 5 & API Design Guardrails

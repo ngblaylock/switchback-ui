@@ -31,10 +31,6 @@
     "./vite": {
       "types": "./dist/vite/index.d.ts",
       "default": "./dist/vite/index.js"
-    },
-    "./dev": {
-      "types": "./dist/dev/index.d.ts",
-      "svelte": "./dist/dev/index.js"
     }
   },
   "scripts": {

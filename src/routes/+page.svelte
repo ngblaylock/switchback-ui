@@ -27,7 +27,7 @@
     },
     {
       title: 'Minimal Deps & Subpath Isolation',
-      body: 'In-house core logic with optional heavy peers (Tiptap, Shiki) isolated to subpath exports.'
+      body: 'In-house core logic with optional heavy peers like Tiptap isolated to subpath exports.'
     }
   ];
 </script>

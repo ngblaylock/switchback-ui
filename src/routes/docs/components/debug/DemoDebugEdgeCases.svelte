@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Debug } from 'switchback-ui/dev';
+  import { Debug } from 'switchback-ui';
 
   const node: Record<string, unknown> = {
     bigCount: 9007199254740993n,

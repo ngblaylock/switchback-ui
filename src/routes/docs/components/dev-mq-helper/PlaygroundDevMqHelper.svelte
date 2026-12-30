@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { DevMqHelper } from 'switchback-ui/dev';
-  import type { DevMqHelperPosition } from 'switchback-ui/dev';
+  import { DevMqHelper } from 'switchback-ui';
+  import type { DevMqHelperPosition } from 'switchback-ui';
   import CodeBlock from '../../CodeBlock.svelte';
 
   const positions: DevMqHelperPosition[] = [

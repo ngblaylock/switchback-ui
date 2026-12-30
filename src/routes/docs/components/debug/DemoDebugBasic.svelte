@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { Button, HStack } from 'switchback-ui';
-  import { Debug } from 'switchback-ui/dev';
+  import { Button, Debug, HStack } from 'switchback-ui';
 
   let formState = $state({
     email: 'alex@example.com',

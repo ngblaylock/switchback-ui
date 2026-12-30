@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DevNote } from 'switchback-ui/dev';
+  import { DevNote } from 'switchback-ui';
   import CodeBlock from '../../CodeBlock.svelte';
 
   type IconChoice = 'tools' | 'bug' | 'warning' | 'info' | 'none';

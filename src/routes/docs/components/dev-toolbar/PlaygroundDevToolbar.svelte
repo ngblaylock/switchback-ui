@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { Button, Icon } from 'switchback-ui';
-  import { DevToolbar } from 'switchback-ui/dev';
+  import { Button, DevToolbar, Icon } from 'switchback-ui';
   import CodeBlock from '../../CodeBlock.svelte';
 
   let title = $state('Development');

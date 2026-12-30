@@ -1,12 +1,17 @@
 export { default as Button } from './components/actions/Button.svelte';
 export { default as Col } from './components/layout/Col.svelte';
 export { default as Container } from './components/layout/Container.svelte';
+export { default as Debug } from './components/dev/Debug.svelte';
+export { default as DevMqHelper } from './components/dev/DevMqHelper.svelte';
+export { default as DevNote } from './components/dev/DevNote.svelte';
+export { default as DevToolbar } from './components/dev/DevToolbar.svelte';
 export { default as HStack } from './components/layout/HStack.svelte';
 export { default as Icon } from './components/media/Icon.svelte';
 export { default as IconButton } from './components/actions/IconButton.svelte';
 export { default as Row } from './components/layout/Row.svelte';
 export { default as VStack } from './components/layout/VStack.svelte';
 
+export { registerDebugHighlighter } from './components/dev/shiki.js';
 export { BUILTIN_ICONS } from './icons/builtins.js';
 export { ICON_SLOT_PRESETS } from './icons/presets.js';
 export {
@@ -31,6 +36,15 @@ export type {
   IconButtonAsElementProps,
   IconButtonProps
 } from './types/button.js';
+
+export type {
+  DebugHighlighter,
+  DebugProps,
+  DevMqHelperPosition,
+  DevMqHelperProps,
+  DevNoteProps,
+  DevToolbarProps
+} from './types/dev.js';
 
 export type {
   IconConfig,

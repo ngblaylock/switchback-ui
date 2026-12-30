@@ -45,4 +45,4 @@ Every component is free forever with no paywalled "Pro" tier, while keeping scop
 - Pre-1.0 releases (`0.0.x` / `0.x`) iterate cleanly toward a stable `1.0.0` API.
 - WCAG 2.2 accessibility strictly enforced across light, dark, and custom themes.
 - **Compact desktop density, comfortable mobile sizing:** PrimeVue-inspired compact defaults on desktop that scale cleanly for mobile touch targets.
-- **Minimal dependencies:** Prefer in-house Svelte/native implementations over heavy runtime deps (such as Floating UI, SortableJS, or TanStack Table), isolating pragmatic optional peers (`Tiptap` on `switchback-ui/rich-text`, `Shiki` on `switchback-ui/dev`) to dedicated subpaths.
+- **Minimal dependencies:** Prefer in-house Svelte/native implementations over heavy runtime deps (such as Floating UI, SortableJS, or TanStack Table), isolating heavy optional peers (`Tiptap` on `switchback-ui/rich-text`) to dedicated subpaths and keeping `Shiki` strictly opt-in with zero-dependency monospace fallback.

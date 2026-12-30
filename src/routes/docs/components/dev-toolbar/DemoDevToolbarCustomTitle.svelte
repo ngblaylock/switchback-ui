@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { Icon } from 'switchback-ui';
-  import { DevToolbar } from 'switchback-ui/dev';
+  import { DevToolbar, Icon } from 'switchback-ui';
 </script>
 
 <div class="demo-stage rounded-sm">
