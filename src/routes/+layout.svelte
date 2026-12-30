@@ -1,6 +1,5 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import favicon from '#lib/assets/favicon.svg';
   import '#lib/scss/index.scss';
   import type { LayoutProps } from './$types';
   import './styles/outline.css';
@@ -56,11 +55,7 @@
 </script>
 
 <svelte:head>
-  <link
-    rel="icon"
-    href={favicon}
-  />
-  <title>Switchback UI — Webpage Outline</title>
+  <title>Switchback UI</title>
 </svelte:head>
 
 <a
