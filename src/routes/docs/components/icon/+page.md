@@ -23,7 +23,7 @@ import { Icon } from 'switchback-ui';
 
 ## Setup with `switchback-ui/vite`
 
-Configure your default Iconify set once in `vite.config.ts`. Switchback scans your source files at build time and bundles **only the exact icons you use** into a virtual module—so production apps ship zero runtime Iconify API fetches, full SSR markup, and zero layout shift.
+Configure your default Iconify set once in `vite.config.ts` (defaults to `'tabler'` when `switchback()` is enabled). Switchback scans your source files at build time and bundles **only the exact icons you use** into a virtual module—so production apps ship zero runtime Iconify API fetches, full SSR markup, and zero layout shift.
 
 ```ts
 // vite.config.ts

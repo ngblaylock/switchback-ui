@@ -7,5 +7,5 @@
       "switchback-ui/vite": ["./src/lib/vite/index.ts"]
     }
   },
-  "include": ["src", "vite.config.ts", "prettier.config.js"]
+  "include": ["src", "test", "vite.config.ts", "vitest.config.ts", "prettier.config.js"]
 }

@@ -39,7 +39,7 @@ Pass any Svelte 5 `$state` or `$derived` value to `data` to inspect updates live
 
 `Debug` works out of the box with zero extra dependencies by rendering clean `<pre><code>` markup on Switchback's `--s-code-block-bg` surface.
 
-- **With `switchback-ui/vite` (automatic):** Simply install `shiki` (`npm install -D shiki`). The `switchback()` Vite plugin detects `shiki` at build time and wires up fine-grained dual light/dark JSON highlighting (`github-light` / `material-theme` by default, configurable via `switchback({ dev: { lightShikiTheme, darkShikiTheme } })`)—while emitting a zero-byte no-op when `shiki` is absent.
+- **With `switchback-ui/vite` (automatic):** Simply install `shiki` (`npm install -D shiki`). The `switchback()` Vite plugin detects `shiki` at build time and wires up fine-grained dual light/dark JSON highlighting (`github-light` / `material-theme` by default, configurable via `switchback({ devTools: { lightShikiTheme, darkShikiTheme } })`)—while emitting a zero-byte no-op when `shiki` is absent.
 - **Without the Vite plugin:** Call `registerDebugHighlighter(fn)` from `switchback-ui` once at app startup, or pass a custom `highlighter` prop to an individual `<Debug>` instance.
 
 ## Accessibility (WCAG 2.2)

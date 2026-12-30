@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import type { Plugin, ResolvedConfig } from 'vite';
 
-export interface SwitchbackDevPluginOptions {
+export interface SwitchbackDevToolsPluginOptions {
   /**
    * Dark-mode Shiki theme preloaded for `<Debug>` when optional peer `shiki` is installed.
    * Defaults to `'material-theme'`.
@@ -47,7 +47,7 @@ function sanitizeTheme(value: string | undefined, fallback: string): string {
  * dual light/dark themes) into `<Debug>` when installed,
  * while emitting a zero-dependency no-op when `shiki` is absent.
  */
-export function createDevShikiPlugin(options: SwitchbackDevPluginOptions = {}): Plugin {
+export function createDevShikiPlugin(options: SwitchbackDevToolsPluginOptions = {}): Plugin {
   const lightTheme = sanitizeTheme(options.lightShikiTheme, 'github-light');
   const darkTheme = sanitizeTheme(options.darkShikiTheme ?? options.shikiTheme, 'material-theme');
   let root = process.cwd();

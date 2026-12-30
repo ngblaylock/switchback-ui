@@ -44,11 +44,7 @@ export default defineConfig(async () => {
       }
     },
     plugins: [
-      switchback({
-        icons: {
-          defaultSet: 'tabler'
-        }
-      }),
+      switchback(),
 
       mdsvex({
         extensions: ['.svx', '.md'],

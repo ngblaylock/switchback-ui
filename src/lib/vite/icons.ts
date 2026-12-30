@@ -19,6 +19,7 @@ export interface SwitchbackIconsPluginOptions {
   custom?: Record<string, IconData | string>;
   /**
    * Default Iconify icon set prefix for unprefixed names (e.g. `'tabler'`, `'lucide'`, `'mdi'`).
+   * Defaults to `'tabler'`. Pass `''` to disable unprefixed resolution.
    */
   defaultSet?: string;
   /**
@@ -98,13 +99,23 @@ const IGNORE_DIRS = new Set(['node_modules', '.svelte-kit', 'dist', '.git', 'bui
 const VALID_ICON_NAME_RE = /^[a-z0-9][a-z0-9-]*(?::[a-z0-9][a-z0-9-]*)?$/i;
 
 // Matches static string icon attributes in Svelte/HTML templates and TS/JS props
-const ICON_TAG_NAME_RE =
-  /<(?:S?Icon)\b[^>]*?\bname\s*=\s*(?:"([^"]+)"|'([^']+)'|\{\s*(?:"([^"]+)"|'([^']+)')\s*\})/gs;
 const ICON_PROP_ATTR_RE =
   /\b(?:icon|iconLeft|iconRight|prependIcon|appendIcon)\s*=\s*(?:"([^"]+)"|'([^']+)'|\{\s*(?:"([^"]+)"|'([^']+)')\s*\})/g;
 const ICON_OBJ_PROP_RE =
   /\b(?:icon|iconLeft|iconRight|prependIcon|appendIcon)\s*:\s*(?:"([^"]+)"|'([^']+)')/g;
 const ICON_COMMENT_RE = /@switchback-icon\s+([a-z0-9][a-z0-9-]*(?::[a-z0-9][a-z0-9-]*)?)/gi;
+
+function buildIconTagNameRegex(extraPrefix?: string): RegExp {
+  const tagAlternatives = ['S?Icon'];
+  if (extraPrefix && extraPrefix !== 'S') {
+    const escaped = extraPrefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    tagAlternatives.push(`${escaped}Icon`);
+  }
+  return new RegExp(
+    `<(?:${tagAlternatives.join('|')})\\b[^>]*?\\bname\\s*=\\s*(?:"([^"]+)"|'([^']+)'|\\{\\s*(?:"([^"]+)"|'([^']+)')\\s*\\})`,
+    'gs'
+  );
+}
 
 /**
  * Parses a raw `<svg ...>...</svg>` string into an Iconify-compatible `IconData` payload.
@@ -176,7 +187,8 @@ function stripNonExecutableRegions(content: string, ext: string): string {
 function extractIconsFromContent(
   content: string,
   ext: string,
-  customKeys: Set<string>
+  customKeys: Set<string>,
+  iconTagNameRe: RegExp
 ): Set<string> {
   const found = new Set<string>();
   const cleaned = stripNonExecutableRegions(content, ext);
@@ -190,7 +202,7 @@ function extractIconsFromContent(
     }
   };
 
-  for (const regex of [ICON_TAG_NAME_RE, ICON_PROP_ATTR_RE]) {
+  for (const regex of [iconTagNameRe, ICON_PROP_ATTR_RE]) {
     regex.lastIndex = 0;
     let match: RegExpExecArray | null;
     while ((match = regex.exec(cleaned)) !== null) {
@@ -286,8 +298,17 @@ function extractIconFromSet(setData: IconifyJsonFile, name: string): IconData | 
   }
 }
 
-export function createIconsPlugin(options: SwitchbackIconsPluginOptions = {}): Plugin {
-  const defaultSet = options.defaultSet?.trim() || undefined;
+export interface IconsInternalHooks {
+  extraIcons?: string[];
+  extraPrefix?: string;
+}
+
+export function createIconsPlugin(
+  options: SwitchbackIconsPluginOptions = {},
+  hooks: IconsInternalHooks = {}
+): Plugin {
+  const defaultSet =
+    options.defaultSet === undefined ? 'tabler' : options.defaultSet.trim() || undefined;
   const usePresetSlots = options.usePresetSlots !== false;
   const devApi = options.devApi !== false;
   const runtimeFallback = options.runtimeFallback === true;
@@ -295,6 +316,7 @@ export function createIconsPlugin(options: SwitchbackIconsPluginOptions = {}): P
   const scanDirs = options.scanDirs ?? ['src'];
   const customIcons = normalizeCustomIcons(options.custom);
   const customKeys = new Set(customIcons.keys());
+  const iconTagNameRe = buildIconTagNameRegex(hooks.extraPrefix);
 
   let root = process.cwd();
   let isBuild = false;
@@ -424,6 +446,11 @@ export function createIconsPlugin(options: SwitchbackIconsPluginOptions = {}): P
       }
       if (slotOverride) return null; // inline IconData handled in config
       if (usePresetSlots && defaultSet) {
+        // Built-in fallback SVGs are already Tabler glyphs, so skip forcing a Tabler
+        // Iconify lookup when `@iconify-json/tabler` is not installed.
+        if (defaultSet === 'tabler' && !resolveLocalSet('tabler')) {
+          return null;
+        }
         const presetIcon = getPresetSlotIcon(defaultSet, trimmed);
         if (presetIcon) return presetIcon;
       }
@@ -445,7 +472,12 @@ export function createIconsPlugin(options: SwitchbackIconsPluginOptions = {}): P
     for (const file of files) {
       try {
         const content = readFileSync(file, 'utf8');
-        for (const name of extractIconsFromContent(content, path.extname(file), customKeys)) {
+        for (const name of extractIconsFromContent(
+          content,
+          path.extname(file),
+          customKeys,
+          iconTagNameRe
+        )) {
           rawNames.add(name);
         }
       } catch {
@@ -453,8 +485,11 @@ export function createIconsPlugin(options: SwitchbackIconsPluginOptions = {}): P
       }
     }
 
-    // 2. Explicit safelist
+    // 2. Explicit safelist & icons referenced via component defaults
     for (const name of options.include ?? []) {
+      rawNames.add(name);
+    }
+    for (const name of hooks.extraIcons ?? []) {
       rawNames.add(name);
     }
 
@@ -468,9 +503,13 @@ export function createIconsPlugin(options: SwitchbackIconsPluginOptions = {}): P
     }
 
     // 4. Built-in component preset slots when defaultSet matches a known Iconify preset
+    //    (skip forcing Tabler slots if `@iconify-json/tabler` is not installed, since built-ins are already Tabler)
     if (usePresetSlots && isPresetSet(defaultSet)) {
-      for (const mapped of Object.values(ICON_SLOT_PRESETS[defaultSet])) {
-        rawNames.add(mapped);
+      const canUseBuiltinTabler = defaultSet === 'tabler' && !resolveLocalSet('tabler');
+      if (!canUseBuiltinTabler) {
+        for (const mapped of Object.values(ICON_SLOT_PRESETS[defaultSet])) {
+          rawNames.add(mapped);
+        }
       }
     }
 
@@ -695,7 +734,7 @@ export function createIconsPlugin(options: SwitchbackIconsPluginOptions = {}): P
       if (!SCAN_EXTENSIONS.has(ext)) return;
       try {
         const content = readFileSync(file, 'utf8');
-        const names = extractIconsFromContent(content, ext, customKeys);
+        const names = extractIconsFromContent(content, ext, customKeys, iconTagNameRe);
         let needsReload = false;
 
         for (const raw of names) {

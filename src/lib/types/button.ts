@@ -16,11 +16,19 @@ type ResolveSwitchbackType<K extends string, Default> = K extends keyof Switchba
 export type DefaultButtonColor =
   'accent' | 'brand' | 'danger' | 'info' | 'inverse' | 'success' | 'surface' | 'warning';
 
+type ColorOverride = ResolveSwitchbackType<'color', never>;
+
 /**
  * Button color role (`'surface'` default, `'inverse'`, core semantic roles, or any custom
- * `$colors` role configured via Sass). Can be narrowed via `SwitchbackTypeOverrides['buttonColor']`.
+ * `$colors` role configured via Sass). Automatically narrows when `SwitchbackTypeOverrides['color']`
+ * (or `SwitchbackTypeOverrides['buttonColor']`) is configured.
  */
-export type ButtonColor = ResolveSwitchbackType<'buttonColor', DefaultButtonColor | (string & {})>;
+export type ButtonColor = ResolveSwitchbackType<
+  'buttonColor',
+  [ColorOverride] extends [never]
+    ? DefaultButtonColor | (string & {})
+    : 'inverse' | 'surface' | ColorOverride
+>;
 
 /** Button size aligned 1:1 with `--s-control-height-{sm,md,lg}` (`28px`, `36px`, `44px`). */
 export type ButtonSize = 'sm' | 'md' | 'lg';

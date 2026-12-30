@@ -12,6 +12,14 @@ export { default as Row } from './components/layout/Row.svelte';
 export { default as VStack } from './components/layout/VStack.svelte';
 
 export { registerDebugHighlighter } from './components/dev/shiki.js';
+export {
+  configureLocale,
+  getDir,
+  getLocale,
+  getLocaleConfig,
+  isRtl,
+  isRtlLocale
+} from './config/locale.svelte.js';
 export { BUILTIN_ICONS } from './icons/builtins.js';
 export { ICON_SLOT_PRESETS } from './icons/presets.js';
 export {
@@ -36,6 +44,16 @@ export type {
   IconButtonAsElementProps,
   IconButtonProps
 } from './types/button.js';
+
+export type {
+  ColorRole,
+  DefaultColorRole,
+  DefaultTheme,
+  LocaleConfig,
+  ResolvedDirection,
+  TextDirection,
+  ThemeName
+} from './types/config.js';
 
 export type {
   DebugHighlighter,
