@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { Button, DevMqHelper, DevToolbar, Icon, VStack } from 'switchback-ui';
+  import { Button, DevMqHelper, DevToolbar, Icon, Vstack } from 'switchback-ui';
 
   let cleared = $state(false);
 </script>
 
-<VStack gap={4}>
+<Vstack gap={4}>
   <div class="demo-stage rounded-sm">
     <DevToolbar
       title="Collapsible (hover or focus strip)"
@@ -58,7 +58,7 @@
       Set <code>collapsible=&#123;false&#125;</code> to keep actions visible at all times.
     </div>
   </div>
-</VStack>
+</Vstack>
 
 <style>
   .demo-stage {

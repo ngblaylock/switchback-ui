@@ -375,15 +375,15 @@ export const componentGroups: ComponentGroup[] = [
         group: 'Layout & Grid',
         aliases: ['Flex Fill'],
         summary:
-          'Empty flex-fill primitive that expands to push sibling items apart inside HStack, VStack, and flex bars.'
+          'Empty flex-fill primitive that expands to push sibling items apart inside Hstack, Vstack, and flex bars.'
       },
       {
         name: 'Stacks',
         slug: 'stack',
         group: 'Layout & Grid',
-        aliases: ['Stack', 'VStack', 'HStack'],
+        aliases: ['Stack', 'Vstack', 'Hstack'],
         summary:
-          'Vertical (VStack) and horizontal (HStack) flex layout primitives with a 2-spacer default gap, automatic wrapping, and nowrap / responsive gap controls.'
+          'Vertical (Vstack) and horizontal (Hstack) flex layout primitives with a 2-spacer default gap, automatic wrapping, and nowrap / responsive gap controls.'
       }
     ]
   },
@@ -415,14 +415,14 @@ export const componentGroups: ComponentGroup[] = [
         group: 'Media',
         aliases: ['Icons', 'Iconify', 'SVG'],
         summary:
-          'Zero-CLS inline SVG icon powered by Iconify sets, Vite build-time preloading, one-off prefix:name overrides, and built-in component chrome fallbacks.'
+          'Inline SVG icon with no layout shift, powered by Iconify sets, Vite build-time preloading, one-off prefix:name overrides, and built-in component chrome fallbacks.'
       },
       {
         name: 'Image',
         slug: 'image',
         group: 'Media',
         summary:
-          'Zero-CLS image component exploring Vite build-time resizing and format optimization.'
+          'Image component with no layout shift, exploring Vite build-time resizing and format optimization.'
       }
     ]
   },

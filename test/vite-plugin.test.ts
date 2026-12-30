@@ -45,8 +45,8 @@ describe('extractExportedComponentNames & scanSwitchbackComponents', () => {
     expect(comps.has('Button')).toBe(true);
     expect(comps.has('IconButton')).toBe(true);
     expect(comps.has('Container')).toBe(true);
-    expect(comps.has('HStack')).toBe(true);
-    expect(comps.has('VStack')).toBe(true);
+    expect(comps.has('Hstack')).toBe(true);
+    expect(comps.has('Vstack')).toBe(true);
     expect(comps.has('Row')).toBe(true);
     expect(comps.has('Col')).toBe(true);
     expect(comps.has('Icon')).toBe(true);
@@ -210,11 +210,11 @@ describe('transformSvelteCode — autoImport', () => {
   it('auto-imports S* components into files with or without a <script> block', () => {
     const options = resolveComponentsOptions({ autoImport: true });
 
-    const noScript = `<SHStack gap={2}>\n  <SButton color="brand">Save</SButton>\n  <SDebug data={{ ok: true }} />\n</SHStack>`;
+    const noScript = `<SHstack gap={2}>\n  <SButton color="brand">Save</SButton>\n  <SDebug data={{ ok: true }} />\n</SHstack>`;
     const res = transformSvelteCode(noScript, 'Page.svelte', comps, options);
     expect(res).not.toBeNull();
     expect(res!.code).toContain(
-      "import { Button as SButton, Debug as SDebug, HStack as SHStack } from 'switchback-ui';"
+      "import { Button as SButton, Debug as SDebug, Hstack as SHstack } from 'switchback-ui';"
     );
 
     const withScript = `<script lang="ts">\n  let count = $state(0);\n</script>\n<SButton onclick={() => count++}>{count}</SButton>`;

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, HStack, VStack } from 'switchback-ui';
+  import { Button, Hstack, Vstack } from 'switchback-ui';
   import type { DefaultButtonColor } from 'switchback-ui';
 
   const colors: DefaultButtonColor[] = [
@@ -14,19 +14,19 @@
   ];
 </script>
 
-<VStack gap={4}>
+<Vstack gap={4}>
   <div>
     <p class="text-xs fw-semibold text-uppercase fg-muted mb-2">Solid (default)</p>
-    <HStack>
+    <Hstack>
       {#each colors as color (color)}
         <Button {color}>{color}</Button>
       {/each}
-    </HStack>
+    </Hstack>
   </div>
 
   <div>
     <p class="text-xs fw-semibold text-uppercase fg-muted mb-2">Outline</p>
-    <HStack>
+    <Hstack>
       {#each colors as color (color)}
         <Button
           {color}
@@ -35,12 +35,12 @@
           {color}
         </Button>
       {/each}
-    </HStack>
+    </Hstack>
   </div>
 
   <div>
     <p class="text-xs fw-semibold text-uppercase fg-muted mb-2">Ghost</p>
-    <HStack>
+    <Hstack>
       {#each colors as color (color)}
         <Button
           {color}
@@ -49,6 +49,6 @@
           {color}
         </Button>
       {/each}
-    </HStack>
+    </Hstack>
   </div>
-</VStack>
+</Vstack>

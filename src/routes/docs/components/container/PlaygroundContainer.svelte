@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Container, HStack, VStack } from 'switchback-ui';
+  import { Container, Hstack, Vstack } from 'switchback-ui';
   import type { DefaultBreakpoint } from 'switchback-ui';
   import CodeBlock from '../../CodeBlock.svelte';
 
@@ -43,11 +43,11 @@
 </script>
 
 <div class="playground-card rounded-md mb-5">
-  <HStack
+  <Hstack
     gap={4}
     class="playground-controls p-3"
   >
-    <VStack gap={1}>
+    <Vstack gap={1}>
       <label
         for="container-fluid"
         class="text-sm fw-semibold"
@@ -67,9 +67,9 @@
         <option value="xl">"xl" (fluid until 1280px)</option>
         <option value="xxl">"xxl" (fluid until 1536px)</option>
       </select>
-    </VStack>
+    </Vstack>
 
-    <VStack gap={1}>
+    <Vstack gap={1}>
       <label
         for="container-cap"
         class="text-sm fw-semibold"
@@ -88,8 +88,8 @@
         <option value="xl">"xl" (max 1200px)</option>
         <option value="xxl">"xxl" (max 1440px)</option>
       </select>
-    </VStack>
-  </HStack>
+    </Vstack>
+  </Hstack>
 
   <div class="playground-preview p-4">
     <Container

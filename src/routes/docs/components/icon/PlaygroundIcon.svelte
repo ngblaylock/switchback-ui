@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { HStack, Icon, VStack } from 'switchback-ui';
+  import { Hstack, Icon, Vstack } from 'switchback-ui';
   import type { IconFlip, IconRotate, IconSize } from 'switchback-ui';
   import CodeBlock from '../../CodeBlock.svelte';
 
@@ -63,11 +63,11 @@
 </script>
 
 <div class="playground-card rounded-md mb-5">
-  <HStack
+  <Hstack
     gap={4}
     class="playground-controls p-3"
   >
-    <VStack gap={1}>
+    <Vstack gap={1}>
       <label
         for="icon-name"
         class="text-sm fw-semibold"
@@ -83,9 +83,9 @@
           <option value={choice}>{choice}</option>
         {/each}
       </select>
-    </VStack>
+    </Vstack>
 
-    <VStack gap={1}>
+    <Vstack gap={1}>
       <label
         for="icon-size"
         class="text-sm fw-semibold"
@@ -105,9 +105,9 @@
         <option value="xl">"xl" (2rem)</option>
         <option value="32">{'{32}'} (32px)</option>
       </select>
-    </VStack>
+    </Vstack>
 
-    <VStack gap={1}>
+    <Vstack gap={1}>
       <label
         for="icon-rotate"
         class="text-sm fw-semibold"
@@ -124,9 +124,9 @@
         <option value="180">180</option>
         <option value="270">270</option>
       </select>
-    </VStack>
+    </Vstack>
 
-    <VStack gap={1}>
+    <Vstack gap={1}>
       <label
         for="icon-flip"
         class="text-sm fw-semibold"
@@ -143,9 +143,9 @@
         <option value="vertical">"vertical"</option>
         <option value="both">"both"</option>
       </select>
-    </VStack>
+    </Vstack>
 
-    <HStack
+    <Hstack
       gap={3}
       class="py-1"
     >
@@ -170,11 +170,11 @@
         />
         <span>label</span>
       </label>
-    </HStack>
-  </HStack>
+    </Hstack>
+  </Hstack>
 
   <div class="playground-preview p-4">
-    <HStack
+    <Hstack
       gap={3}
       class="preview-stage"
     >
@@ -194,7 +194,7 @@
           <code>aria-hidden="true"</code> (decorative)
         {/if}
       </span>
-    </HStack>
+    </Hstack>
   </div>
 
   <CodeBlock

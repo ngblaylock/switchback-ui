@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { Button, HStack } from 'switchback-ui';
+  import { Button, Hstack } from 'switchback-ui';
 </script>
 
-<HStack>
+<Hstack>
   <Button color="brand">Save changes</Button>
   <Button variant="outline">Preview</Button>
   <div class="vr"></div>
@@ -12,4 +12,4 @@
   >
     Delete
   </Button>
-</HStack>
+</Hstack>

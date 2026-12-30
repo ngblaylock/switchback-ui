@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { HStack, IconButton } from 'switchback-ui';
+  import { Hstack, IconButton } from 'switchback-ui';
 
   let syncing = $state(false);
   let liked = $state(false);
@@ -12,7 +12,7 @@
   }
 </script>
 
-<HStack>
+<Hstack>
   <IconButton
     color="brand"
     icon="upload"
@@ -58,4 +58,4 @@
     label="Circular icon button"
     class="rounded-pill"
   />
-</HStack>
+</Hstack>

@@ -11,7 +11,7 @@ status: Ready
 
 # Icon
 
-Zero-CLS inline SVG icon component powered by [Iconify](https://icon-sets.iconify.design/) icon sets, build-time Vite preloading, one-off `prefix:name` overrides, and built-in fallback glyphs for Switchback UI's own components.
+Inline SVG icon component with zero layout shift, powered by [Iconify](https://icon-sets.iconify.design/) icon sets, build-time Vite preloading, one-off `prefix:name` overrides, and built-in fallback glyphs for Switchback UI's own components.
 
 ```ts
 import { Icon } from 'switchback-ui';

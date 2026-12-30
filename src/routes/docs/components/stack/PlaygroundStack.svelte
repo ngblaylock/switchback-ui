@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { HStack, VStack } from 'switchback-ui';
+  import { Hstack, Vstack } from 'switchback-ui';
   import type { GapValue } from 'switchback-ui';
   import CodeBlock from '../../CodeBlock.svelte';
 
@@ -17,7 +17,7 @@
   );
 
   const codePreview = $derived.by(() => {
-    const tag = orientation === 'horizontal' ? 'HStack' : 'VStack';
+    const tag = orientation === 'horizontal' ? 'Hstack' : 'Vstack';
     const attrs: string[] = [];
     if (resolvedGap !== undefined) attrs.push(`gap={${resolvedGap}}`);
     if (nowrap) attrs.push('nowrap');
@@ -34,11 +34,11 @@
 </script>
 
 <div class="playground-card rounded-md mb-5">
-  <HStack
+  <Hstack
     gap={4}
     class="playground-controls p-3"
   >
-    <VStack gap={1}>
+    <Vstack gap={1}>
       <label
         for="stack-orientation"
         class="text-sm fw-semibold"
@@ -50,12 +50,12 @@
         class="control-select"
         bind:value={orientation}
       >
-        <option value="horizontal">HStack (horizontal)</option>
-        <option value="vertical">VStack (vertical)</option>
+        <option value="horizontal">Hstack (horizontal)</option>
+        <option value="vertical">Vstack (vertical)</option>
       </select>
-    </VStack>
+    </Vstack>
 
-    <VStack gap={1}>
+    <Vstack gap={1}>
       <label
         for="stack-gap"
         class="text-sm fw-semibold"
@@ -78,7 +78,7 @@
         <option value="7">7 (48px)</option>
         <option value="8">8 (64px)</option>
       </select>
-    </VStack>
+    </Vstack>
 
     <label class="control-check text-sm fw-semibold">
       <input
@@ -87,12 +87,12 @@
       />
       nowrap
     </label>
-  </HStack>
+  </Hstack>
 
   <div class="playground-preview p-4">
     <div class="preview-frame rounded-sm p-3">
       {#if orientation === 'horizontal'}
-        <HStack
+        <Hstack
           gap={resolvedGap}
           {nowrap}
         >
@@ -101,9 +101,9 @@
               {item}
             </div>
           {/each}
-        </HStack>
+        </Hstack>
       {:else}
-        <VStack
+        <Vstack
           gap={resolvedGap}
           {nowrap}
         >
@@ -112,7 +112,7 @@
               {item}
             </div>
           {/each}
-        </VStack>
+        </Vstack>
       {/if}
     </div>
   </div>

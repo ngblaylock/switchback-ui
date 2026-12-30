@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { HStack, IconButton, VStack } from 'switchback-ui';
+  import { Hstack, IconButton, Vstack } from 'switchback-ui';
   import type { DefaultButtonColor } from 'switchback-ui';
 
   const items: Array<{ color: DefaultButtonColor; icon: string; label: string }> = [
@@ -14,10 +14,10 @@
   ];
 </script>
 
-<VStack gap={4}>
+<Vstack gap={4}>
   <div>
     <p class="text-xs fw-semibold text-uppercase fg-muted mb-2">Solid (default)</p>
-    <HStack>
+    <Hstack>
       {#each items as item (item.color)}
         <IconButton
           color={item.color}
@@ -25,12 +25,12 @@
           label={item.label}
         />
       {/each}
-    </HStack>
+    </Hstack>
   </div>
 
   <div>
     <p class="text-xs fw-semibold text-uppercase fg-muted mb-2">Outline</p>
-    <HStack>
+    <Hstack>
       {#each items as item (item.color)}
         <IconButton
           color={item.color}
@@ -39,12 +39,12 @@
           label={item.label}
         />
       {/each}
-    </HStack>
+    </Hstack>
   </div>
 
   <div>
     <p class="text-xs fw-semibold text-uppercase fg-muted mb-2">Ghost</p>
-    <HStack>
+    <Hstack>
       {#each items as item (item.color)}
         <IconButton
           color={item.color}
@@ -53,6 +53,6 @@
           label={item.label}
         />
       {/each}
-    </HStack>
+    </Hstack>
   </div>
-</VStack>
+</Vstack>

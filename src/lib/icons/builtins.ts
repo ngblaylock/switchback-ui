@@ -10,7 +10,7 @@ const path = (d: string): IconData => stroke(`<path d="${d}"/>`);
 
 /**
  * Built-in 24x24 inline SVG fallbacks for Switchback UI's internal component chrome.
- * Used automatically when no Iconify set is configured or as a guaranteed zero-CLS fallback.
+ * Used automatically when no Iconify set is configured or as a guaranteed no-layout-shift fallback.
  *
  * Sourced from Tabler Icons (https://github.com/tabler/tabler-icons)
  * Copyright (c) 2020-2026 Paweł Kuna — MIT License

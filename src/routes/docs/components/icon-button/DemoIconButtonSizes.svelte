@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { Button, HStack, IconButton, VStack } from 'switchback-ui';
+  import { Button, Hstack, IconButton, Vstack } from 'switchback-ui';
 </script>
 
-<VStack gap={3}>
-  <HStack>
+<Vstack gap={3}>
+  <Hstack>
     <Button
       size="sm"
       color="brand"
@@ -28,9 +28,9 @@
       icon="close"
       label="Close small panel"
     />
-  </HStack>
+  </Hstack>
 
-  <HStack>
+  <Hstack>
     <Button
       size="md"
       color="brand"
@@ -55,9 +55,9 @@
       icon="close"
       label="Close medium panel"
     />
-  </HStack>
+  </Hstack>
 
-  <HStack>
+  <Hstack>
     <Button
       size="lg"
       color="brand"
@@ -82,5 +82,5 @@
       icon="close"
       label="Close large panel"
     />
-  </HStack>
-</VStack>
+  </Hstack>
+</Vstack>

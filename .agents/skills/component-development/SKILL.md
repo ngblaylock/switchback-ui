@@ -69,7 +69,7 @@ Every component ships with complete docs on the SvelteKit site:
    - Author as a dedicated `.svelte` component (avoiding `mdsvex` raw `<select>` escaping in `.md`).
    - Format generated `codePreview` strings so **any element or component with 2+ props/attributes wraps to one prop per line**, matching Prettier's `singleAttributePerLine: true`.
 4. **Standalone demos (`Demo<Name>*.svelte`):**
-   - Import components from `'switchback-ui'` and dogfood existing Switchback layout primitives (`HStack`, `VStack`, `Row`, `Col`, `Container`) instead of one-off flex wrapper styles.
+   - Import components from `'switchback-ui'` and dogfood existing Switchback layout primitives (`Hstack`, `Vstack`, `Row`, `Col`, `Container`) instead of one-off flex wrapper styles.
    - Keep markup clean and copy-pasteable (its raw source is rendered verbatim via `Demo.svelte`), and use generic placeholder names/emails (e.g., `Alex Rivera`, `alex@example.com`) — never personal names.
    - **Dev-server glob cache gotcha:** `Demo.svelte` uses `import.meta.glob('/src/routes/docs/components/**/Demo*.svelte', { eager: true })`. When creating new `Demo*.svelte` files inside a newly created directory while `vite dev` is already running, touch `src/routes/docs/Demo.svelte` (or restart `🧰 DEV`) so Vite re-expands the glob and `svelte-check --watch` picks up the new files.
 

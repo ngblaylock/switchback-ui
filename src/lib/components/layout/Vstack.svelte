@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { VStackProps } from '../../types/layout.js';
+  import type { VstackProps } from '../../types/layout.js';
   import { prefixBreakpoint, resolveResponsive } from './utils.js';
 
   let {
@@ -12,7 +12,7 @@
     nowrap = false,
     ref = $bindable(null),
     ...rest
-  }: VStackProps = $props();
+  }: VstackProps = $props();
 
   const gapClasses = $derived(
     resolveResponsive(gap, (val, bp) => prefixBreakpoint(bp, `gap-${val}`))

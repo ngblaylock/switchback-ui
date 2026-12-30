@@ -112,23 +112,23 @@ Enable `autoImport: true` to use any Switchback UI component in `.svelte` templa
 
 ```svelte
 <!-- No <script> import needed when autoImport: true -->
-<SHStack gap={3}>
+<SHstack gap={3}>
   <SButton color="brand">Save</SButton>
   <SIconButton
     icon="close"
     label="Close"
   />
-</SHStack>
+</SHstack>
 ```
 
-- **Tree-shaken imports:** During compilation, the plugin injects grouped named imports (`import { Button as SButton, HStack as SHStack, IconButton as SIconButton } from 'switchback-ui';`) only for components actually used in each file.
+- **Tree-shaken imports:** During compilation, the plugin injects grouped named imports (`import { Button as SButton, Hstack as SHstack, IconButton as SIconButton } from 'switchback-ui';`) only for components actually used in each file.
 - **Custom prefix:** Pass `autoImport: { prefix: 'Sb' }` to use `<SbButton>`, `<SbIconButton>`, etc.
 - **Safe shadowing:** If you manually import or declare an identifier with the same name in `<script>`, the plugin skips injecting a duplicate import.
 - **TypeScript declarations (`dts`):** When `autoImport` or `types` is enabled, the plugin generates `src/switchback.d.ts` automatically (configure the path via `dts: 'src/types/switchback.d.ts'` or disable with `dts: false`). Make sure your `tsconfig.json` includes `src` (the default in SvelteKit) and optionally add `src/switchback.d.ts` to `.gitignore`.
 
 ### Component Default Props (`defaults`)
 
-Set app-wide default props in one place using canonical Switchback component names (`Button`, `IconButton`, `Container`, `HStack`, `Icon`, `Debug`, etc.):
+Set app-wide default props in one place using canonical Switchback component names (`Button`, `IconButton`, `Container`, `Hstack`, `Icon`, `Debug`, etc.):
 
 ```ts
 switchback({
@@ -137,7 +137,7 @@ switchback({
       variant: 'ghost',
       class: 'rounded-pill'
     },
-    HStack: {
+    Hstack: {
       gap: 3
     }
   }
@@ -209,7 +209,7 @@ When omitted, `getLocale()` falls back through `document.documentElement.lang` �
 
 ### Build-Time Icons (`icons`) & Dev Tools (`devTools`)
 
-- **Zero-CLS Iconify preloading (`icons`):** Active by default with `defaultSet: 'tabler'`—strictly tree-shaken to only the icons you reference (zero bloat if unused, and built-in chrome slots fall back cleanly to Switchback's 29 bundled Tabler glyphs without requiring `@iconify-json/tabler`). Configure another set (`'lucide'`, `'mdi'`, `'bx'`, etc.), `include`, `slots`, `custom`, or disable with `icons: false`. See [Icon](/docs/components/icon).
+- **Iconify preloading with no layout shift (`icons`):** Active by default with `defaultSet: 'tabler'`—strictly tree-shaken to only the icons you reference (zero bloat if unused, and built-in chrome slots fall back cleanly to Switchback's 29 bundled Tabler glyphs without requiring `@iconify-json/tabler`). Configure another set (`'lucide'`, `'mdi'`, `'bx'`, etc.), `include`, `slots`, `custom`, or disable with `icons: false`. See [Icon](/docs/components/icon).
 - **Dev Tools (`devTools`):** When optional peer `shiki` is installed, automatically wires fine-grained dual light/dark JSON syntax highlighting for [`<Debug>`](/docs/components/debug) (`lightShikiTheme` defaults to `'github-light'`, `darkShikiTheme` defaults to `'material-theme'`).
 
 ### Vite Plugin Options Reference

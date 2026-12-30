@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, Debug, HStack } from 'switchback-ui';
+  import { Button, Debug, Hstack } from 'switchback-ui';
 
   let formState = $state({
     email: 'alex@example.com',
@@ -9,7 +9,7 @@
   });
 </script>
 
-<HStack
+<Hstack
   gap={2}
   class="mb-3"
 >
@@ -27,7 +27,7 @@
   >
     Toggle subscribed
   </Button>
-</HStack>
+</Hstack>
 
 <Debug
   data={formState}

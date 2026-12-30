@@ -566,7 +566,7 @@ $_default-grid: (
 $grid: () !default;
 $resolved-grid: fn.resolve-map($_default-grid, $grid);
 
-/// Stack layout defaults (`HStack` & `VStack`).
+/// Stack layout defaults (`Hstack` & `Vstack`).
 $_default-stacks: (
   'gap': fn.css-var($prefix, 'spacer-2')
 );

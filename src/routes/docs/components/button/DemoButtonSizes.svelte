@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { Button, HStack, VStack } from 'switchback-ui';
+  import { Button, Hstack, Vstack } from 'switchback-ui';
 </script>
 
-<VStack gap={3}>
-  <HStack>
+<Vstack gap={3}>
+  <Hstack>
     <input
       type="text"
       class="demo-input demo-input-sm"
@@ -22,9 +22,9 @@
     >
       Cancel
     </Button>
-  </HStack>
+  </Hstack>
 
-  <HStack>
+  <Hstack>
     <input
       type="text"
       class="demo-input demo-input-md"
@@ -43,9 +43,9 @@
     >
       Cancel
     </Button>
-  </HStack>
+  </Hstack>
 
-  <HStack>
+  <Hstack>
     <input
       type="text"
       class="demo-input demo-input-lg"
@@ -64,8 +64,8 @@
     >
       Cancel
     </Button>
-  </HStack>
-</VStack>
+  </Hstack>
+</Vstack>
 
 <style>
   .demo-input {

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Col, HStack, Row, VStack } from 'switchback-ui';
+  import { Col, Hstack, Row, Vstack } from 'switchback-ui';
   import type {
     ColOffsetValue,
     ColOrderValue,
@@ -94,11 +94,11 @@
 </script>
 
 <div class="playground-card rounded-md mb-5">
-  <HStack
+  <Hstack
     gap={4}
     class="playground-controls p-3"
   >
-    <VStack gap={1}>
+    <Vstack gap={1}>
       <label
         for="rc-cols"
         class="text-sm fw-semibold"
@@ -118,9 +118,9 @@
         <option value="4">4</option>
         <option value="6">6</option>
       </select>
-    </VStack>
+    </Vstack>
 
-    <VStack gap={1}>
+    <Vstack gap={1}>
       <label
         for="rc-gap-x"
         class="text-sm fw-semibold"
@@ -141,9 +141,9 @@
         <option value="5">5 (24px)</option>
         <option value="6">6 (32px)</option>
       </select>
-    </VStack>
+    </Vstack>
 
-    <VStack gap={1}>
+    <Vstack gap={1}>
       <label
         for="rc-gap-y"
         class="text-sm fw-semibold"
@@ -164,9 +164,9 @@
         <option value="5">5 (24px)</option>
         <option value="6">6 (32px)</option>
       </select>
-    </VStack>
+    </Vstack>
 
-    <VStack gap={1}>
+    <Vstack gap={1}>
       <label
         for="rc-span"
         class="text-sm fw-semibold"
@@ -186,9 +186,9 @@
         <option value="8">8 (67%)</option>
         <option value="12">12 (100%)</option>
       </select>
-    </VStack>
+    </Vstack>
 
-    <VStack gap={1}>
+    <Vstack gap={1}>
       <label
         for="rc-offset"
         class="text-sm fw-semibold"
@@ -206,9 +206,9 @@
         <option value="3">3</option>
         <option value="4">4</option>
       </select>
-    </VStack>
+    </Vstack>
 
-    <VStack gap={1}>
+    <Vstack gap={1}>
       <label
         for="rc-order"
         class="text-sm fw-semibold"
@@ -227,8 +227,8 @@
         <option value="1">1</option>
         <option value="2">2</option>
       </select>
-    </VStack>
-  </HStack>
+    </Vstack>
+  </Hstack>
 
   <div class="playground-preview p-4">
     <Row

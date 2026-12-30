@@ -11,10 +11,10 @@ status: Ready
 
 # Stacks
 
-Lightweight vertical (`VStack`) and horizontal (`HStack`) flex layout primitives. Both default to a **2-spacer gap** (`--s-stack-gap: var(--s-spacer-2)`, `8px`) and **wrap automatically** so overflowing buttons, chips, or toolbars flow gracefully onto new lines without horizontal overflow. Pass `nowrap` to keep items on a single line, or `gap` / `gapX` / `gapY` to adjust spacing across breakpoints.
+Lightweight vertical (`Vstack`) and horizontal (`Hstack`) flex layout primitives. Both default to a **2-spacer gap** (`--s-stack-gap: var(--s-spacer-2)`, `8px`) and **wrap automatically** so overflowing buttons, chips, or toolbars flow gracefully onto new lines without horizontal overflow. Pass `nowrap` to keep items on a single line, or `gap` / `gapX` / `gapY` to adjust spacing across breakpoints.
 
 ```ts
-import { HStack, VStack } from 'switchback-ui';
+import { Hstack, Vstack } from 'switchback-ui';
 ```
 
 ## Interactive Playground
@@ -23,15 +23,15 @@ import { HStack, VStack } from 'switchback-ui';
 
 ## Examples & Code
 
-### Vertical Stacks (`VStack`)
+### Vertical Stacks (`Vstack`)
 
-`VStack` stacks children vertically with `flex-direction: column` and a 2-spacer default gap. Override spacing with `gap` using any spacer step (`0`–`8`).
+`Vstack` stacks children vertically with `flex-direction: column` and a 2-spacer default gap. Override spacing with `gap` using any spacer step (`0`–`8`).
 
 <Demo component="DemoStackVertical" />
 
-### Horizontal Stacks (`HStack`)
+### Horizontal Stacks (`Hstack`)
 
-`HStack` arranges items horizontally with `align-items: center`, making it ideal for button groups, action bars, inline metadata, and `.vr` vertical rules.
+`Hstack` arranges items horizontally with `align-items: center`, making it ideal for button groups, action bars, inline metadata, and `.vr` vertical rules.
 
 <Demo component="DemoStackHorizontal" />
 
@@ -43,15 +43,15 @@ Stacks wrap automatically by default (`flex-wrap: wrap`). Add `nowrap` to preven
 
 ### Responsive Gaps & Composition
 
-Combine `VStack`, `HStack`, responsive `gap` / `gapX` / `gapY` maps, and semantic `as` tags to assemble structured UI layouts without custom flex CSS.
+Combine `Vstack`, `Hstack`, responsive `gap` / `gapX` / `gapY` maps, and semantic `as` tags to assemble structured UI layouts without custom flex CSS.
 
 <Demo component="DemoStackNested" />
 
 ## API Reference
 
-### `HStack` & `VStack` Props
+### `Hstack` & `Vstack` Props
 
-Both components accept the same props (`HStackProps` / `VStackProps`).
+Both components accept the same props (`HstackProps` / `VstackProps`).
 
 | Prop       | Type                               | Default     | Description                                                                                              |
 | :--------- | :--------------------------------- | :---------- | :------------------------------------------------------------------------------------------------------- |

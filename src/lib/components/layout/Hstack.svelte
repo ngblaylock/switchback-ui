@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { HStackProps } from '../../types/layout.js';
+  import type { HstackProps } from '../../types/layout.js';
   import { prefixBreakpoint, resolveResponsive } from './utils.js';
 
   let {
@@ -12,7 +12,7 @@
     nowrap = false,
     ref = $bindable(null),
     ...rest
-  }: HStackProps = $props();
+  }: HstackProps = $props();
 
   const gapClasses = $derived(
     resolveResponsive(gap, (val, bp) => prefixBreakpoint(bp, `gap-${val}`))

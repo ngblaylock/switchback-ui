@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, HStack, Icon, VStack } from 'switchback-ui';
+  import { Button, Hstack, Icon, Vstack } from 'switchback-ui';
   import type { ButtonSize, ButtonVariant, DefaultButtonColor } from 'switchback-ui';
   import CodeBlock from '../../CodeBlock.svelte';
 
@@ -57,11 +57,11 @@
 </script>
 
 <div class="playground-card rounded-md mb-5">
-  <HStack
+  <Hstack
     gap={4}
     class="playground-controls p-3"
   >
-    <VStack gap={1}>
+    <Vstack gap={1}>
       <label
         for="btn-color"
         class="text-sm fw-semibold"
@@ -77,9 +77,9 @@
           <option value={item}>{item === 'surface' ? '"surface" (default)' : `"${item}"`}</option>
         {/each}
       </select>
-    </VStack>
+    </Vstack>
 
-    <VStack gap={1}>
+    <Vstack gap={1}>
       <label
         for="btn-variant"
         class="text-sm fw-semibold"
@@ -95,9 +95,9 @@
           <option value={item}>{item === 'solid' ? '"solid" (default)' : `"${item}"`}</option>
         {/each}
       </select>
-    </VStack>
+    </Vstack>
 
-    <VStack gap={1}>
+    <Vstack gap={1}>
       <label
         for="btn-size"
         class="text-sm fw-semibold"
@@ -115,9 +115,9 @@
           </option>
         {/each}
       </select>
-    </VStack>
+    </Vstack>
 
-    <VStack gap={1}>
+    <Vstack gap={1}>
       <label
         for="btn-icons"
         class="text-sm fw-semibold"
@@ -134,9 +134,9 @@
         <option value="end">trailing icon</option>
         <option value="both">leading + trailing</option>
       </select>
-    </VStack>
+    </Vstack>
 
-    <HStack
+    <Hstack
       gap={3}
       class="py-1"
     >
@@ -161,11 +161,11 @@
         />
         <span>.rounded-pill</span>
       </label>
-    </HStack>
-  </HStack>
+    </Hstack>
+  </Hstack>
 
   <div class="playground-preview p-4">
-    <HStack class="preview-stage">
+    <Hstack class="preview-stage">
       <Button
         {color}
         {variant}
@@ -194,7 +194,7 @@
           Save changes
         {/if}
       </Button>
-    </HStack>
+    </Hstack>
   </div>
 
   <CodeBlock

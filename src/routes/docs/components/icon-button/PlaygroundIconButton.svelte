@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { HStack, IconButton, VStack } from 'switchback-ui';
+  import { Hstack, IconButton, Vstack } from 'switchback-ui';
   import type { ButtonSize, ButtonVariant, DefaultButtonColor } from 'switchback-ui';
   import CodeBlock from '../../CodeBlock.svelte';
 
@@ -51,11 +51,11 @@
 </script>
 
 <div class="playground-card rounded-md mb-5">
-  <HStack
+  <Hstack
     gap={4}
     class="playground-controls p-3"
   >
-    <VStack gap={1}>
+    <Vstack gap={1}>
       <label
         for="icon-btn-icon"
         class="text-sm fw-semibold"
@@ -71,9 +71,9 @@
           <option value={i}>"{choice.icon}"</option>
         {/each}
       </select>
-    </VStack>
+    </Vstack>
 
-    <VStack gap={1}>
+    <Vstack gap={1}>
       <label
         for="icon-btn-color"
         class="text-sm fw-semibold"
@@ -89,9 +89,9 @@
           <option value={item}>{item === 'surface' ? '"surface" (default)' : `"${item}"`}</option>
         {/each}
       </select>
-    </VStack>
+    </Vstack>
 
-    <VStack gap={1}>
+    <Vstack gap={1}>
       <label
         for="icon-btn-variant"
         class="text-sm fw-semibold"
@@ -107,9 +107,9 @@
           <option value={item}>{item === 'solid' ? '"solid" (default)' : `"${item}"`}</option>
         {/each}
       </select>
-    </VStack>
+    </Vstack>
 
-    <VStack gap={1}>
+    <Vstack gap={1}>
       <label
         for="icon-btn-size"
         class="text-sm fw-semibold"
@@ -127,9 +127,9 @@
           </option>
         {/each}
       </select>
-    </VStack>
+    </Vstack>
 
-    <HStack
+    <Hstack
       gap={3}
       class="py-1"
     >
@@ -154,11 +154,11 @@
         />
         <span>.rounded-pill</span>
       </label>
-    </HStack>
-  </HStack>
+    </Hstack>
+  </Hstack>
 
   <div class="playground-preview p-4">
-    <HStack
+    <Hstack
       gap={3}
       class="preview-stage"
     >
@@ -175,7 +175,7 @@
       <span class="text-sm fg-muted">
         <code>aria-label="{selectedIcon.label}"</code>
       </span>
-    </HStack>
+    </Hstack>
   </div>
 
   <CodeBlock

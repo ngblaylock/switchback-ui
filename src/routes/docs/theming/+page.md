@@ -5,7 +5,7 @@ status: In Progress
 ---
 
 <script lang="ts">
-	import { HStack, VStack } from 'switchback-ui';
+	import { Hstack, Vstack } from 'switchback-ui';
 
 	const semanticRoles = [
 		{ role: 'brand', hex: '#42395f', contrast: '10.59:1' },
@@ -47,7 +47,7 @@ status: In Progress
 
 All six core roles pass **WCAG AA (≥ 4.5:1)** against `#ffffff` out of the box. Each role emits its base token (`--s-<role>`), an automatically calculated contrasting foreground (`--s-<role>-on`), a fixed 9-step shade ramp (`--s-<role>-100` through `--s-<role>-900`, anchored at `600`), and three theme-adaptive tokens (`--s-<role>-subtle`, `--s-<role>-border`, and `--s-<role>-text`, shifting from `700` in light mode to `300` in dark mode).
 
-<VStack class="mb-3">
+<Vstack class="mb-3">
 	{#each semanticRoles as item}
 		<div class="color-scale-row">
 			<div
@@ -71,7 +71,7 @@ All six core roles pass **WCAG AA (≥ 4.5:1)** against `#ffffff` out of the box
 			</div>
 		</div>
 	{/each}
-</VStack>
+</Vstack>
 
 <div class="subtle-strip mb-5" aria-label="Semantic subtle fill, border, and adaptive text tokens">
 	{#each semanticRoles as item}
@@ -90,7 +90,7 @@ All six core roles pass **WCAG AA (≥ 4.5:1)** against `#ffffff` out of the box
 
 The surface scale flips cleanly between light and dark modes: `surface` is always the canvas background and `surface-900` is always primary foreground text. Toggle **Light / Dark / System** in the top bar to watch the entire scale invert live.
 
-<VStack class="mb-5">
+<Vstack class="mb-5">
 	<div class="color-scale-row">
 		<div
 			class="color-tile rounded-sm px-3 py-2"
@@ -112,7 +112,7 @@ The surface scale flips cleanly between light and dark modes: `surface` is alway
 			{/each}
 		</div>
 	</div>
-</VStack>
+</Vstack>
 
 By default, the surface scale is generated in **OKLCH** using the hue of `brand`, keeping perceptual lightness—and WCAG contrast—consistent across any hue:
 
@@ -124,7 +124,7 @@ By default, the surface scale is generated in **OKLCH** using the hue of `brand`
 
 Thirteen non-semantic hues (`--s-palette-*`, auto-computed `--s-palette-*-on`, and dynamic `100`–`900` shade ramps) are available for charts, categories, and tags without overloading semantic roles like `brand` or `danger`.
 
-<VStack class="mb-5">
+<Vstack class="mb-5">
 	{#each extendedPalette as item}
 		<div class="color-scale-row">
 			<div
@@ -148,7 +148,7 @@ Thirteen non-semantic hues (`--s-palette-*`, auto-computed `--s-palette-*-on`, a
 			</div>
 		</div>
 	{/each}
-</VStack>
+</Vstack>
 
 ## Scoped & Custom Themes (`[data-theme]`)
 
@@ -188,14 +188,14 @@ Themes are never locked to only `light`, `dark`, and `system`. Any element can s
 
 Color utilities follow the `bg-*` / `fg-*` / `fg-contrast-*` split (keeping `text-*` strictly for typography). Semantic `.fg-*` classes consume the theme-adaptive `--s-<role>-text` token (`700` in light mode, `300` in dark mode) so colored text and `.bg-*-subtle` pairs stay WCAG AA readable across themes:
 
-<HStack class="mb-5">
+<Hstack class="mb-5">
 	<span class="bg-brand fg-contrast-brand px-3 py-1 rounded-sm text-sm">.bg-brand .fg-contrast-brand</span>
 	<span class="bg-accent fg-contrast-accent px-3 py-1 rounded-sm text-sm">.bg-accent .fg-contrast-accent</span>
 	<span class="bg-success-subtle fg-success px-3 py-1 rounded-sm text-sm">.bg-success-subtle .fg-success</span>
 	<span class="bg-warning-subtle fg-warning px-3 py-1 rounded-sm text-sm">.bg-warning-subtle .fg-warning</span>
 	<span class="bg-danger-subtle fg-danger px-3 py-1 rounded-sm text-sm">.bg-danger-subtle .fg-danger</span>
 	<span class="bg-surface-100 fg-surface-900 px-3 py-1 rounded-sm text-sm">.bg-surface-100 .fg-surface-900</span>
-</HStack>
+</Hstack>
 
 ## Customizing Colors
 

@@ -77,7 +77,7 @@ export interface SwitchbackTypesOptions {
 export interface SwitchbackAutoImportOptions {
   /**
    * Prefix prepended to Switchback component names in Svelte templates
-   * (e.g. `'S'` → `<SButton>`, `<SIconButton>`, `<SHStack>`, `<SDebug>`).
+   * (e.g. `'S'` → `<SButton>`, `<SIconButton>`, `<SHstack>`, `<SDebug>`).
    * @default 'S'
    */
   prefix?: string;

@@ -114,5 +114,5 @@ interface BaseStackProps extends BaseLayoutProps {
   nowrap?: boolean;
 }
 
-export interface HStackProps extends BaseStackProps {}
-export interface VStackProps extends BaseStackProps {}
+export interface HstackProps extends BaseStackProps {}
+export interface VstackProps extends BaseStackProps {}

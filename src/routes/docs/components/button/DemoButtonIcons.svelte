@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { Button, HStack, Icon } from 'switchback-ui';
+  import { Button, Hstack, Icon } from 'switchback-ui';
 </script>
 
-<HStack>
+<Hstack>
   <Button color="brand">Text only</Button>
 
   <Button color="brand">
@@ -32,4 +32,4 @@
       rtlFlip
     />
   </Button>
-</HStack>
+</Hstack>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { HStack, VStack } from 'switchback-ui';
+  import { Hstack, Vstack } from 'switchback-ui';
 
   const tags = [
     'Accessibility',
@@ -12,27 +12,27 @@
   ];
 </script>
 
-<VStack gap={4}>
+<Vstack gap={4}>
   <div class="wrap-box rounded-sm p-3">
     <p class="text-sm fw-semibold mb-2">Default (wraps automatically)</p>
-    <HStack>
+    <Hstack>
       {#each tags as tag}
         <span class="tag bg-brand-subtle fg-brand rounded-pill px-3 py-1 text-sm">{tag}</span>
       {/each}
-    </HStack>
+    </Hstack>
   </div>
 
   <div class="wrap-box rounded-sm p-3">
     <p class="text-sm fw-semibold mb-2">With <code>nowrap</code> (single line)</p>
     <div class="scroll-x">
-      <HStack nowrap>
+      <Hstack nowrap>
         {#each tags as tag}
           <span class="tag bg-info-subtle fg-info rounded-pill px-3 py-1 text-sm">{tag}</span>
         {/each}
-      </HStack>
+      </Hstack>
     </div>
   </div>
-</VStack>
+</Vstack>
 
 <style>
   .wrap-box {

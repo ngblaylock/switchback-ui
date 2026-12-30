@@ -32,7 +32,7 @@ export { isAlreadyDeclaredOrImported, transformSvelteCode } from './transform.js
 
 export interface SwitchbackViteOptions {
   /**
-   * Opt-in `S*` component auto-importing (`<SButton>`, `<SIconButton>`, `<SHStack>`, `<SDebug>`, etc.).
+   * Opt-in `S*` component auto-importing (`<SButton>`, `<SIconButton>`, `<SHstack>`, `<SDebug>`, etc.).
    * Pass `true` for the default `'S'` prefix, or an options object to customize prefix or subpaths.
    * @default false
    */
