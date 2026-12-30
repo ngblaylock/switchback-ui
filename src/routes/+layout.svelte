@@ -1,10 +1,27 @@
 <script lang="ts">
   import { asset } from '$app/paths';
   import { page } from '$app/state';
+  import { Button, DevMqHelper, DevToolbar, Icon } from 'switchback-ui';
   import '#lib/scss/index.scss';
   import type { LayoutProps } from './$types';
   import BrandLogo from './BrandLogo.svelte';
   import './styles/outline.css';
+
+  const devLinks = [
+    { href: 'https://svelte.dev/docs', icon: 'brand-svelte', label: 'Svelte' },
+    { href: 'https://getbootstrap.com/docs/', icon: 'brand-bootstrap', label: 'Bootstrap' },
+    { href: 'https://tabler.io/icons', icon: 'brand-tabler', label: 'Tabler Icons' },
+    {
+      href: 'https://github.com/users/ngblaylock/projects/21',
+      icon: 'layout-kanban',
+      label: 'GitHub Project'
+    },
+    {
+      href: 'https://github.com/ngblaylock/switchback-ui',
+      icon: 'brand-github',
+      label: 'GitHub Repo'
+    }
+  ] as const;
 
   type ThemeMode = 'light' | 'dark' | 'system';
 
@@ -102,6 +119,22 @@
 >
   Skip to content
 </a>
+
+<DevToolbar>
+  {#each devLinks as link}
+    <Button
+      href={link.href}
+      size="sm"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <Icon name={link.icon} />
+      {link.label}
+    </Button>
+  {/each}
+</DevToolbar>
+
+<DevMqHelper position="bottom-end" />
 
 <header class="site-header">
   <div class="site-header-inner">
