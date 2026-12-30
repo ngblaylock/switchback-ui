@@ -169,21 +169,23 @@ export const componentGroups: ComponentGroup[] = [
         group: 'Developer Tools',
         subpath: 'switchback-ui/dev',
         summary:
-          'JSON state inspector rendering clean plain monospace text by default, progressively enhancing with syntax highlighting when optional peer shiki is installed.'
+          'Dev-only JSON state inspector rendering plain monospace text by default and progressively enhancing with optional peer shiki when installed (hidden outside dev unless alwaysShow is set).'
       },
       {
         name: 'DevMqHelper',
         slug: 'dev-mq-helper',
         group: 'Developer Tools',
         subpath: 'switchback-ui/dev',
-        summary: 'Floating active breakpoint indicator for responsive QA.'
+        summary:
+          'Dev-only active breakpoint pill synced to Switchback Sass breakpoints (hidden outside dev unless alwaysShow is set).'
       },
       {
         name: 'DevNote',
         slug: 'dev-note',
         group: 'Developer Tools',
         subpath: 'switchback-ui/dev',
-        summary: 'Inline dev-only callout notes.'
+        summary:
+          'Inline dev-only callout card with customizable title and icon (hidden outside dev unless alwaysShow is set).'
       },
       {
         name: 'DevToolbar',
@@ -191,7 +193,7 @@ export const componentGroups: ComponentGroup[] = [
         group: 'Developer Tools',
         subpath: 'switchback-ui/dev',
         summary:
-          'Dev-only bar defaulting to import.meta.env.DEV coordinating --dev-toolbar-offset with sticky nav shells.'
+          'Dev-only collapsible sticky bar coordinating --s-dev-toolbar-offset with custom child actions (hidden outside dev unless alwaysShow is set).'
       }
     ]
   },

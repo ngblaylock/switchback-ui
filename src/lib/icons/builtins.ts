@@ -3,57 +3,65 @@ import type { IconData, IconSlotName } from '../types/icon.js';
 const stroke = (inner: string): IconData => ({
   width: 24,
   height: 24,
-  body: `<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${inner}</g>`
+  body: `<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">${inner}</g>`
 });
 
+const path = (d: string): IconData => stroke(`<path d="${d}"/>`);
+
 /**
- * Minimal, zero-dependency 24x24 inline SVG fallbacks authored for Switchback UI's
- * internal component chrome. Used automatically when no Iconify set is configured
- * or as a guaranteed zero-CLS fallback.
+ * Built-in 24x24 inline SVG fallbacks for Switchback UI's internal component chrome.
+ * Used automatically when no Iconify set is configured or as a guaranteed zero-CLS fallback.
+ *
+ * Sourced from Tabler Icons (https://github.com/tabler/tabler-icons)
+ * Copyright (c) 2020-2026 Paweł Kuna — MIT License
  */
 export const BUILTIN_ICONS: Record<IconSlotName, IconData> = {
-  'arrow-down': stroke('<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>'),
-  'arrow-left': stroke('<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>'),
-  'arrow-right': stroke('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>'),
-  'arrow-up': stroke('<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>'),
-  calendar: stroke(
-    '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>'
+  'arrow-down': path('M12 5v14m6-6l-6 6m-6-6l6 6'),
+  'arrow-left': path('M5 12h14M5 12l6 6m-6-6l6-6'),
+  'arrow-right': path('M5 12h14m-6 6l6-6m-6-6l6 6'),
+  'arrow-up': path('M12 5v14m6-8l-6-6m-6 6l6-6'),
+  bug: path(
+    'M9 9V8a3 3 0 0 1 6 0v1M8 9h8a6 6 0 0 1 1 3v3a5 5 0 0 1-10 0v-3a6 6 0 0 1 1-3m-5 4h4m10 0h4m-9 7v-6m-8 5l3.35-2M20 19l-3.35-2M4 7l3.75 2.4M20 7l-3.75 2.4'
   ),
-  check: stroke('<path d="M20 6 9 17l-5-5"/>'),
-  'chevron-down': stroke('<path d="m6 9 6 6 6-6"/>'),
-  'chevron-left': stroke('<path d="m15 18-6-6 6-6"/>'),
-  'chevron-right': stroke('<path d="m9 18 6-6-6-6"/>'),
-  'chevron-up': stroke('<path d="m18 15-6-6-6 6"/>'),
-  clock: stroke('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
-  close: stroke('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'),
+  calendar: path(
+    'M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm12-4v4M8 3v4m-4 4h16'
+  ),
+  check: path('m5 12l5 5L20 7'),
+  'chevron-down': path('m6 9l6 6l6-6'),
+  'chevron-left': path('m15 6l-6 6l6 6'),
+  'chevron-right': path('m9 6l6 6l-6 6'),
+  'chevron-up': path('m6 15l6-6l6 6'),
+  clock: stroke('<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0"/><path d="M12 7v5l3 3"/>'),
+  close: path('M18 6L6 18M6 6l12 12'),
   copy: stroke(
-    '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'
+    '<path d="M7 9.667A2.667 2.667 0 0 1 9.667 7h8.666A2.667 2.667 0 0 1 21 9.667v8.666A2.667 2.667 0 0 1 18.333 21H9.667A2.667 2.667 0 0 1 7 18.333z"/><path d="M4.012 16.737A2 2 0 0 1 3 15V5c0-1.1.9-2 2-2h10c.75 0 1.158.385 1.5 1"/>'
   ),
-  danger: stroke('<circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/>'),
-  'external-link': stroke(
-    '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
+  danger: path('M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0m9-4v4m0 4h.01'),
+  'external-link': path(
+    'M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6m-7 1l9-9m-5 0h5v5'
   ),
   eye: stroke(
-    '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>'
+    '<path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0"/><path d="M21 12q-3.6 6-9 6t-9-6q3.6-6 9-6t9 6"/>'
   ),
   'eye-off': stroke(
-    '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="M2 2 22 22"/>'
+    '<path d="M10.585 10.587a2 2 0 0 0 2.829 2.828"/><path d="M16.681 16.673A8.7 8.7 0 0 1 12 18q-5.4 0-9-6q1.908-3.18 4.32-4.674m2.86-1.146A9 9 0 0 1 12 6q5.4 0 9 6q-1 1.665-2.138 2.87M3 3l18 18"/>'
   ),
-  info: stroke('<circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'),
-  menu: stroke('<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>'),
-  minus: stroke('<path d="M5 12h14"/>'),
-  moon: stroke('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'),
-  plus: stroke('<path d="M12 5v14"/><path d="M5 12h14"/>'),
-  search: stroke('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/>'),
-  success: stroke('<circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/>'),
-  sun: stroke(
-    '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
+  info: stroke('<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0m9-3h.01"/><path d="M11 12h1v4h1"/>'),
+  menu: path('M4 6h16M4 12h16M4 18h16'),
+  minus: path('M5 12h14'),
+  moon: path('M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z'),
+  plus: path('M12 5v14m-7-7h14'),
+  search: path('M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0m18 11l-6-6'),
+  success: stroke('<path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/><path d="m9 12l2 2l4-4"/>'),
+  sun: path(
+    'M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0m-5 0h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7l-.7.7m0 11.4l.7.7m-12.1-.7l-.7.7'
   ),
-  upload: stroke(
-    '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>'
+  tools: stroke(
+    '<path d="M3 21h4L20 8a1.5 1.5 0 0 0-4-4L3 17zM14.5 5.5l4 4"/><path d="M12 8L7 3L3 7l5 5M7 8L5.5 9.5M16 12l5 5l-4 4l-5-5m4 1l-1.5 1.5"/>'
   ),
-  warning: stroke(
-    '<path d="m10.29 3.86-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.71-3.14l-8-14a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>'
+  upload: path('M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5l5 5m-5-5v12'),
+  warning: path(
+    'M12 9v4m-1.637-9.409L2.257 17.125a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636-2.87L13.637 3.59a1.914 1.914 0 0 0-3.274 0M12 16h.01'
   )
 };
 

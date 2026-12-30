@@ -11,7 +11,7 @@
   </h3>
 
   <p class="mb-0">
-    Icons default to <code>1em</code> with optical baseline alignment, so
+    Icons default to <code>1.25em</code> with optical baseline alignment, so
     <Icon
       name="sparkles"
       class="fg-accent"

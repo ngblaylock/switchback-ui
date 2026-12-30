@@ -159,7 +159,26 @@ $_shade-stops: (
 
 @mixin _emit-theme-tokens($theme-config, $mode: null) {
   @if map.has-key($theme-config, 'color-scheme') {
-    color-scheme: map.get($theme-config, 'color-scheme');
+    $scheme: map.get($theme-config, 'color-scheme');
+    color-scheme: $scheme;
+
+    $tokens-map: map.get($theme-config, 'tokens');
+    $has-explicit-code-color: $tokens-map != null and map.has-key($tokens-map, 'code-color');
+    @if not $has-explicit-code-color {
+      @if $scheme == dark {
+        #{fn.var-name(cfg.$prefix, 'code-color')}: #{fn.css-var(
+            cfg.$prefix,
+            'palette-pink-300',
+            #dd95a5
+          )};
+      } @else if $scheme == light {
+        #{fn.var-name(cfg.$prefix, 'code-color')}: #{fn.css-var(
+            cfg.$prefix,
+            'palette-pink-600',
+            #a60c4c
+          )};
+      }
+    }
   }
 
   @if map.has-key($theme-config, 'surface') {
@@ -174,6 +193,12 @@ $_shade-stops: (
     map.get($theme-config, 'semantic-text-step') != null
   {
     @include _emit-semantic-text-tokens(map.get($theme-config, 'semantic-text-step'));
+  }
+
+  @if cfg.$code-block-theme == 'auto' {
+    #{fn.var-name(cfg.$prefix, 'code-block-bg')}: #{fn.css-var(cfg.$prefix, 'bg-subtle')};
+    #{fn.var-name(cfg.$prefix, 'code-block-color')}: #{fn.css-var(cfg.$prefix, 'text')};
+    #{fn.var-name(cfg.$prefix, 'code-block-border')}: #{fn.css-var(cfg.$prefix, 'border-color')};
   }
 
   @if map.has-key($theme-config, 'tokens') {
@@ -220,11 +245,14 @@ $_shade-stops: (
     #{fn.var-name(cfg.$prefix, 'surface-hue')}: #{cfg.$resolved-surface-hue};
     #{fn.var-name(cfg.$prefix, 'surface-tint')}: #{cfg.$resolved-surface-tint};
 
-    // Always-dark code block tokens (light text on dark surface across light & dark modes)
-    $dark-surface-fallback: map.get(cfg.$resolved-surface-fallback, 'dark');
-    #{fn.var-name(cfg.$prefix, 'code-block-bg')}: #{map.get($dark-surface-fallback, 100)};
-    #{fn.var-name(cfg.$prefix, 'code-block-color')}: #{map.get($dark-surface-fallback, 900)};
-    #{fn.var-name(cfg.$prefix, 'code-block-border')}: #{map.get($dark-surface-fallback, 300)};
+    // Fixed code block tokens when `$code-block-theme` is locked to `'dark'` or `'light'`
+    // (when `'auto'`, they are emitted per theme in `_emit-theme-tokens`)
+    @if cfg.$code-block-theme == 'dark' or cfg.$code-block-theme == 'light' {
+      $code-surface-fallback: map.get(cfg.$resolved-surface-fallback, cfg.$code-block-theme);
+      #{fn.var-name(cfg.$prefix, 'code-block-bg')}: #{map.get($code-surface-fallback, 100)};
+      #{fn.var-name(cfg.$prefix, 'code-block-color')}: #{map.get($code-surface-fallback, 900)};
+      #{fn.var-name(cfg.$prefix, 'code-block-border')}: #{map.get($code-surface-fallback, 300)};
+    }
 
     // 4. Spacers, radii, typography, borders, focus, motion, z-index, controls, grid
     @include mx.emit-vars(cfg.$resolved-spacers, 'spacer');
@@ -237,6 +265,9 @@ $_shade-stops: (
     @include mx.emit-vars(cfg.$resolved-controls);
     @include mx.emit-vars(cfg.$resolved-icons, 'icon');
     @include mx.emit-vars(cfg.$resolved-buttons, 'button');
+    @if cfg.$enable-dev {
+      @include mx.emit-vars(cfg.$resolved-dev, 'dev');
+    }
     @include mx.emit-vars(cfg.$resolved-stacks, 'stack');
 
     #{fn.var-name(cfg.$prefix, 'grid-columns')}: #{map.get(cfg.$resolved-grid, 'columns')};
@@ -253,6 +284,12 @@ $_shade-stops: (
 
     @if map.has-key(cfg.$resolved-grid, 'containers') {
       @include mx.emit-vars(map.get(cfg.$resolved-grid, 'containers'), 'container');
+    }
+
+    // 4b. Compiled breakpoint manifest for Sass -> CSS -> JS bridging
+    #{fn.var-name(cfg.$prefix, 'breakpoints')}: #{fn.map-keys-list(cfg.$resolved-breakpoints)};
+    @each $name, $width in cfg.$resolved-breakpoints {
+      #{fn.var-name(cfg.$prefix, 'breakpoint-#{$name}')}: #{fn.calc-length($width)};
     }
   }
 
@@ -282,11 +319,13 @@ $_shade-stops: (
 
   // 7. Progressive upgrade: live OKLCH surfaces when supported (Safari 15.4+, Chrome 111+, Firefox 113+)
   @supports (color: oklch(50% calc(0.02 * 1) 290)) {
-    :root {
-      $dark-surface-modern: map.get(cfg.$resolved-surface, 'dark');
-      #{fn.var-name(cfg.$prefix, 'code-block-bg')}: #{map.get($dark-surface-modern, 100)};
-      #{fn.var-name(cfg.$prefix, 'code-block-color')}: #{map.get($dark-surface-modern, 900)};
-      #{fn.var-name(cfg.$prefix, 'code-block-border')}: #{map.get($dark-surface-modern, 300)};
+    @if cfg.$code-block-theme == 'dark' or cfg.$code-block-theme == 'light' {
+      :root {
+        $code-surface-modern: map.get(cfg.$resolved-surface, cfg.$code-block-theme);
+        #{fn.var-name(cfg.$prefix, 'code-block-bg')}: #{map.get($code-surface-modern, 100)};
+        #{fn.var-name(cfg.$prefix, 'code-block-color')}: #{map.get($code-surface-modern, 900)};
+        #{fn.var-name(cfg.$prefix, 'code-block-border')}: #{map.get($code-surface-modern, 300)};
+      }
     }
 
     @if map.has-key(cfg.$resolved-themes, 'light') {

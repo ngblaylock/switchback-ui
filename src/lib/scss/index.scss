@@ -25,6 +25,7 @@
 @use 'stacks';
 @use 'icon';
 @use 'button';
+@use 'dev';
 
 // Utilities (highest cascade layer — overrides components without !important)
 @use 'utilities';

@@ -97,12 +97,12 @@
         class="control-select"
         bind:value={sizeChoice}
       >
-        <option value="inherit">inherit (1em)</option>
-        <option value="xs">"xs" (0.75rem)</option>
-        <option value="sm">"sm" (0.875rem)</option>
-        <option value="md">"md" (1rem)</option>
-        <option value="lg">"lg" (1.25rem)</option>
-        <option value="xl">"xl" (1.5rem)</option>
+        <option value="inherit">inherit (1.25em)</option>
+        <option value="xs">"xs" (0.875rem)</option>
+        <option value="sm">"sm" (1rem)</option>
+        <option value="md">"md" (1.25rem)</option>
+        <option value="lg">"lg" (1.5rem)</option>
+        <option value="xl">"xl" (2rem)</option>
         <option value="32">{'{32}'} (32px)</option>
       </select>
     </VStack>

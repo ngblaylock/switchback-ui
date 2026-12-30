@@ -2,8 +2,8 @@ import type { IconPresetName, IconSlotName } from '../types/icon.js';
 
 /**
  * Automatic mappings from Switchback's built-in semantic component slots to
- * popular Iconify icon sets. Only icon names are stored here (no third-party
- * SVG assets are redistributed by Switchback UI).
+ * popular Iconify icon sets. Only icon names are stored here; default zero-dependency
+ * fallback SVGs live in `builtins.ts` (MIT-licensed Tabler Icons).
  */
 export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, string>> = {
   bi: {
@@ -11,6 +11,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     'arrow-left': 'bi:arrow-left',
     'arrow-right': 'bi:arrow-right',
     'arrow-up': 'bi:arrow-up',
+    bug: 'bi:bug',
     calendar: 'bi:calendar',
     check: 'bi:check-lg',
     'chevron-down': 'bi:chevron-down',
@@ -32,6 +33,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     search: 'bi:search',
     success: 'bi:check-circle',
     sun: 'bi:sun',
+    tools: 'bi:tools',
     upload: 'bi:upload',
     warning: 'bi:exclamation-triangle'
   },
@@ -40,6 +42,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     'arrow-left': 'bx:left-arrow-alt',
     'arrow-right': 'bx:right-arrow-alt',
     'arrow-up': 'bx:up-arrow-alt',
+    bug: 'bx:bug',
     calendar: 'bx:calendar',
     check: 'bx:check',
     'chevron-down': 'bx:chevron-down',
@@ -61,6 +64,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     search: 'bx:search',
     success: 'bx:check-circle',
     sun: 'bx:sun',
+    tools: 'bx:wrench',
     upload: 'bx:upload',
     warning: 'bx:error'
   },
@@ -69,6 +73,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     'arrow-left': 'fa6-solid:arrow-left',
     'arrow-right': 'fa6-solid:arrow-right',
     'arrow-up': 'fa6-solid:arrow-up',
+    bug: 'fa6-solid:bug',
     calendar: 'fa6-solid:calendar',
     check: 'fa6-solid:check',
     'chevron-down': 'fa6-solid:chevron-down',
@@ -90,6 +95,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     search: 'fa6-solid:magnifying-glass',
     success: 'fa6-solid:circle-check',
     sun: 'fa6-solid:sun',
+    tools: 'fa6-solid:screwdriver-wrench',
     upload: 'fa6-solid:upload',
     warning: 'fa6-solid:triangle-exclamation'
   },
@@ -98,6 +104,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     'arrow-left': 'heroicons:arrow-left',
     'arrow-right': 'heroicons:arrow-right',
     'arrow-up': 'heroicons:arrow-up',
+    bug: 'heroicons:bug-ant',
     calendar: 'heroicons:calendar',
     check: 'heroicons:check',
     'chevron-down': 'heroicons:chevron-down',
@@ -119,6 +126,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     search: 'heroicons:magnifying-glass',
     success: 'heroicons:check-circle',
     sun: 'heroicons:sun',
+    tools: 'heroicons:wrench-screwdriver',
     upload: 'heroicons:arrow-up-tray',
     warning: 'heroicons:exclamation-triangle'
   },
@@ -127,6 +135,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     'arrow-left': 'lucide:arrow-left',
     'arrow-right': 'lucide:arrow-right',
     'arrow-up': 'lucide:arrow-up',
+    bug: 'lucide:bug',
     calendar: 'lucide:calendar',
     check: 'lucide:check',
     'chevron-down': 'lucide:chevron-down',
@@ -148,6 +157,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     search: 'lucide:search',
     success: 'lucide:circle-check',
     sun: 'lucide:sun',
+    tools: 'lucide:wrench',
     upload: 'lucide:upload',
     warning: 'lucide:triangle-alert'
   },
@@ -156,6 +166,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     'arrow-left': 'mdi:arrow-left',
     'arrow-right': 'mdi:arrow-right',
     'arrow-up': 'mdi:arrow-up',
+    bug: 'mdi:bug-outline',
     calendar: 'mdi:calendar',
     check: 'mdi:check',
     'chevron-down': 'mdi:chevron-down',
@@ -177,6 +188,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     search: 'mdi:magnify',
     success: 'mdi:check-circle-outline',
     sun: 'mdi:weather-sunny',
+    tools: 'mdi:tools',
     upload: 'mdi:upload',
     warning: 'mdi:alert-outline'
   },
@@ -185,6 +197,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     'arrow-left': 'ph:arrow-left',
     'arrow-right': 'ph:arrow-right',
     'arrow-up': 'ph:arrow-up',
+    bug: 'ph:bug',
     calendar: 'ph:calendar',
     check: 'ph:check',
     'chevron-down': 'ph:caret-down',
@@ -206,6 +219,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     search: 'ph:magnifying-glass',
     success: 'ph:check-circle',
     sun: 'ph:sun',
+    tools: 'ph:wrench',
     upload: 'ph:upload-simple',
     warning: 'ph:warning'
   },
@@ -214,6 +228,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     'arrow-left': 'tabler:arrow-left',
     'arrow-right': 'tabler:arrow-right',
     'arrow-up': 'tabler:arrow-up',
+    bug: 'tabler:bug',
     calendar: 'tabler:calendar',
     check: 'tabler:check',
     'chevron-down': 'tabler:chevron-down',
@@ -235,6 +250,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     search: 'tabler:search',
     success: 'tabler:circle-check',
     sun: 'tabler:sun',
+    tools: 'tabler:tools',
     upload: 'tabler:upload',
     warning: 'tabler:alert-triangle'
   }

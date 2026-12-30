@@ -313,6 +313,7 @@ $_default-themes: (
       'text-muted': fn.css-var($prefix, 'surface-600'),
       'link': _resolve-brand-var(600, #0e66aa),
       'focus-color': _resolve-brand-var(600, #0e66aa),
+      'code-color': fn.css-var($prefix, 'palette-pink-600', #a60c4c),
       'mark-bg': _resolve-mark-bg('light', 12%),
       'subtle-mix': 12%,
       'subtle-border-mix': 30%
@@ -333,6 +334,7 @@ $_default-themes: (
       'text-muted': fn.css-var($prefix, 'surface-600'),
       'link': _resolve-brand-var(200, #a7c2e2),
       'focus-color': _resolve-brand-var(200, #a7c2e2),
+      'code-color': fn.css-var($prefix, 'palette-pink-300', #dd95a5),
       'mark-bg': _resolve-mark-bg('dark', 20%),
       'subtle-mix': 20%,
       'subtle-border-mix': 40%
@@ -366,6 +368,12 @@ $_default-radii: (
 );
 $radii: () !default;
 $resolved-radii: fn.resolve-map($_default-radii, $radii);
+
+/// Code block (`<pre>` and `<Debug>`) theme mode:
+/// - `'auto'` (default): follows the active theme (`light`, `dark`, or custom `[data-theme]`)
+/// - `'dark'`: always dark surface across all themes
+/// - `'light'`: always light surface across all themes
+$code-block-theme: 'auto' !default;
 
 /// Typography tokens (native system font stack by default for zero font bloat).
 $_default-typography: (
@@ -472,12 +480,12 @@ $resolved-controls: fn.resolve-map($_default-controls, $controls);
 
 /// Icon sizing & motion tokens.
 $_default-icons: (
-  'size': 1em,
-  'size-xs': 0.75rem,
-  'size-sm': 0.875rem,
-  'size-md': 1rem,
-  'size-lg': 1.25rem,
-  'size-xl': 1.5rem,
+  'size': 1.25em,
+  'size-xs': 0.875rem,
+  'size-sm': 1rem,
+  'size-md': 1.25rem,
+  'size-lg': 1.5rem,
+  'size-xl': 2rem,
   'spin-duration': 1s
 );
 $icons: () !default;
@@ -496,12 +504,12 @@ $_default-buttons: (
   'font-size-sm': fn.css-var($prefix, 'font-size-xs'),
   'font-size-md': fn.css-var($prefix, 'font-size-sm'),
   'font-size-lg': fn.css-var($prefix, 'font-size-base'),
-  'icon-size-sm': fn.css-var($prefix, 'icon-size-sm'),
-  'icon-size-md': fn.css-var($prefix, 'icon-size-md'),
-  'icon-size-lg': fn.css-var($prefix, 'icon-size-lg'),
-  'icon-only-size-sm': fn.css-var($prefix, 'icon-size-md'),
-  'icon-only-size-md': fn.css-var($prefix, 'icon-size-lg'),
-  'icon-only-size-lg': fn.css-var($prefix, 'icon-size-xl'),
+  'icon-size-sm': fn.css-var($prefix, 'icon-size-xs'),
+  'icon-size-md': fn.css-var($prefix, 'icon-size-sm'),
+  'icon-size-lg': fn.css-var($prefix, 'icon-size-md'),
+  'icon-only-size-sm': fn.css-var($prefix, 'icon-size-sm'),
+  'icon-only-size-md': fn.css-var($prefix, 'icon-size-md'),
+  'icon-only-size-lg': fn.css-var($prefix, 'icon-size-lg'),
   'loading-opacity': 0.8,
   'loading-text-opacity': 20%,
   'spinner-size': 1em,
@@ -510,6 +518,22 @@ $_default-buttons: (
 );
 $buttons: () !default;
 $resolved-buttons: fn.resolve-map($_default-buttons, $buttons);
+
+/// Whether developer tool styles (`.dev-*`) are emitted in the compiled stylesheet.
+$enable-dev: true !default;
+
+/// Developer tools tokens (`DevToolbar`, `DevMqHelper`, `DevNote`, `Debug`).
+$_default-dev: (
+  'color': fn.css-var($prefix, 'palette-pink', #a60c4c),
+  'on': fn.css-var($prefix, 'palette-pink-on', #ffffff),
+  'header-bg': fn.css-var($prefix, 'palette-pink-800', #510322),
+  'header-on': fn.css-var($prefix, 'palette-pink-800-on', #ffffff),
+  'toolbar-height': fn.css-var($prefix, 'spacer-4'),
+  'z-index': 900,
+  'debug-max-height': 300px
+);
+$dev: () !default;
+$resolved-dev: fn.resolve-map($_default-dev, $dev);
 
 /// Responsive breakpoints (Bootstrap 6 widths with clean `xxl` default name;
 /// consumers may also configure leading-digit names like `2xl` or `3xl`).
@@ -522,7 +546,7 @@ $_default-breakpoints: (
   'xxl': 1536px
 );
 $breakpoints: () !default;
-$resolved-breakpoints: fn.resolve-map($_default-breakpoints, $breakpoints);
+$resolved-breakpoints: fn.sort-breakpoints(fn.resolve-map($_default-breakpoints, $breakpoints));
 
 /// Grid & container configuration.
 $_default-grid: (

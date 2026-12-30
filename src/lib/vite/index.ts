@@ -1,11 +1,16 @@
 import type { Plugin } from 'vite';
+import { createDevShikiPlugin } from './dev-shiki.js';
+import type { SwitchbackDevPluginOptions } from './dev-shiki.js';
 import { createIconsPlugin } from './icons.js';
 import type { SwitchbackIconsPluginOptions } from './icons.js';
 
+export type { SwitchbackDevPluginOptions } from './dev-shiki.js';
 export type { SwitchbackIconsPluginOptions } from './icons.js';
 export { parseSvgString } from './icons.js';
 
 export interface SwitchbackViteOptions {
+  /** Optional configuration for `switchback-ui/dev` (e.g. Shiki theme for `<Debug>`). */
+  dev?: SwitchbackDevPluginOptions;
   /** Build-time icon preloading and Iconify configuration. */
   icons?: SwitchbackIconsPluginOptions;
 }
@@ -34,7 +39,7 @@ export interface SwitchbackViteOptions {
  * ```
  */
 export function switchback(options: SwitchbackViteOptions = {}): Plugin[] {
-  const plugins: Plugin[] = [];
+  const plugins: Plugin[] = [createDevShikiPlugin(options.dev)];
 
   if (options.icons !== undefined) {
     plugins.push(createIconsPlugin(options.icons));

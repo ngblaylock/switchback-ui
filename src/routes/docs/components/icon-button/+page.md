@@ -91,7 +91,7 @@ By default, `IconButton` inherits `--s-button-radius` (`var(--s-radius-md)`). To
 
 | Token                          | Default                  | Purpose                                                                          |
 | :----------------------------- | :----------------------- | :------------------------------------------------------------------------------- |
-| `--s-button-icon-only-size-lg` | `var(--s-icon-size-xl)`  | Icon size for `size="lg"` icon buttons (`1.5rem` / `24px`).                      |
-| `--s-button-icon-only-size-md` | `var(--s-icon-size-lg)`  | Icon size for `size="md"` icon buttons (`1.25rem` / `20px`).                     |
-| `--s-button-icon-only-size-sm` | `var(--s-icon-size-md)`  | Icon size for `size="sm"` icon buttons (`1rem` / `16px`).                        |
+| `--s-button-icon-only-size-lg` | `var(--s-icon-size-lg)`  | Icon size for `size="lg"` icon buttons (`1.5rem` / `24px`).                      |
+| `--s-button-icon-only-size-md` | `var(--s-icon-size-md)`  | Icon size for `size="md"` icon buttons (`1.25rem` / `20px`).                     |
+| `--s-button-icon-only-size-sm` | `var(--s-icon-size-sm)`  | Icon size for `size="sm"` icon buttons (`1rem` / `16px`).                        |
 | `--s-button-icon-radius`       | `var(--s-button-radius)` | Border radius override specific to `.button-icon` (e.g. `var(--s-radius-pill)`). |

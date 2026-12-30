@@ -333,6 +333,7 @@ Passing these exact values into `@use 'switchback-ui/scss' with (...)` produces 
         'text-muted': var(--s-surface-600),
         'link': var(--s-brand-600, #0e66aa),
         'focus-color': var(--s-brand-600, #0e66aa),
+        'code-color': var(--s-palette-pink-600, #a60c4c),
         'mark-bg': var(--s-warning-subtle),
         'subtle-mix': 12%,
         'subtle-border-mix': 30%
@@ -351,6 +352,7 @@ Passing these exact values into `@use 'switchback-ui/scss' with (...)` produces 
         'text-muted': var(--s-surface-600),
         'link': var(--s-brand-200, #a7c2e2),
         'focus-color': var(--s-brand-200, #a7c2e2),
+        'code-color': var(--s-palette-pink-300, #dd95a5),
         'mark-bg': var(--s-warning-subtle),
         'subtle-mix': 20%,
         'subtle-border-mix': 40%
@@ -423,6 +425,7 @@ Because `100`–`900` shades and subtle/border tokens use `color-mix(in oklch, .
   --s-text-muted: var(--s-surface-600);
   --s-link: var(--s-brand-600);
   --s-focus-color: var(--s-brand-600);
+  --s-code-color: var(--s-palette-pink-600);
   --s-mark-bg: var(--s-warning-subtle);
   --s-subtle-mix: 12%;
   --s-subtle-border-mix: 30%;
@@ -438,6 +441,7 @@ Because `100`–`900` shades and subtle/border tokens use `color-mix(in oklch, .
   --s-text-muted: #e5e5e5;
   --s-border-color: #ffffff;
   --s-border-color-strong: #ffffff;
+  --s-code-color: var(--s-palette-pink-200);
   --s-link: #ffd60a;
 }
 ```
@@ -516,6 +520,7 @@ Tracked in [Issue #74](https://github.com/ngblaylock/switchback-ui/issues/74): a
 		--s-text-muted: #e5e5e5;
 		--s-border-color: #ffffff;
 		--s-border-color-strong: #ffffff;
+		--s-code-color: var(--s-palette-pink-200);
 		--s-link: #ffd60a;
 		--s-brand: #ffd60a;
 		--s-brand-on: #000000;

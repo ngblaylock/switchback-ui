@@ -19,10 +19,10 @@ Most Svelte 5 UI libraries either require Tailwind CSS or ship unstyled headless
 
 ## Installation
 
-> Note: `switchback-ui` has not been published to npm yet. Once `0.0.1` is released:
+> **Note:** `switchback-ui` has not been published to npm yet. During `0.x` beta, breaking changes may ship between releases—install the **exact** version (no `^` or `~`) once `0.0.1` is released:
 
 ```sh
-npm install switchback-ui
+npm install --save-exact switchback-ui
 ```
 
 **Peer requirement:** `svelte ^5.0.0`

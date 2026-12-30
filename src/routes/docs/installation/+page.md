@@ -10,8 +10,10 @@ Install `switchback-ui`, include either the precompiled CSS or modern Sass entry
 
 ## Install the package
 
+> **Beta (`0.x`) versioning note:** While Switchback UI is in `0.x` beta, breaking API or styling changes may ship between releases. Pin the **exact** version (no `^` or `~`) so upgrades stay intentional:
+
 ```bash
-npm install switchback-ui
+npm install --save-exact switchback-ui
 ```
 
 **Peer requirement:** `svelte ^5.0.0` (no SvelteKit dependency required).

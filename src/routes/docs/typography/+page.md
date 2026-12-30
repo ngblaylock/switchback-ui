@@ -103,13 +103,13 @@ Semantic `<h1>`–`<h6>` elements work out of the box. When visual size needs to
 
 ## Code & Keyboard
 
-Inline code uses `--s-font-mono`, and keyboard shortcuts use <kbd>Cmd</kbd> + <kbd>K</kbd>.
+Inline code uses `--s-font-mono` with theme-adaptive `--s-code-color`, and keyboard shortcuts use <kbd>Cmd</kbd> + <kbd>K</kbd>. Fenced `<pre>` blocks follow the active theme (`light`, `dark`, or custom `[data-theme]`) by default, or can be locked to always-dark or always-light via `$code-block-theme` in Sass:
 
-```css
-:root {
-  --s-font-sans: 'Inter', system-ui, sans-serif;
-  --s-font-size-h1: 2.5rem;
-}
+```scss
+// Lock all <pre> and <Debug> code blocks to always-dark across every theme
+@use 'switchback-ui/scss' as sb with (
+  $code-block-theme: 'dark'
+);
 ```
 
 ## Text Utilities

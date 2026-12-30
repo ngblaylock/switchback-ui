@@ -158,10 +158,13 @@
     max-inline-size: 100%;
     overflow-wrap: break-word;
     vertical-align: baseline;
-    font-size: 0.875em;
-    padding-block: 0.1em;
+    font-size: 0.8125em;
+    font-weight: fn.css-var(cfg.$prefix, 'font-weight-medium');
+    line-height: fn.css-var(cfg.$prefix, 'line-height-tight');
+    padding-block: 0.0625em;
     padding-inline: fn.css-var(cfg.$prefix, 'spacer-1');
     border-radius: fn.css-var(cfg.$prefix, 'radius-sm');
+    color: fn.css-var(cfg.$prefix, 'code-color');
     background-color: fn.css-var(cfg.$prefix, 'bg-muted');
     border: fn.css-var(cfg.$prefix, 'border-width') fn.css-var(cfg.$prefix, 'border-style')
       fn.css-var(cfg.$prefix, 'border-color');
@@ -179,7 +182,11 @@
   }
 
   pre {
-    color-scheme: dark;
+    @if cfg.$code-block-theme == 'dark' {
+      color-scheme: dark;
+    } @else if cfg.$code-block-theme == 'light' {
+      color-scheme: light;
+    }
     overflow-x: auto;
     tab-size: fn.css-var(cfg.$prefix, 'tab-size');
     padding: fn.css-var(cfg.$prefix, 'spacer-4');
@@ -199,6 +206,39 @@
       background: transparent;
       border: 0;
       font-size: fn.css-var(cfg.$prefix, 'font-size-sm');
+      font-weight: inherit;
+      line-height: inherit;
+    }
+  }
+
+  // Dual-theme Shiki syntax tokens (requires `defaultColor: false` in Shiki; zero !important)
+  @if cfg.$code-block-theme == 'dark' {
+    pre.shiki-themes span {
+      color: var(--shiki-dark);
+    }
+  } @else if cfg.$code-block-theme == 'light' {
+    pre.shiki-themes span {
+      color: var(--shiki-light);
+    }
+  } @else {
+    pre.shiki-themes span,
+    [data-theme='light'] pre.shiki-themes span {
+      color: var(--shiki-light);
+    }
+
+    [data-theme='dark'] pre.shiki-themes span {
+      color: var(--shiki-dark);
+    }
+
+    [data-theme='dark'] [data-theme='light'] pre.shiki-themes span {
+      color: var(--shiki-light);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) pre.shiki-themes span,
+      [data-theme='system'] pre.shiki-themes span {
+        color: var(--shiki-dark);
+      }
     }
   }
 

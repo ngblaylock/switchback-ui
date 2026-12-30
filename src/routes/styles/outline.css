@@ -46,6 +46,13 @@
   fill: var(--s-accent);
 }
 
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .brand-logo,
+  [data-theme='system'] .brand-logo {
+    fill: var(--s-accent);
+  }
+}
+
 /* Docs Shell (Left Sidebar + Switchback Container/Row/Col Content) */
 .docs-shell {
   display: grid;

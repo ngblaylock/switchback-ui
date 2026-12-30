@@ -96,7 +96,7 @@ Unprefixed names use your configured `defaultSet`. Prefix any icon with `set:` t
 
 ### Inline with Text & Inside Controls
 
-Icons default to `1em` with optical baseline alignment (`vertical-align: -0.125em`) for running text, while flex containers (`Button`, `IconButton`, `Alert`, input adornments) center them geometrically without affecting control height.
+Icons default to `1.25em` with optical baseline alignment (`vertical-align: -0.2em`) for running text, while flex containers (`Button`, `IconButton`, `Alert`, input adornments) center them geometrically without affecting control height.
 
 <Demo component="DemoIconInline" />
 
@@ -112,7 +112,7 @@ Use named scale tokens (`xs`–`xl`), a pixel number, any CSS length string, or 
 
 ### Custom Inline SVG & Built-in Component Slots
 
-Switchback ships 27 lightweight, zero-dependency fallback glyphs for its internal UI chrome (`close`, `check`, `chevron-down`, `search`, `eye`, `eye-off`, `info`, `warning`, `danger`, `success`, `sun`, `moon`, etc.). When you set `defaultSet` to a supported preset (`tabler`, `lucide`, `mdi`, `ph`, `bi`, `bx`, `heroicons`, `fa6-solid`), those slots automatically map to your chosen set.
+Switchback ships 29 lightweight, zero-dependency fallback glyphs (sourced from MIT-licensed [Tabler Icons](https://tabler.io/icons)) for its internal UI chrome (`close`, `check`, `chevron-down`, `search`, `bug`, `tools`, `eye`, `eye-off`, `info`, `warning`, `danger`, `success`, `sun`, `moon`, etc.). When you set `defaultSet` to a supported preset (`tabler`, `lucide`, `mdi`, `ph`, `bi`, `bx`, `heroicons`, `fa6-solid`), those slots automatically map to your chosen set.
 
 <Demo component="DemoIconCustom" />
 
@@ -158,7 +158,7 @@ registerIcons({
 | `ref`     | `SVGSVGElement \| null`                                    | `null`      | `$bindable` DOM `<svg>` element reference.                                                                                                                                     |
 | `rotate`  | `90 \| 180 \| 270`                                         | `undefined` | Rotates the icon clockwise by 90°, 180°, or 270°.                                                                                                                              |
 | `rtlFlip` | `boolean`                                                  | `false`     | Horizontally mirrors directional icons (arrows, chevrons, undo/redo, external-link) inside `[dir="rtl"]` contexts. Keep off for checkmarks, clocks, media controls, and logos. |
-| `size`    | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| number \| string` | `'1em'`     | Named scale token, pixel number, or any CSS length. Defaults to `1em` to scale with surrounding typography.                                                                    |
+| `size`    | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| number \| string` | `'1.25em'`  | Named scale token, pixel number, or any CSS length. Defaults to `1.25em` to scale optically with surrounding typography.                                                       |
 | `spin`    | `boolean`                                                  | `false`     | Continuous rotation animation (disabled automatically under `prefers-reduced-motion: reduce`).                                                                                 |
 | `...rest` | `SVGAttributes<SVGSVGElement>`                             | —           | Forwarded to the root `<svg>` element.                                                                                                                                         |
 
@@ -166,10 +166,10 @@ registerIcons({
 
 | Token                    | Default    | Purpose                                      |
 | :----------------------- | :--------- | :------------------------------------------- |
-| `--s-icon-size`          | `1em`      | Active inline/block size of `.icon`.         |
-| `--s-icon-size-xs`       | `0.75rem`  | Size for `size="xs"` (`.icon-xs`).           |
-| `--s-icon-size-sm`       | `0.875rem` | Size for `size="sm"` (`.icon-sm`).           |
-| `--s-icon-size-md`       | `1rem`     | Size for `size="md"` (`.icon-md`).           |
-| `--s-icon-size-lg`       | `1.25rem`  | Size for `size="lg"` (`.icon-lg`).           |
-| `--s-icon-size-xl`       | `1.5rem`   | Size for `size="xl"` (`.icon-xl`).           |
+| `--s-icon-size`          | `1.25em`   | Active inline/block size of `.icon`.         |
+| `--s-icon-size-xs`       | `0.875rem` | Size for `size="xs"` (`.icon-xs`).           |
+| `--s-icon-size-sm`       | `1rem`     | Size for `size="sm"` (`.icon-sm`).           |
+| `--s-icon-size-md`       | `1.25rem`  | Size for `size="md"` (`.icon-md`).           |
+| `--s-icon-size-lg`       | `1.5rem`   | Size for `size="lg"` (`.icon-lg`).           |
+| `--s-icon-size-xl`       | `2rem`     | Size for `size="xl"` (`.icon-xl`).           |
 | `--s-icon-spin-duration` | `1s`       | Rotation duration for `spin` (`.icon-spin`). |

@@ -89,6 +89,64 @@
   @return '#{css-escape-ident($name)}\\:';
 }
 
+/// Returns true when `$a` is strictly smaller than `$b` (unit-safe for `0` and compatible lengths).
+@function _length-less-than($a, $b) {
+  @if meta.type-of($a) != 'number' or meta.type-of($b) != 'number' {
+    @return false;
+  }
+  @if $a == 0 and $b != 0 {
+    @return $b > 0;
+  }
+  @if $b == 0 {
+    @return false;
+  }
+  @if math.compatible($a, $b) {
+    @return $a < $b;
+  }
+  @return false;
+}
+
+/// Sorts a breakpoints map ascending by min-width so mobile-first `@media` cascades stay safe
+/// even when consumers insert smaller or intermediate breakpoints via partial map overrides.
+@function sort-breakpoints($breakpoints) {
+  $keys: map.keys($breakpoints);
+  $sorted-keys: ();
+
+  @each $key in $keys {
+    $val: map.get($breakpoints, $key);
+    $inserted: false;
+    $next: ();
+
+    @each $existing in $sorted-keys {
+      @if not $inserted and _length-less-than($val, map.get($breakpoints, $existing)) {
+        $next: list.append($next, $key);
+        $inserted: true;
+      }
+      $next: list.append($next, $existing);
+    }
+
+    @if not $inserted {
+      $next: list.append($next, $key);
+    }
+    $sorted-keys: $next;
+  }
+
+  $result: ();
+  @each $key in $sorted-keys {
+    $result: map.set($result, $key, map.get($breakpoints, $key));
+  }
+  @return $result;
+}
+
+/// Joins a map's keys as an unquoted comma-separated list (e.g. `xs, sm, md, lg, xl, xxl`).
+@function map-keys-list($map) {
+  $result: ();
+  @each $key in map.keys($map) {
+    $result: list.append($result, string.unquote('#{$key}'), $separator: comma);
+  }
+  @return $result;
+}
+
 @function _linearize-channel($channel) {
   @if $channel <= 0.03928 {
     @return math.div($channel, 12.92);

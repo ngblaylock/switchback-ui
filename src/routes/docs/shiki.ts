@@ -6,7 +6,7 @@ let highlighterPromise: Promise<HighlighterCore> | undefined;
 function getHighlighter(): Promise<HighlighterCore> {
   if (!highlighterPromise) {
     highlighterPromise = createHighlighterCore({
-      themes: [import('@shikijs/themes/material-theme')],
+      themes: [import('@shikijs/themes/github-light'), import('@shikijs/themes/material-theme')],
       langs: [
         import('@shikijs/langs/svelte'),
         import('@shikijs/langs/typescript'),
@@ -30,9 +30,9 @@ const LANG_ALIASES: Record<string, string> = {
 };
 
 /**
- * Highlights a code snippet with Shiki's `material-theme` (fine-grained JS engine,
- * zero WASM), stripping Shiki's inline `<pre>` background so Switchback UI's
- * `--s-code-block-bg` surface applies.
+ * Highlights a code snippet with dual light/dark Shiki themes (`github-light` / `material-theme`,
+ * fine-grained JS engine, zero WASM), stripping Shiki's inline `<pre>` background so Switchback
+ * UI's `--s-code-block-bg` surface applies across themes.
  */
 export async function highlightCode(code: string, lang = 'svelte'): Promise<string> {
   const highlighter = await getHighlighter();
@@ -42,7 +42,11 @@ export async function highlightCode(code: string, lang = 'svelte'): Promise<stri
 
   return highlighter.codeToHtml(code, {
     lang: resolvedLang,
-    theme: 'material-theme',
+    themes: {
+      light: 'github-light',
+      dark: 'material-theme'
+    },
+    defaultColor: false,
     transformers: [
       {
         pre(node) {

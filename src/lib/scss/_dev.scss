@@ -1,0 +1,312 @@
+@use 'config' as cfg;
+@use 'functions' as fn;
+@use 'mixins' as mx;
+
+// ==========================================================================
+// Switchback UI — Developer Tools (`DevToolbar`, `DevMqHelper`, `DevNote`, `Debug`)
+// Opt out in Sass with `@use 'switchback-ui/scss' with ($enable-dev: false);`
+// ==========================================================================
+
+$_p: cfg.$prefix;
+
+@if cfg.$enable-dev {
+  @layer switchback.components {
+    // ------------------------------------------------------------------------
+    // DevMqHelper (active breakpoint pill; inline by default, fixed via position classes)
+    // ------------------------------------------------------------------------
+
+    .dev-mq-helper {
+      display: inline-flex;
+      pointer-events: none;
+      user-select: none;
+
+      &::before {
+        content: '';
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-inline-size: 2.5em;
+        block-size: 2.5em;
+        padding-inline: fn.css-var($_p, 'spacer-2');
+        font-family: fn.css-var($_p, 'font-mono');
+        font-size: fn.css-var($_p, 'font-size-xs');
+        font-weight: fn.css-var($_p, 'font-weight-bold');
+        line-height: 1;
+        text-transform: uppercase;
+        background-color: fn.css-var($_p, 'dev-color');
+        color: fn.css-var($_p, 'dev-on');
+        border-radius: fn.css-var($_p, 'radius-pill');
+        box-shadow: fn.css-var($_p, 'elevation-2');
+        opacity: 0.9;
+      }
+    }
+
+    @each $key, $_ in cfg.$resolved-breakpoints {
+      @include mx.media-up($key) {
+        .dev-mq-helper::before {
+          content: '#{$key}';
+        }
+      }
+    }
+
+    $_mq-top-offset: calc(
+      #{fn.css-var($_p, 'dev-toolbar-offset', 0px)} + #{fn.css-var($_p, 'spacer-4')}
+    );
+
+    .dev-mq-helper-bottom-end,
+    .dev-mq-helper-bottom,
+    .dev-mq-helper-bottom-start,
+    .dev-mq-helper-top-end,
+    .dev-mq-helper-top,
+    .dev-mq-helper-top-start,
+    .dev-mq-helper-start,
+    .dev-mq-helper-end {
+      position: fixed;
+      z-index: fn.css-var($_p, 'dev-z-index');
+    }
+
+    .dev-mq-helper-bottom-end {
+      inset-block-end: fn.css-var($_p, 'spacer-4');
+      inset-inline-end: fn.css-var($_p, 'spacer-4');
+    }
+
+    .dev-mq-helper-bottom-start {
+      inset-block-end: fn.css-var($_p, 'spacer-4');
+      inset-inline-start: fn.css-var($_p, 'spacer-4');
+    }
+
+    .dev-mq-helper-bottom {
+      inset-block-end: fn.css-var($_p, 'spacer-4');
+      inset-inline-start: 50%;
+      transform: translateX(-50%);
+    }
+
+    .dev-mq-helper-top-end {
+      inset-block-start: $_mq-top-offset;
+      inset-inline-end: fn.css-var($_p, 'spacer-4');
+    }
+
+    .dev-mq-helper-top-start {
+      inset-block-start: $_mq-top-offset;
+      inset-inline-start: fn.css-var($_p, 'spacer-4');
+    }
+
+    .dev-mq-helper-top {
+      inset-block-start: $_mq-top-offset;
+      inset-inline-start: 50%;
+      transform: translateX(-50%);
+    }
+
+    [dir='rtl'] .dev-mq-helper-top,
+    [dir='rtl'] .dev-mq-helper-bottom {
+      transform: translateX(50%);
+    }
+
+    .dev-mq-helper-start {
+      inset-block-start: 50%;
+      inset-inline-start: fn.css-var($_p, 'spacer-4');
+      transform: translateY(-50%);
+    }
+
+    .dev-mq-helper-end {
+      inset-block-start: 50%;
+      inset-inline-end: fn.css-var($_p, 'spacer-4');
+      transform: translateY(-50%);
+    }
+
+    // ------------------------------------------------------------------------
+    // DevNote (inline dev-only callout card)
+    // ------------------------------------------------------------------------
+
+    .dev-note {
+      margin-block-end: fn.css-var($_p, 'spacer-4');
+      border: fn.css-var($_p, 'border-width') fn.css-var($_p, 'border-style')
+        fn.css-var($_p, 'dev-color');
+      border-radius: fn.css-var($_p, 'radius-md');
+      background-color: fn.css-var($_p, 'bg');
+      color: fn.css-var($_p, 'text');
+      overflow: hidden;
+    }
+
+    .dev-note-header {
+      display: flex;
+      align-items: center;
+      gap: fn.css-var($_p, 'spacer-2');
+      padding-block: fn.css-var($_p, 'spacer-2');
+      padding-inline: fn.css-var($_p, 'spacer-4');
+      background-color: fn.css-var($_p, 'dev-header-bg');
+      color: fn.css-var($_p, 'dev-header-on');
+      font-size: fn.css-var($_p, 'font-size-sm');
+      font-weight: fn.css-var($_p, 'font-weight-semibold');
+      border-block-end: fn.css-var($_p, 'border-width') dashed fn.css-var($_p, 'dev-color');
+    }
+
+    .dev-note-body {
+      padding: fn.css-var($_p, 'spacer-4');
+
+      > :last-child {
+        margin-block-end: 0;
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // DevToolbar (sticky / hover-collapsible top bar)
+    // ------------------------------------------------------------------------
+
+    .dev-toolbar-sticky {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: fn.css-var($_p, 'dev-z-index');
+    }
+
+    .dev-toolbar {
+      background-color: fn.css-var($_p, 'dev-color');
+      color: fn.css-var($_p, 'dev-on');
+
+      .dev-mq-helper::before {
+        background-color: fn.css-var($_p, 'dev-header-bg');
+        color: fn.css-var($_p, 'dev-header-on');
+      }
+    }
+
+    .dev-toolbar-body {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: fn.css-var($_p, 'spacer-2');
+      padding-block: fn.css-var($_p, 'spacer-2');
+      padding-inline: fn.css-var($_p, 'spacer-4');
+      font-size: fn.css-var($_p, 'font-size-sm');
+    }
+
+    .dev-toolbar-title {
+      display: inline-flex;
+      align-items: center;
+      gap: fn.css-var($_p, 'spacer-2');
+      font-weight: fn.css-var($_p, 'font-weight-semibold');
+    }
+
+    .dev-toolbar-actions {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: fn.css-var($_p, 'spacer-2');
+    }
+
+    .dev-toolbar-collapse-container {
+      position: relative;
+      block-size: fn.css-var($_p, 'dev-toolbar-height');
+
+      .dev-toolbar-collapse {
+        position: absolute;
+        inset-inline: 0;
+        inset-block-start: 0;
+        overflow: hidden;
+        pointer-events: none;
+
+        .dev-toolbar {
+          position: relative;
+          pointer-events: auto;
+          transform: translateY(calc(-100% + #{fn.css-var($_p, 'dev-toolbar-height')}));
+          transition: transform fn.css-var($_p, 'duration-base') fn.css-var($_p, 'ease-standard');
+
+          .dev-toolbar-body {
+            opacity: 0;
+            transition: opacity fn.css-var($_p, 'duration-base') fn.css-var($_p, 'ease-standard');
+          }
+
+          &:hover,
+          &:focus-within {
+            transform: translateY(0);
+
+            .dev-toolbar-body {
+              opacity: 1;
+            }
+          }
+        }
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // Debug (always-dark JSON state inspector with optional Shiki highlighting)
+    // ------------------------------------------------------------------------
+
+    .dev-debug {
+      margin-block-end: fn.css-var($_p, 'spacer-4');
+      border: fn.css-var($_p, 'border-width') fn.css-var($_p, 'border-style')
+        fn.css-var($_p, 'dev-color');
+      border-radius: fn.css-var($_p, 'radius-md');
+      background-color: fn.css-var($_p, 'code-block-bg');
+      color: fn.css-var($_p, 'code-block-color');
+      overflow: hidden;
+    }
+
+    .dev-debug-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: fn.css-var($_p, 'spacer-2');
+      padding-block: fn.css-var($_p, 'spacer-2');
+      padding-inline: fn.css-var($_p, 'spacer-4');
+      background-color: fn.css-var($_p, 'dev-header-bg');
+      color: fn.css-var($_p, 'dev-header-on');
+      font-size: fn.css-var($_p, 'font-size-sm');
+      font-weight: fn.css-var($_p, 'font-weight-semibold');
+      border-block-end: fn.css-var($_p, 'border-width') dashed fn.css-var($_p, 'dev-color');
+    }
+
+    .dev-debug-title {
+      display: inline-flex;
+      align-items: center;
+      gap: fn.css-var($_p, 'spacer-2');
+    }
+
+    .dev-debug-badge {
+      display: inline-flex;
+      align-items: center;
+      padding-block: 0.125rem;
+      padding-inline: fn.css-var($_p, 'spacer-2');
+      border-radius: fn.css-var($_p, 'radius-sm');
+      font-family: fn.css-var($_p, 'font-mono');
+      font-size: fn.css-var($_p, 'font-size-xs');
+      font-weight: fn.css-var($_p, 'font-weight-medium');
+      background-color: fn.css-var($_p, 'code-block-bg');
+      color: fn.css-var($_p, 'code-block-color');
+      border: fn.css-var($_p, 'border-width') fn.css-var($_p, 'border-style')
+        fn.css-var($_p, 'code-block-border');
+    }
+
+    .dev-debug-code {
+      @if cfg.$code-block-theme == 'dark' {
+        color-scheme: dark;
+      } @else if cfg.$code-block-theme == 'light' {
+        color-scheme: light;
+      }
+      font-family: fn.css-var($_p, 'font-mono');
+      font-size: fn.css-var($_p, 'font-size-sm');
+
+      pre {
+        margin: 0;
+        padding: fn.css-var($_p, 'spacer-4');
+        border: 0;
+        border-radius: 0;
+        max-block-size: fn.css-var($_p, 'dev-debug-max-height');
+        overflow: auto;
+        background-color: fn.css-var($_p, 'code-block-bg');
+        color: fn.css-var($_p, 'code-block-color');
+        line-height: fn.css-var($_p, 'line-height-base');
+
+        code {
+          display: inline;
+          max-inline-size: none;
+          padding: 0;
+          border: 0;
+          background: transparent;
+          color: inherit;
+          font-size: inherit;
+        }
+      }
+    }
+  }
+}

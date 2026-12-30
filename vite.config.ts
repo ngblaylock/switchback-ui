@@ -30,7 +30,7 @@ const SHIKI_LANGS = [
 
 export default defineConfig(async () => {
   const highlighter = await createHighlighter({
-    themes: ['material-theme'],
+    themes: ['github-light', 'material-theme'],
     langs: [...SHIKI_LANGS]
   });
 
@@ -39,6 +39,7 @@ export default defineConfig(async () => {
   return {
     resolve: {
       alias: {
+        'switchback-ui/dev': new URL('./src/lib/dev/index.ts', import.meta.url).pathname,
         'switchback-ui/vite': new URL('./src/lib/vite/index.ts', import.meta.url).pathname,
         'switchback-ui': new URL('./src/lib/index.ts', import.meta.url).pathname
       }
@@ -62,7 +63,11 @@ export default defineConfig(async () => {
           const resolvedLang = lang && loadedLangs.has(lang) ? lang : 'text';
           return highlighter.codeToHtml(code, {
             lang: resolvedLang,
-            theme: 'material-theme',
+            themes: {
+              light: 'github-light',
+              dark: 'material-theme'
+            },
+            defaultColor: false,
             transformers: [
               {
                 pre(node) {

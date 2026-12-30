@@ -25,10 +25,10 @@ $_scale-y-var: fn.var-name(cfg.$prefix, 'icon-scale-y');
 @layer switchback.components {
   .icon {
     display: inline-block;
-    inline-size: var(#{$_size-var}, 1em);
-    block-size: var(#{$_size-var}, 1em);
+    inline-size: var(#{$_size-var}, 1.25em);
+    block-size: var(#{$_size-var}, 1.25em);
     flex-shrink: 0;
-    vertical-align: -0.125em;
+    vertical-align: -0.2em;
     color: currentColor;
     line-height: 1;
     overflow: visible;

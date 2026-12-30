@@ -38,6 +38,7 @@ export type IconSlotName =
   | 'arrow-left'
   | 'arrow-right'
   | 'arrow-up'
+  | 'bug'
   | 'calendar'
   | 'check'
   | 'chevron-down'
@@ -59,6 +60,7 @@ export type IconSlotName =
   | 'search'
   | 'success'
   | 'sun'
+  | 'tools'
   | 'upload'
   | 'warning';
 
@@ -75,7 +77,7 @@ export type IconName = ResolveSwitchbackType<'icon', IconSlotName | (string & {}
 /** Named icon scale token. */
 export type IconSizeToken = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
-/** Icon size value: named token, pixel number, or any CSS length string (defaults to `'1em'`). */
+/** Icon size value: named token, pixel number, or any CSS length string (defaults to `'1.25em'`). */
 export type IconSize = IconSizeToken | number | (string & {});
 
 /** Axis flip option for `<Icon>`. */
@@ -142,7 +144,7 @@ export interface IconProps extends Omit<
   rotate?: IconRotate;
   /** Horizontally mirrors directional icons inside `[dir="rtl"]` contexts. */
   rtlFlip?: boolean;
-  /** Icon size: named token (`'xs'`–`'xl'`), pixel number, or CSS length (defaults to `'1em'`). */
+  /** Icon size: named token (`'xs'`–`'xl'`), pixel number, or CSS length (defaults to `'1.25em'`). */
   size?: IconSize;
   /** Enables continuous rotation animation (paused automatically under `prefers-reduced-motion`). */
   spin?: boolean;
