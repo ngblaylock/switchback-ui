@@ -28,7 +28,7 @@ Project reference for AI agents developing **`switchback-ui`** — a Svelte 5+, 
 | `src/routes/docs/*/+page.md`                       | Written docs pages authored in Markdown (`.md`, not `.svx`)                                              |
 | `src/routes/styles/outline.css`                    | Temporary desktop-only docs layout wireframe — delete once real Switchback layout components land        |
 | `.vscode/tasks.json` / `scripts/stop-dev.mjs`      | VS Code dev tasks (`🧰 DEV`, `🛑 Stop Dev`, `🧪 Build & Check`) and repo-scoped graceful stopper         |
-| `switchback-ui.af` / `switchback-ui.svg`           | Affinity brand/logo artwork                                                                              |
+| `switchback-ui.af` / `static/brand/`               | Affinity brand source artwork and exported brand SVGs                                                    |
 
 ## Scripts & Dev Workflow
 

@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { Container } from 'switchback-ui';
+  import { Button, Col, Container, Hstack, Row } from 'switchback-ui';
   import { allComponents, bottomDocGroups, semanticColors, topDocGroups } from './docs/navigation';
+  import HeroEmblem from './HeroEmblem.svelte';
 
   const totalComponents = allComponents.length;
 
@@ -43,27 +44,44 @@
   class="py-6"
 >
   <section
-    class="mb-6"
+    class="hero mb-6"
     aria-labelledby="hero-title"
   >
-    <p class="text-xs text-uppercase mb-2">Svelte 5+ • TypeScript-First • WCAG 2.2</p>
-    <h1 id="hero-title">A Sass-powered, full-app UI library built for Svelte 5.</h1>
-    <p>
-      Batteries-included components, accessible color &amp; surface tokens, and predictable
-      ergonomics—inspired by Bootstrap, PrimeVue, Tailwind, and Vuetify, without Tailwind lock-in or
-      paywalled Pro tiers. <strong>Made by Humans and AI, for Humans and AI</strong>: thoughtfully
-      reviewed for real-world craft, with clear ergonomics for developers and strict TypeScript plus
-      <code>llms.txt</code> for AI coding assistants.
-    </p>
-    <p>
-      <a
-        href="/docs/philosophy"
-        class="me-4"
-      >
-        Explore Docs
-      </a>
-      <a href="/docs/components">Browse Components ({totalComponents})</a>
-    </p>
+    <Row gap={6}>
+      <Col span={{ xs: 12, md: 7 }}>
+        <p class="text-xs text-uppercase mb-2">Svelte 5+ • TypeScript-First • WCAG 2.2</p>
+        <h1 id="hero-title">A Sass-powered, full-app UI library built for Svelte 5.</h1>
+        <p>
+          Batteries-included components, accessible color &amp; surface tokens, and predictable
+          ergonomics—inspired by Bootstrap, PrimeVue, Tailwind, and Vuetify, without Tailwind
+          lock-in or paywalled Pro tiers.
+          <strong>Made by Humans and AI, for Humans and AI</strong>: thoughtfully reviewed for
+          real-world craft, with clear ergonomics for developers and strict TypeScript plus
+          <code>llms.txt</code> for AI coding assistants.
+        </p>
+        <Hstack
+          gap={3}
+          class="mt-4"
+        >
+          <Button
+            href="/docs/philosophy"
+            color="brand"
+          >
+            Explore Docs
+          </Button>
+          <Button
+            href="/docs/components"
+            color="brand"
+            variant="outline"
+          >
+            Browse Components ({totalComponents})
+          </Button>
+        </Hstack>
+      </Col>
+      <Col span={{ xs: 12, md: 5 }}>
+        <HeroEmblem />
+      </Col>
+    </Row>
   </section>
 
   <section
@@ -120,3 +138,9 @@
     {/each}
   </section>
 </Container>
+
+<style>
+  .hero :global(.row) {
+    align-items: center;
+  }
+</style>
