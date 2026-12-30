@@ -3,6 +3,11 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import type { Plugin, ResolvedConfig, ViteDevServer } from 'vite';
 import { isBuiltinSlot } from '../icons/builtins.js';
+import {
+  extractIconFromCollection,
+  type IconifyCollectionData,
+  type IconifyRawAlias
+} from '../icons/extract.js';
 import { getPresetSlotIcon, ICON_SLOT_PRESETS, isPresetSet } from '../icons/presets.js';
 import type { IconData, IconSlotName } from '../types/icon.js';
 
@@ -57,36 +62,10 @@ export interface SwitchbackIconsPluginOptions {
   usePresetSlots?: boolean;
 }
 
-interface IconifyRawIcon {
-  body: string;
-  width?: number;
-  height?: number;
-  left?: number;
-  top?: number;
-  hFlip?: boolean;
-  vFlip?: boolean;
-  rotate?: 0 | 1 | 2 | 3;
-}
-
-interface IconifyRawAlias {
-  parent: string;
-  width?: number;
-  height?: number;
-  left?: number;
-  top?: number;
-  hFlip?: boolean;
-  vFlip?: boolean;
-  rotate?: 0 | 1 | 2 | 3;
-}
-
-interface IconifyJsonFile {
+interface IconifyJsonFile extends IconifyCollectionData {
   prefix: string;
-  icons: Record<string, IconifyRawIcon>;
+  icons: Record<string, IconData>;
   aliases?: Record<string, IconifyRawAlias>;
-  width?: number;
-  height?: number;
-  left?: number;
-  top?: number;
 }
 
 const VIRTUAL_ID = 'virtual:switchback/icons';
@@ -96,7 +75,19 @@ const BOOTSTRAP_MARKER = '/* __SWITCHBACK_ICONS_BOOTSTRAP__ */';
 const SCAN_EXTENSIONS = new Set(['.svelte', '.ts', '.js', '.mts', '.mjs', '.md', '.svx']);
 const IGNORE_DIRS = new Set(['node_modules', '.svelte-kit', 'dist', '.git', 'build', '.vercel']);
 
+const VALID_ICON_PREFIX_RE = /^[a-z0-9][a-z0-9-]*$/i;
+const VALID_QUALIFIED_ICON_RE = /^[a-z0-9][a-z0-9-]*:[a-z0-9][a-z0-9-]*$/i;
 const VALID_ICON_NAME_RE = /^[a-z0-9][a-z0-9-]*(?::[a-z0-9][a-z0-9-]*)?$/i;
+
+/** Returns `true` when `name` is a strictly valid `prefix:icon` Iconify identifier. */
+export function isValidQualifiedIconName(name: string): boolean {
+  return VALID_QUALIFIED_ICON_RE.test(name);
+}
+
+/** Returns `true` when `prefix` is a safe Iconify collection prefix (no path separators or dots). */
+export function isValidIconPrefix(prefix: string): boolean {
+  return VALID_ICON_PREFIX_RE.test(prefix);
+}
 
 // Matches static string icon attributes in Svelte/HTML templates and TS/JS props
 const ICON_PROP_ATTR_RE =
@@ -239,65 +230,6 @@ function collectFiles(dir: string, out: string[]): void {
   }
 }
 
-function extractIconFromSet(setData: IconifyJsonFile, name: string): IconData | null {
-  const defaultWidth = setData.width ?? 16;
-  const defaultHeight = setData.height ?? 16;
-  const defaultLeft = setData.left ?? 0;
-  const defaultTop = setData.top ?? 0;
-
-  let currentName = name;
-  let hFlip = false;
-  let vFlip = false;
-  let rotate = 0;
-  let width: number | undefined;
-  let height: number | undefined;
-  let left: number | undefined;
-  let top: number | undefined;
-
-  const visited = new Set<string>();
-
-  while (true) {
-    if (visited.has(currentName)) return null;
-    visited.add(currentName);
-
-    const direct = setData.icons[currentName];
-    if (direct) {
-      const mergedHFlip = Boolean(direct.hFlip) !== hFlip;
-      const mergedVFlip = Boolean(direct.vFlip) !== vFlip;
-      const mergedRotate = (((direct.rotate ?? 0) + rotate) % 4) as 0 | 1 | 2 | 3;
-
-      const result: IconData = {
-        body: direct.body,
-        width: width ?? direct.width ?? defaultWidth,
-        height: height ?? direct.height ?? defaultHeight
-      };
-
-      const resolvedLeft = left ?? direct.left ?? defaultLeft;
-      const resolvedTop = top ?? direct.top ?? defaultTop;
-      if (resolvedLeft !== 0) result.left = resolvedLeft;
-      if (resolvedTop !== 0) result.top = resolvedTop;
-      if (mergedHFlip) result.hFlip = true;
-      if (mergedVFlip) result.vFlip = true;
-      if (mergedRotate !== 0) result.rotate = mergedRotate;
-
-      return result;
-    }
-
-    const alias = setData.aliases?.[currentName];
-    if (!alias) return null;
-
-    if (alias.hFlip) hFlip = !hFlip;
-    if (alias.vFlip) vFlip = !vFlip;
-    if (alias.rotate) rotate = (rotate + alias.rotate) % 4;
-    if (width === undefined && alias.width !== undefined) width = alias.width;
-    if (height === undefined && alias.height !== undefined) height = alias.height;
-    if (left === undefined && alias.left !== undefined) left = alias.left;
-    if (top === undefined && alias.top !== undefined) top = alias.top;
-
-    currentName = alias.parent;
-  }
-}
-
 export interface IconsInternalHooks {
   extraIcons?: string[];
   extraPrefix?: string;
@@ -326,6 +258,9 @@ export function createIconsPlugin(
   const devDiskCacheMemory = new Map<string, IconifyJsonFile>();
 
   function resolveLocalSet(prefix: string): IconifyJsonFile | null {
+    if (!isValidIconPrefix(prefix)) {
+      return null;
+    }
     if (localSetCache.has(prefix)) {
       return localSetCache.get(prefix) ?? null;
     }
@@ -353,7 +288,15 @@ export function createIconsPlugin(
   }
 
   function getDiskCachePath(prefix: string): string {
-    return path.join(root, 'node_modules', '.cache', 'switchback-icons', `${prefix}.json`);
+    if (!isValidIconPrefix(prefix)) {
+      throw new Error(`[switchback-ui] Invalid icon set prefix: "${prefix}"`);
+    }
+    const cacheDir = path.resolve(root, 'node_modules', '.cache', 'switchback-icons');
+    const resolved = path.resolve(cacheDir, `${prefix}.json`);
+    if (!resolved.startsWith(cacheDir + path.sep)) {
+      throw new Error(`[switchback-ui] Refusing to access path outside icon cache: "${prefix}"`);
+    }
+    return resolved;
   }
 
   function readDevDiskCache(prefix: string): IconifyJsonFile {
@@ -390,7 +333,7 @@ export function createIconsPlugin(
     if (!devApi || names.length === 0) return;
 
     const cache = readDevDiskCache(prefix);
-    const missing = names.filter((n) => !extractIconFromSet(cache, n));
+    const missing = names.filter((n) => !extractIconFromCollection(cache, n));
     if (missing.length === 0) return;
 
     const chunkSize = 40;
@@ -528,24 +471,24 @@ export function createIconsPlugin(
     const custom = customIcons.get(qualified);
     if (custom) return custom;
 
-    const colonIndex = qualified.indexOf(':');
-    if (colonIndex === -1) return null;
+    if (!isValidQualifiedIconName(qualified)) return null;
 
+    const colonIndex = qualified.indexOf(':');
     const prefix = qualified.slice(0, colonIndex);
     const name = qualified.slice(colonIndex + 1);
 
     const localSet = resolveLocalSet(prefix);
     if (localSet) {
-      return extractIconFromSet(localSet, name);
+      return extractIconFromCollection(localSet, name);
     }
 
     if (allowDevApi && devApi) {
       const diskCache = readDevDiskCache(prefix);
-      const cached = extractIconFromSet(diskCache, name);
+      const cached = extractIconFromCollection(diskCache, name);
       if (cached) return cached;
 
       await fetchDevIcons(prefix, [name]);
-      return extractIconFromSet(readDevDiskCache(prefix), name);
+      return extractIconFromCollection(readDevDiskCache(prefix), name);
     }
 
     return null;
@@ -581,7 +524,7 @@ export function createIconsPlugin(
 
       if (localSet) {
         for (const name of names) {
-          const data = extractIconFromSet(localSet, name);
+          const data = extractIconFromCollection(localSet, name);
           if (data) {
             resolvedIcons[`${prefix}:${name}`] = data;
           } else {
@@ -600,7 +543,7 @@ export function createIconsPlugin(
       await fetchDevIcons(prefix, names);
       const devCache = readDevDiskCache(prefix);
       for (const name of names) {
-        const data = extractIconFromSet(devCache, name);
+        const data = extractIconFromCollection(devCache, name);
         if (data) {
           resolvedIcons[`${prefix}:${name}`] = data;
         }
@@ -710,6 +653,11 @@ export function createIconsPlugin(
           if (!name) {
             res.statusCode = 400;
             res.end('Missing icon name');
+            return;
+          }
+          if (!customKeys.has(name) && !isValidQualifiedIconName(name)) {
+            res.statusCode = 400;
+            res.end('Invalid icon name');
             return;
           }
 

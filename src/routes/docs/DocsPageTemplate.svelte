@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Snippet } from 'svelte';
-  import { tocState } from './toc.svelte';
+  import { untrack, type Snippet } from 'svelte';
+  import { setTocItems } from './toc.svelte';
 
   interface TocHeading {
     id: string;
@@ -22,15 +22,18 @@
   let { title, group, status, plugin_data, children }: Props = $props();
 
   const resolvedTitle = $derived(title ?? plugin_data?.page?.title ?? 'Docs');
+  const tocItems = $derived(
+    (plugin_data?.toc?.headings ?? []).map((h) => ({
+      id: h.id,
+      label: h.text
+    }))
+  );
+
+  // Set synchronously during SSR so the initial HTML includes the table of contents
+  setTocItems(untrack(() => tocItems));
 
   $effect(() => {
-    const headings = plugin_data?.toc?.headings ?? [];
-    tocState.set(
-      headings.map((h) => ({
-        id: h.id,
-        label: h.text
-      }))
-    );
+    setTocItems(tocItems);
   });
 </script>
 

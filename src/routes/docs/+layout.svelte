@@ -3,10 +3,11 @@
   import { Col, Container, Row } from 'switchback-ui';
   import type { LayoutProps } from './$types';
   import { bottomDocGroups, componentGroups, getPager, topDocGroups } from './navigation';
-  import { tocState } from './toc.svelte';
+  import { createTocContext } from './toc.svelte';
 
   let { children }: LayoutProps = $props();
 
+  const toc = createTocContext();
   const pager = $derived(getPager(page.url.pathname));
 </script>
 
@@ -119,9 +120,9 @@
           aria-label="On this page"
         >
           <h2 class="h6 text-uppercase mb-2">On this page</h2>
-          {#if tocState.items.length > 0}
+          {#if toc.items.length > 0}
             <ul class="toc-list mb-0">
-              {#each tocState.items as item}
+              {#each toc.items as item}
                 <li>
                   <a href={`#${item.id}`}>{item.label}</a>
                 </li>

@@ -1,19 +1,17 @@
 <script lang="ts">
   import { allComponents, componentGroups } from '../navigation';
-  import { tocState } from '../toc.svelte';
+  import { setTocItems } from '../toc.svelte';
 
   function groupId(title: string): string {
     return title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   }
 
-  $effect(() => {
-    tocState.set(
-      componentGroups.map((group) => ({
-        id: groupId(group.title),
-        label: group.title
-      }))
-    );
-  });
+  const tocItems = componentGroups.map((group) => ({
+    id: groupId(group.title),
+    label: group.title
+  }));
+
+  setTocItems(tocItems);
 </script>
 
 <svelte:head>

@@ -122,7 +122,13 @@ By default, the surface scale is generated in **OKLCH** using the hue of `brand`
 
 ## Extended Data-Viz Palette
 
-Thirteen non-semantic hues (`--s-palette-*`, auto-computed `--s-palette-*-on`, and dynamic `100`–`900` shade ramps) are available for charts, categories, and tags without overloading semantic roles like `brand` or `danger`.
+Thirteen non-semantic hues (`--s-palette-*`, auto-computed `--s-palette-*-on`, and dynamic `100`–`900` shade ramps) are enabled by default for charts, categories, and tags without overloading semantic roles like `brand` or `danger`. To trim CSS when you don't need them, turn off the ramps with `$enable-palette-shades: false` (or remove the palette entirely with `$enable-palette: false`):
+
+```scss
+@use 'switchback-ui/scss' with (
+  $enable-palette-shades: false
+);
+```
 
 <Vstack class="mb-5">
 	{#each extendedPalette as item}

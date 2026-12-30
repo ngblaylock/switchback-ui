@@ -1,5 +1,6 @@
 import type { IconConfig, IconData, IconSlotName } from '../types/icon.js';
 import { BUILTIN_ICONS, isBuiltinSlot } from './builtins.js';
+import { extractIconFromCollection, type IconifyCollectionData } from './extract.js';
 import { getPresetSlotIcon } from './presets.js';
 
 interface InternalIconConfig {
@@ -187,74 +188,6 @@ export function resolveIcon(input: string | IconData): IconData | null {
   return null;
 }
 
-interface IconifyApiResponse {
-  icons?: Record<string, IconData>;
-  aliases?: Record<string, Omit<IconData, 'body'> & { parent: string }>;
-  width?: number;
-  height?: number;
-  left?: number;
-  top?: number;
-}
-
-function extractApiIcon(json: IconifyApiResponse, name: string): IconData | null {
-  const defaultWidth = json.width ?? 16;
-  const defaultHeight = json.height ?? 16;
-  const defaultLeft = json.left ?? 0;
-  const defaultTop = json.top ?? 0;
-
-  let current = name;
-  let hFlip = false;
-  let vFlip = false;
-  let rotate = 0;
-  let width: number | undefined;
-  let height: number | undefined;
-  let left: number | undefined;
-  let top: number | undefined;
-
-  const visited = new Set<string>();
-
-  while (true) {
-    if (visited.has(current)) return null;
-    visited.add(current);
-
-    const direct = json.icons?.[current];
-    if (direct && typeof direct.body === 'string') {
-      const mergedHFlip = Boolean(direct.hFlip) !== hFlip;
-      const mergedVFlip = Boolean(direct.vFlip) !== vFlip;
-      const mergedRotate = (((direct.rotate ?? 0) + rotate) % 4) as 0 | 1 | 2 | 3;
-
-      const result: IconData = {
-        body: direct.body,
-        width: width ?? direct.width ?? defaultWidth,
-        height: height ?? direct.height ?? defaultHeight
-      };
-
-      const resolvedLeft = left ?? direct.left ?? defaultLeft;
-      const resolvedTop = top ?? direct.top ?? defaultTop;
-      if (resolvedLeft !== 0) result.left = resolvedLeft;
-      if (resolvedTop !== 0) result.top = resolvedTop;
-      if (mergedHFlip) result.hFlip = true;
-      if (mergedVFlip) result.vFlip = true;
-      if (mergedRotate !== 0) result.rotate = mergedRotate;
-
-      return result;
-    }
-
-    const alias = json.aliases?.[current];
-    if (!alias) return null;
-
-    if (alias.hFlip) hFlip = !hFlip;
-    if (alias.vFlip) vFlip = !vFlip;
-    if (alias.rotate) rotate = (rotate + alias.rotate) % 4;
-    if (width === undefined && alias.width !== undefined) width = alias.width;
-    if (height === undefined && alias.height !== undefined) height = alias.height;
-    if (left === undefined && alias.left !== undefined) left = alias.left;
-    if (top === undefined && alias.top !== undefined) top = alias.top;
-
-    current = alias.parent;
-  }
-}
-
 const pendingFetches = new Set<string>();
 const failedFetches = new Set<string>();
 const warnedDevIcons = new Set<string>();
@@ -315,6 +248,7 @@ export function requestFallbackIcon(rawName: string): void {
   }
 
   // Opt-in runtime Iconify API fallback for unknown dynamic icons
+  // TODO(#63): Sanitize untrusted/runtime-fetched SVG bodies with SafeHtml's SVG allowlist sanitizer once SafeHtml lands.
   const prefix = qualified.slice(0, colonIndex);
   const iconName = qualified.slice(colonIndex + 1);
   const url = `${config.apiUrl}/${encodeURIComponent(prefix)}.json?icons=${encodeURIComponent(iconName)}`;
@@ -322,10 +256,10 @@ export function requestFallbackIcon(rawName: string): void {
   fetch(url)
     .then(async (res) => {
       if (!res.ok) return null;
-      return (await res.json()) as IconifyApiResponse;
+      return (await res.json()) as IconifyCollectionData;
     })
     .then((json) => {
-      const data = json ? extractApiIcon(json, iconName) : null;
+      const data = json ? extractIconFromCollection(json, iconName) : null;
       if (data) {
         registerIcons({ [qualified]: data });
       } else {

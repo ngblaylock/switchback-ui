@@ -39,14 +39,24 @@
     };
   });
 
+  $effect(() => {
+    return () => {
+      clearTimeout(copyTimer);
+    };
+  });
+
   async function copyCode() {
     if (typeof navigator === 'undefined' || !navigator.clipboard) return;
-    await navigator.clipboard.writeText(trimmed);
-    copied = true;
-    clearTimeout(copyTimer);
-    copyTimer = setTimeout(() => {
+    try {
+      await navigator.clipboard.writeText(trimmed);
+      copied = true;
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copied = false;
+      }, 1800);
+    } catch {
       copied = false;
-    }, 1800);
+    }
   }
 </script>
 

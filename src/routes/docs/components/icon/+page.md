@@ -5,6 +5,7 @@ status: Ready
 ---
 
 <script lang="ts">
+  import { DevNote } from 'switchback-ui';
   import Demo from '../../Demo.svelte';
   import PlaygroundIcon from './PlaygroundIcon.svelte';
 </script>
@@ -12,6 +13,15 @@ status: Ready
 # Icon
 
 Inline SVG icon component with zero layout shift, powered by [Iconify](https://icon-sets.iconify.design/) icon sets, build-time Vite preloading, one-off `prefix:name` overrides, and built-in fallback glyphs for Switchback UI's own components.
+
+<DevNote title="Security TODO (#63)">
+  <p>
+    <code>&lt;Icon&gt;</code> currently renders <code>resolved.body</code> with <code>&#123;@html&#125;</code>. Once
+    <a href="/docs/components/safe-html"><code>SafeHtml</code></a> (GitHub issue
+    <a href="https://github.com/ngblaylock/switchback-ui/issues/63">#63</a>) lands, use its SVG allowlist sanitizer
+    for runtime-fetched (<code>runtimeFallback: true</code>) and untrusted <code>IconData.body</code> payloads.
+  </p>
+</DevNote>
 
 ```ts
 import { Icon } from 'switchback-ui';

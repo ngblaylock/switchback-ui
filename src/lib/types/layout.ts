@@ -16,9 +16,11 @@ import type { ClassValue, HTMLAttributes } from 'svelte/elements';
  */
 export interface SwitchbackTypeOverrides {}
 
-type ResolveSwitchbackType<K extends string, Default> = K extends keyof SwitchbackTypeOverrides
-  ? SwitchbackTypeOverrides[K]
-  : Default;
+/** Resolves a consumer type override from `SwitchbackTypeOverrides`, falling back to `Default`. */
+export type ResolveSwitchbackType<
+  K extends string,
+  Default
+> = K extends keyof SwitchbackTypeOverrides ? SwitchbackTypeOverrides[K] : Default;
 
 export type DefaultBreakpoint = 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
 

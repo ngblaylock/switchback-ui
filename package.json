@@ -7,6 +7,7 @@
   ],
   "files": [
     "dist",
+    "llms.txt",
     "!dist/**/*.test.*",
     "!dist/**/*.spec.*"
   ],
@@ -31,7 +32,8 @@
     "./vite": {
       "types": "./dist/vite/index.d.ts",
       "default": "./dist/vite/index.js"
-    }
+    },
+    "./llms.txt": "./llms.txt"
   },
   "scripts": {
     "dev": "vite dev --open",

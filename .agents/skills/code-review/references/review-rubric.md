@@ -38,7 +38,7 @@ Use this checklist during a `code-review` pass. Report only concrete findings ba
 
 - Compare against at least 1–2 existing sibling components/stylesheets.
 - Verify alphabetical ordering in prop interfaces, `$props()` destructuring, public exports (`src/lib/index.ts`), and CSS token groups (keeping `...rest` last).
-- Verify bare boolean prop naming (`disabled`, `loading`, `fluid`, `shown` — no `is*` prefixes), orthogonal `color` / `variant` APIs, shared `--s-control-height-*` parity, and logical CSS properties (`inline`/`block`, `start`/`end`).
+- Verify bare boolean prop naming (`disabled`, `loading`, `fluid`, `alwaysShow` — no `is*` prefixes), orthogonal `color` / `variant` APIs, shared `--s-control-height-*` parity, and logical CSS properties (`inline`/`block`, `start`/`end`).
 
 ## 5. Test Pragmatism (Anti-Bloat)
 

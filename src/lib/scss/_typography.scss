@@ -1,3 +1,5 @@
+@use 'sass:list';
+@use 'sass:map';
 @use 'config' as cfg;
 @use 'functions' as fn;
 @use 'mixins' as mx;
@@ -221,17 +223,58 @@
       color: var(--shiki-light);
     }
   } @else {
-    pre.shiki-themes span,
-    [data-theme='light'] pre.shiki-themes span {
+    $light-selectors: ('pre.shiki-themes span');
+    $dark-selectors: ();
+    $nested-light-selectors: ();
+    $nested-dark-selectors: ();
+
+    @each $name, $theme-config in cfg.$resolved-themes {
+      $scheme: map.get($theme-config, 'color-scheme');
+      @if $scheme == light {
+        $light-selectors: list.append(
+          $light-selectors,
+          "[data-theme='#{$name}'] pre.shiki-themes span",
+          comma
+        );
+        $nested-light-selectors: list.append(
+          $nested-light-selectors,
+          "[data-theme] [data-theme='#{$name}'] pre.shiki-themes span",
+          comma
+        );
+      } @else if $scheme == dark {
+        $dark-selectors: list.append(
+          $dark-selectors,
+          "[data-theme='#{$name}'] pre.shiki-themes span",
+          comma
+        );
+        $nested-dark-selectors: list.append(
+          $nested-dark-selectors,
+          "[data-theme] [data-theme='#{$name}'] pre.shiki-themes span",
+          comma
+        );
+      }
+    }
+
+    #{$light-selectors} {
       color: var(--shiki-light);
     }
 
-    [data-theme='dark'] pre.shiki-themes span {
-      color: var(--shiki-dark);
+    @if list.length($dark-selectors) > 0 {
+      #{$dark-selectors} {
+        color: var(--shiki-dark);
+      }
     }
 
-    [data-theme='dark'] [data-theme='light'] pre.shiki-themes span {
-      color: var(--shiki-light);
+    @if list.length($nested-light-selectors) > 0 {
+      #{$nested-light-selectors} {
+        color: var(--shiki-light);
+      }
+    }
+
+    @if list.length($nested-dark-selectors) > 0 {
+      #{$nested-dark-selectors} {
+        color: var(--shiki-dark);
+      }
     }
 
     @media (prefers-color-scheme: dark) {

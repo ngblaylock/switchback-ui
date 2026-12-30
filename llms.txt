@@ -1,0 +1,115 @@
+# Switchback UI
+
+> Svelte 5+ (runes & snippets), TypeScript-first, Sass-powered UI component library with WCAG 2.2 AA compliance, extensible `[data-theme]` theming, and zero SvelteKit runtime dependency.
+
+Status: `0.0.1` (early experimental development — pin exact versions when installed).
+
+## Installation
+
+```sh
+npm install --save-exact switchback-ui
+```
+
+Peer requirement: `svelte ^5.0.0` (`shiki` and `vite` are optional peers).
+
+## Subpath Exports
+
+- `switchback-ui` — Core Svelte 5 components (including dev helpers), locale/icon runtime helpers, and TypeScript types
+- `switchback-ui/css` — Precompiled CSS (`switchback.css`)
+- `switchback-ui/css/min` — Minified precompiled CSS (`switchback.min.css`)
+- `switchback-ui/scss` — Single Sass entry point (`@use 'switchback-ui/scss' with (...)`)
+- `switchback-ui/vite` — Optional Vite plugin (build-time Iconify preloading, opt-in `S*` auto-imports, default props, type overrides, locale/RTL, Shiki `<Debug>`)
+- `switchback-ui/llms.txt` — This file
+
+## Styling (CSS or Sass)
+
+Plain CSS:
+
+```ts
+import 'switchback-ui/css';
+```
+
+Sass (single `!default` configuration surface; partial maps deep-merge, `null` removes keys):
+
+```scss
+@use 'switchback-ui/scss' as sb with (
+  $prefix: 's',
+  $colors: (
+    'brand': #1e3a8a
+  ),
+  $surface-tint: 1,
+  $themes: (
+    'high-contrast': (
+      'color-scheme': dark
+    )
+  ),
+  $enable-dev: true,
+  $enable-grid: true,
+  $enable-palette: true,
+  $enable-palette-shades: true,
+  $enable-utilities: true
+);
+```
+
+- 5-layer cascade: `@layer switchback.reset, switchback.tokens, switchback.base, switchback.components, switchback.utilities` (zero `!important`).
+- Breakpoints (BS6 widths): `xs: 0`, `sm: 576px`, `md: 768px`, `lg: 1024px`, `xl: 1280px`, `xxl: 1536px` with colon-prefixed responsive classes (`.md:col-6`, `.lg:row-cols-3`, `.md:gap-4`).
+- Color roles (WCAG AA >= 4.5:1 on `#ffffff`): `brand` (`#42395f`), `accent` (`#da3c10`), `success` (`#237c13`), `info` (`#0e66aa`), `warning` (`#a3630a`), `danger` (`#ac0c1c`).
+- Surface tokens: `surface` (canvas) through `surface-900` (primary text), flipping between light and dark themes.
+- Control heights: `--s-control-height-sm` (`28px`), `--s-control-height-md` (`36px`), `--s-control-height-lg` (`44px`).
+
+## Vite Plugin (`switchback-ui/vite`)
+
+```ts
+import { sveltekit } from '@sveltejs/kit/vite';
+import { switchback } from 'switchback-ui/vite';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  plugins: [
+    switchback({
+      autoImport: true, // Opt-in S* auto-imports (prefix defaults to 'S')
+      defaults: { IconButton: { variant: 'ghost', class: 'rounded-pill' } },
+      types: { colors: { extend: ['tertiary'] }, themes: ['high-contrast'] },
+      locale: 'en-US',
+      dir: 'auto',
+      icons: { defaultSet: 'tabler', include: ['mdi:github'] },
+      devTools: { lightShikiTheme: 'github-light', darkShikiTheme: 'material-theme' }
+    }),
+    sveltekit()
+  ]
+});
+```
+
+## Implemented Components (`switchback-ui`)
+
+### Actions
+- `Button` — `as`, `children`, `class`, `color` (`'surface'` default, `'inverse'`, semantic roles), `disabled`, `href`, `loading`, `ref` (`$bindable`), `size` (`'sm' | 'md' | 'lg'`), `variant` (`'solid' | 'outline' | 'ghost'`). Defaults to `type="button"`.
+- `IconButton` — Same orthogonal styling/polymorphic API as `Button`, with required `icon: IconName | IconData` and `label: string` (`aria-label`). Disallows `children`. Hides icon underneath the spinner when `loading`.
+
+### Layout
+- `Container` — `as`, `cap` (`.container-cap-<bp>`), `fluid` (`boolean | Breakpoint`), `ref`.
+- `Row` — `as`, `cols` (1–6 or `'auto'`, responsive), `gap`, `gapX`, `gapY` (0–8, responsive), `ref`.
+- `Col` — `as`, `offset` (0–11, responsive), `order` (0–5 / `'first'` / `'last'`, responsive), `span` (1–12 / `'auto'` / `'fill'`, responsive), `ref`.
+- `Hstack` / `Vstack` — `as`, `gap`, `gapX`, `gapY` (0–8, responsive), `nowrap`, `ref`.
+
+### Media
+- `Icon` — `flip` (`'horizontal' | 'vertical' | 'both'`), `label` (omitted = `aria-hidden="true"`, provided = `role="img"` + `aria-label`), `name` (`IconName | IconData`), `ref`, `rotate` (`90 | 180 | 270`), `rtlFlip`, `size` (`'xs' | 'sm' | 'md' | 'lg' | 'xl' | number | string`), `spin`.
+
+### Developer Tools (hidden outside dev unless `alwaysShow`)
+- `Debug` — `alwaysShow`, `data`, `highlighter`, `icon`, `maxHeight`, `ref`, `shikiTheme`, `title`.
+- `DevMqHelper` — `alwaysShow`, `position`, `ref`.
+- `DevNote` — `alwaysShow`, `children`, `icon`, `ref`, `title`.
+- `DevToolbar` — `alwaysShow`, `children`, `collapsible`, `offset`, `ref`, `sticky`, `title`, `zIndex`.
+
+## Runtime Utilities
+
+- Locale & RTL: `configureLocale`, `setLocaleContext` (SSR-safe per-request/subtree override), `getLocaleConfig`, `getLocale`, `getDir`, `isRtl`, `isRtlLocale`.
+- Icons: `configureIcons`, `registerIcons`, `getIconConfig`, `resolveIcon`, `BUILTIN_ICONS`, `ICON_SLOT_PRESETS`.
+- Debug highlighting: `registerDebugHighlighter`.
+
+## WCAG 2.2 Conventions
+
+- Native semantics first (`<button type="button">`, `<a href>`, native CSS `outline` on `:focus-visible`).
+- Required accessible `label` on `IconButton`.
+- Respects `prefers-reduced-motion: reduce` and logical CSS properties for RTL (`dir="rtl"`).
+- Always use generic placeholder data (e.g. `Alex Rivera`, `alex@example.com`).

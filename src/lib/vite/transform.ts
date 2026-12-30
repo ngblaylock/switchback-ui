@@ -1,4 +1,5 @@
 import { parse } from 'svelte/compiler';
+import { buildSourceMap, type V3SourceMap } from './sourcemap.js';
 import type { ResolvedComponentsOptions, SwitchbackComponentSource } from './types.js';
 
 interface TextEdit {
@@ -56,13 +57,19 @@ function maskScriptBlocks(code: string): string {
   );
 }
 
-function parseTemplateAst(code: string): ParsedSvelteAst {
+function parseTemplateAst(code: string): { ast: ParsedSvelteAst; parsedScripts: boolean } {
   const styleMasked = maskStyleBlocks(code);
   try {
-    return parse(styleMasked, { modern: true }) as unknown as ParsedSvelteAst;
+    return {
+      ast: parse(styleMasked, { modern: true }) as unknown as ParsedSvelteAst,
+      parsedScripts: true
+    };
   } catch {
     const fullyMasked = maskScriptBlocks(styleMasked);
-    return parse(fullyMasked, { modern: true }) as unknown as ParsedSvelteAst;
+    return {
+      ast: parse(fullyMasked, { modern: true }) as unknown as ParsedSvelteAst,
+      parsedScripts: false
+    };
   }
 }
 
@@ -80,6 +87,183 @@ function walkAst(node: unknown, visit: (node: AstNode) => void): void {
     } else if (value && typeof value === 'object' && typeof (value as AstNode).type === 'string') {
       walkAst(value, visit);
     }
+  }
+}
+
+function stripJsCommentsAndStrings(source: string): string {
+  return source.replace(
+    /"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|`(?:\\[\s\S]|[^`\\])*`|\/\/[^\n]*|\/\*[\s\S]*?\*\//g,
+    ' '
+  );
+}
+
+const NON_REF_TS_PREFIX =
+  /^TS(?:Type|Interface|Method|Property|Index|Call|Construct|Module|Namespace|Import|Enum)/;
+
+/**
+ * Walks an ESTree AST subtree and invokes `onIdentifier` for every runtime identifier
+ * reference, skipping member property names, object/method keys, declarations, imports,
+ * labels, and TypeScript type-only nodes.
+ */
+function walkExpressionIdentifiers(node: unknown, onIdentifier: (name: string) => void): void {
+  if (!node || typeof node !== 'object') return;
+  if (Array.isArray(node)) {
+    for (const item of node) {
+      walkExpressionIdentifiers(item, onIdentifier);
+    }
+    return;
+  }
+
+  const astNode = node as Record<string, unknown>;
+  const type = astNode.type;
+  if (typeof type !== 'string') return;
+
+  if (
+    type === 'ImportDeclaration' ||
+    type === 'ImportSpecifier' ||
+    type === 'ImportDefaultSpecifier' ||
+    type === 'ImportNamespaceSpecifier' ||
+    type === 'ExportNamedDeclaration' ||
+    type === 'ExportSpecifier' ||
+    type === 'Literal' ||
+    type === 'TemplateElement' ||
+    type === 'Text' ||
+    type === 'Comment' ||
+    type === 'Style' ||
+    NON_REF_TS_PREFIX.test(type)
+  ) {
+    return;
+  }
+
+  if (type === 'Identifier' && typeof astNode.name === 'string') {
+    onIdentifier(astNode.name);
+    return;
+  }
+
+  if (type === 'MemberExpression') {
+    walkExpressionIdentifiers(astNode.object, onIdentifier);
+    if (astNode.computed === true) {
+      walkExpressionIdentifiers(astNode.property, onIdentifier);
+    }
+    return;
+  }
+
+  if (type === 'Property' || type === 'MethodDefinition' || type === 'PropertyDefinition') {
+    if (astNode.computed === true) {
+      walkExpressionIdentifiers(astNode.key, onIdentifier);
+    }
+    walkExpressionIdentifiers(astNode.value, onIdentifier);
+    return;
+  }
+
+  if (type === 'VariableDeclarator') {
+    walkExpressionIdentifiers(astNode.init, onIdentifier);
+    return;
+  }
+
+  if (type === 'FunctionDeclaration' || type === 'ClassDeclaration') {
+    walkExpressionIdentifiers(astNode.superClass, onIdentifier);
+    walkExpressionIdentifiers(astNode.body, onIdentifier);
+    return;
+  }
+
+  if (type === 'LabeledStatement') {
+    walkExpressionIdentifiers(astNode.body, onIdentifier);
+    return;
+  }
+
+  for (const [key, value] of Object.entries(astNode)) {
+    if (
+      key === 'type' ||
+      key === 'start' ||
+      key === 'end' ||
+      key === 'loc' ||
+      key === 'typeAnnotation' ||
+      key === 'typeParameters' ||
+      key === 'returnType' ||
+      key === 'superTypeParameters'
+    ) {
+      continue;
+    }
+    walkExpressionIdentifiers(value, onIdentifier);
+  }
+}
+
+/**
+ * Walks a Svelte template fragment collecting identifiers only inside executable
+ * expressions (never inside template text nodes, comments, or string literals).
+ */
+function walkTemplateIdentifiers(node: unknown, onIdentifier: (name: string) => void): void {
+  if (!node || typeof node !== 'object') return;
+  if (Array.isArray(node)) {
+    for (const item of node) {
+      walkTemplateIdentifiers(item, onIdentifier);
+    }
+    return;
+  }
+
+  const astNode = node as Record<string, unknown>;
+  const type = astNode.type;
+  if (typeof type !== 'string') return;
+
+  if (type === 'Text' || type === 'Comment' || type === 'Style') return;
+
+  if (
+    type === 'ExpressionTag' ||
+    type === 'BindDirective' ||
+    type === 'OnDirective' ||
+    type === 'UseDirective' ||
+    type === 'TransitionDirective' ||
+    type === 'AnimateDirective' ||
+    type === 'StyleDirective' ||
+    type === 'ClassDirective' ||
+    type === 'SpreadAttribute' ||
+    type === 'RenderTag' ||
+    type === 'HtmlTag' ||
+    type === 'DebugTag'
+  ) {
+    walkExpressionIdentifiers(astNode.expression, onIdentifier);
+    walkExpressionIdentifiers(astNode.arguments, onIdentifier);
+    return;
+  }
+
+  if (type === 'IfBlock') {
+    walkExpressionIdentifiers(astNode.test, onIdentifier);
+    walkTemplateIdentifiers(astNode.consequent, onIdentifier);
+    walkTemplateIdentifiers(astNode.alternate, onIdentifier);
+    return;
+  }
+
+  if (type === 'EachBlock') {
+    walkExpressionIdentifiers(astNode.expression, onIdentifier);
+    walkExpressionIdentifiers(astNode.key, onIdentifier);
+    walkTemplateIdentifiers(astNode.body, onIdentifier);
+    walkTemplateIdentifiers(astNode.fallback, onIdentifier);
+    return;
+  }
+
+  if (type === 'AwaitBlock') {
+    walkExpressionIdentifiers(astNode.expression, onIdentifier);
+    walkTemplateIdentifiers(astNode.pending, onIdentifier);
+    walkTemplateIdentifiers(astNode.then, onIdentifier);
+    walkTemplateIdentifiers(astNode.catch, onIdentifier);
+    return;
+  }
+
+  if (type === 'KeyBlock') {
+    walkExpressionIdentifiers(astNode.expression, onIdentifier);
+    walkTemplateIdentifiers(astNode.fragment, onIdentifier);
+    return;
+  }
+
+  if (type === 'SvelteComponent' || type === 'SvelteElement') {
+    walkExpressionIdentifiers(astNode.expression, onIdentifier);
+    walkExpressionIdentifiers(astNode.tag, onIdentifier);
+  }
+
+  for (const [key, value] of Object.entries(astNode)) {
+    if (key === 'type' || key === 'start' || key === 'end' || key === 'loc') continue;
+    walkTemplateIdentifiers(value, onIdentifier);
   }
 }
 
@@ -314,15 +498,15 @@ function collectDefaultPropEdits(
  */
 export function transformSvelteCode(
   code: string,
-  _id: string,
+  id: string,
   components: Map<string, SwitchbackComponentSource>,
   options: ResolvedComponentsOptions
-): { code: string; map: null } | null {
+): { code: string; map: V3SourceMap } | null {
   const prefix = options.autoImportPrefix;
   const hasDefaults = Object.keys(options.defaults).length > 0;
   if (prefix === false && !hasDefaults) return null;
 
-  const ast = parseTemplateAst(code);
+  const { ast, parsedScripts } = parseTemplateAst(code);
   const scriptImports = collectSwitchbackScriptImports(code);
 
   const edits: TextEdit[] = [];
@@ -369,22 +553,34 @@ export function transformSvelteCode(
     }
   });
 
-  // Also scan non-comment expressions/scripts for prefixed component references (e.g. `this={SButton}`)
+  // Also collect prefixed component identifier references inside scripts & template expressions
+  // (e.g. `const Comp = SButton` or `this={SButton}`), ignoring text, comments, strings, styles, and `.prop`
   if (prefix !== false && components.size > 0) {
-    const codeWithoutComments = code
-      .replace(/<!--[\s\S]*?-->/g, '')
-      .replace(
-        /(<script\b[^>]*>)([\s\S]*?)(<\/script>)/gi,
-        (_, open: string, body: string, close: string) => `${open}${stripJsComments(body)}${close}`
-      );
-
-    const prefixedRe = new RegExp(`\\b${escapeRegExp(prefix)}([A-Z]\\w*)\\b`, 'g');
-    for (const match of codeWithoutComments.matchAll(prefixedRe)) {
-      const comp = components.get(match[1]);
-      if (comp && !isAlreadyDeclaredOrImported(code, match[0])) {
+    const recordIdentifier = (ident: string) => {
+      if (!ident.startsWith(prefix) || ident.length <= prefix.length) return;
+      const compName = ident.slice(prefix.length);
+      const comp = components.get(compName);
+      if (comp && !isAlreadyDeclaredOrImported(code, ident)) {
         neededAutoImports.set(comp.name, comp);
       }
+    };
+
+    if (parsedScripts) {
+      walkExpressionIdentifiers(ast.instance?.content, recordIdentifier);
+      walkExpressionIdentifiers(ast.module?.content, recordIdentifier);
+    } else {
+      const prefixedRe = new RegExp(`(?<!\\.)\\b${escapeRegExp(prefix)}([A-Z]\\w*)\\b`, 'g');
+      const scriptRegex = /<script\b[^>]*>([\s\S]*?)<\/script>/gi;
+      let scriptMatch: RegExpExecArray | null;
+      while ((scriptMatch = scriptRegex.exec(code)) !== null) {
+        const cleanedScript = stripJsCommentsAndStrings(scriptMatch[1]);
+        for (const match of cleanedScript.matchAll(prefixedRe)) {
+          recordIdentifier(match[0]);
+        }
+      }
     }
+
+    walkTemplateIdentifiers(ast.fragment, recordIdentifier);
   }
 
   if (neededAutoImports.size > 0 && prefix !== false) {
@@ -434,5 +630,5 @@ export function transformSvelteCode(
     transformed = transformed.slice(0, edit.start) + edit.text + transformed.slice(edit.end);
   }
 
-  return { code: transformed, map: null };
+  return { code: transformed, map: buildSourceMap(code, edits, id) };
 }

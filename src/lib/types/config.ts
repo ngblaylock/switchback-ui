@@ -1,8 +1,4 @@
-import type { SwitchbackTypeOverrides } from './layout.js';
-
-type ResolveSwitchbackType<K extends string, Default> = K extends keyof SwitchbackTypeOverrides
-  ? SwitchbackTypeOverrides[K]
-  : Default;
+import type { ResolveSwitchbackType } from './layout.js';
 
 /** Built-in semantic color roles defined by Switchback UI's `$colors` map. */
 export type DefaultColorRole = 'accent' | 'brand' | 'danger' | 'info' | 'success' | 'warning';

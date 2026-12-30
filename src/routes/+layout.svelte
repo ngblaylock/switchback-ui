@@ -18,17 +18,37 @@
     document.documentElement.dataset.theme = mode;
   }
 
+  function readSavedTheme(): ThemeMode | null {
+    try {
+      const saved = localStorage.getItem('switchback-outline-theme');
+      if (saved === 'light' || saved === 'dark' || saved === 'system') {
+        return saved;
+      }
+    } catch {
+      // Storage unavailable in restricted/sandboxed contexts
+    }
+    return null;
+  }
+
+  function writeSavedTheme(mode: ThemeMode) {
+    try {
+      localStorage.setItem('switchback-outline-theme', mode);
+    } catch {
+      // Storage unavailable in restricted/sandboxed contexts
+    }
+  }
+
   function setTheme(mode: ThemeMode) {
     themeMode = mode;
     if (typeof window !== 'undefined') {
-      localStorage.setItem('switchback-outline-theme', mode);
+      writeSavedTheme(mode);
     }
     applyTheme(mode);
   }
 
   $effect(() => {
-    const saved = localStorage.getItem('switchback-outline-theme');
-    if (saved === 'light' || saved === 'dark' || saved === 'system') {
+    const saved = readSavedTheme();
+    if (saved) {
       themeMode = saved;
     }
     applyTheme(themeMode);

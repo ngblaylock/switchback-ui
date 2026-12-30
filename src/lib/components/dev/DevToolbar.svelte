@@ -1,5 +1,24 @@
+<script
+  module
+  lang="ts"
+>
+  const activeOffsets: Array<{ id: symbol; offset: string }> = [];
+
+  function syncDevToolbarOffset(): void {
+    if (typeof document === 'undefined') return;
+    const root = document.documentElement;
+    const last = activeOffsets[activeOffsets.length - 1];
+    if (last) {
+      root.style.setProperty('--s-dev-toolbar-offset', last.offset);
+    } else {
+      root.style.removeProperty('--s-dev-toolbar-offset');
+    }
+  }
+</script>
+
 <script lang="ts">
   import type { DevToolbarProps } from '../../types/dev.js';
+  import Icon from '../media/Icon.svelte';
 
   let {
     alwaysShow = false,
@@ -14,25 +33,37 @@
     ...rest
   }: DevToolbarProps = $props();
 
+  const instanceId = Symbol('dev-toolbar');
   const isVisible = $derived(Boolean(import.meta.env?.DEV) || alwaysShow);
+  let expanded = $state(false);
 
   $effect(() => {
     if (typeof document === 'undefined' || !isVisible || offset === false) {
       return;
     }
 
-    const root = document.documentElement;
-    const previous = root.style.getPropertyValue('--s-dev-toolbar-offset');
-    root.style.setProperty('--s-dev-toolbar-offset', offset);
+    const existingIndex = activeOffsets.findIndex((entry) => entry.id === instanceId);
+    if (existingIndex !== -1) {
+      activeOffsets[existingIndex].offset = offset;
+    } else {
+      activeOffsets.push({ id: instanceId, offset });
+    }
+    syncDevToolbarOffset();
 
     return () => {
-      if (previous) {
-        root.style.setProperty('--s-dev-toolbar-offset', previous);
-      } else {
-        root.style.removeProperty('--s-dev-toolbar-offset');
+      const idx = activeOffsets.findIndex((entry) => entry.id === instanceId);
+      if (idx !== -1) {
+        activeOffsets.splice(idx, 1);
       }
+      syncDevToolbarOffset();
     };
   });
+
+  function handleKeydown(event: KeyboardEvent): void {
+    if (collapsible && expanded && event.key === 'Escape') {
+      expanded = false;
+    }
+  }
 </script>
 
 {#snippet toolbarContent()}
@@ -46,11 +77,26 @@
         {/if}
       </div>
 
-      {#if children}
-        <div class="dev-toolbar-actions">
+      <div class="dev-toolbar-actions">
+        {#if children}
           {@render children()}
-        </div>
-      {/if}
+        {/if}
+
+        {#if collapsible}
+          <button
+            type="button"
+            class="dev-toolbar-toggle"
+            aria-expanded={expanded}
+            aria-label={expanded ? 'Collapse developer toolbar' : 'Expand developer toolbar'}
+            onclick={() => (expanded = !expanded)}
+          >
+            <Icon
+              name={expanded ? 'chevron-up' : 'chevron-down'}
+              size="xs"
+            />
+          </button>
+        {/if}
+      </div>
     </div>
   </div>
 {/snippet}
@@ -64,7 +110,9 @@
         sticky ? 'dev-toolbar-sticky' : undefined,
         className
       ]}
+      data-expanded={expanded ? '' : undefined}
       style:z-index={zIndex}
+      onkeydown={handleKeydown}
       {...rest}
     >
       <div class="dev-toolbar-collapse">

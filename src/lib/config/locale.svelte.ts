@@ -1,9 +1,12 @@
+import { getContext, hasContext, setContext } from 'svelte';
 import type { LocaleConfig, ResolvedDirection, TextDirection } from '../types/config.js';
 
 interface InternalLocaleConfig {
   dir: TextDirection;
   locale: string | undefined;
 }
+
+const LOCALE_CONTEXT_KEY = Symbol('switchback-locale');
 
 const RTL_LANGUAGES = new Set([
   'ar',
@@ -32,6 +35,18 @@ let revision = $state(0);
 
 function bumpRevision(): void {
   revision += 1;
+}
+
+function getActiveLocaleConfig(): InternalLocaleConfig {
+  try {
+    if (hasContext(LOCALE_CONTEXT_KEY)) {
+      return getContext<InternalLocaleConfig>(LOCALE_CONTEXT_KEY);
+    }
+  } catch {
+    // Called outside component initialization — fall back to global config
+  }
+  void revision;
+  return config;
 }
 
 /**
@@ -76,6 +91,10 @@ export function isRtlLocale(locale: string): boolean {
  *
  * When using `switchback-ui/vite` with `locale` or `dir`, this is called automatically via
  * `virtual:switchback/config` before your app renders.
+ *
+ * **SSR safety:** Do not call this per-request on the server, as it updates module-level defaults
+ * shared across concurrent requests. Use `setLocaleContext()` inside your root `+layout.svelte`
+ * for per-request or per-subtree locale overrides.
  */
 export function configureLocale(options: LocaleConfig): void {
   if ('locale' in options) {
@@ -87,27 +106,44 @@ export function configureLocale(options: LocaleConfig): void {
   bumpRevision();
 }
 
-/** Returns a reactive read-only snapshot of the configured locale and direction settings. */
+/**
+ * Registers an SSR-safe, reactive locale and text direction context for the current component
+ * subtree without mutating module-level defaults. Call during component initialization
+ * (e.g. in a root `+layout.svelte` for per-request server-rendered locales).
+ */
+export function setLocaleContext(options: LocaleConfig): Readonly<{
+  dir: TextDirection;
+  locale: string | undefined;
+}> {
+  const state = $state<InternalLocaleConfig>({
+    dir: options.dir ?? config.dir,
+    locale: 'locale' in options ? options.locale?.trim() || undefined : config.locale
+  });
+  setContext(LOCALE_CONTEXT_KEY, state);
+  return state;
+}
+
+/** Returns a reactive read-only snapshot of the active locale and direction settings. */
 export function getLocaleConfig(): Readonly<{
   dir: TextDirection;
   locale: string | undefined;
 }> {
-  void revision;
+  const active = getActiveLocaleConfig();
   return {
-    dir: config.dir,
-    locale: config.locale
+    dir: active.dir,
+    locale: active.locale
   };
 }
 
 /**
  * Resolves the active BCP 47 locale tag:
- * configured `locale` → `document.documentElement.lang` → `navigator.language` → `'en'`.
+ * context/configured `locale` → `document.documentElement.lang` → `navigator.language` → `'en'`.
  */
 export function getLocale(): string {
-  void revision;
+  const active = getActiveLocaleConfig();
 
-  if (config.locale) {
-    return config.locale;
+  if (active.locale) {
+    return active.locale;
   }
 
   if (typeof document !== 'undefined') {
@@ -127,10 +163,10 @@ export function getLocale(): string {
  * explicit `dir` → `<html dir>` (when `dir` is `'auto'`) → locale script inference → `'ltr'`.
  */
 export function getDir(): ResolvedDirection {
-  void revision;
+  const active = getActiveLocaleConfig();
 
-  if (config.dir === 'ltr' || config.dir === 'rtl') {
-    return config.dir;
+  if (active.dir === 'ltr' || active.dir === 'rtl') {
+    return active.dir;
   }
 
   if (typeof document !== 'undefined') {

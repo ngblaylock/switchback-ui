@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { BUILTIN_ICONS } from '../icons/builtins.js';
 import type {
   ResolvedComponentsOptions,
   SwitchbackComponentSource,
@@ -13,6 +14,7 @@ export const DEFAULT_BREAKPOINTS = ['sm', 'md', 'lg', 'xl', 'xxl'] as const;
 export const DEFAULT_SPACERS: readonly (number | string)[] = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 export const DEFAULT_GRID_COLUMNS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
 export const DEFAULT_ROW_COLS = [1, 2, 3, 4, 5, 6] as const;
+export const DEFAULT_ICON_SLOTS: readonly string[] = Object.keys(BUILTIN_ICONS).sort();
 
 interface ResolvedTypeList<T extends string | number> {
   added: T[];
@@ -129,7 +131,7 @@ function buildTypeOverrideEntries(types: SwitchbackTypesOptions): string[] {
   ];
 
   if (types.icons !== undefined) {
-    const icons = resolveTypeList<string>([], types.icons);
+    const icons = resolveTypeList<string>(DEFAULT_ICON_SLOTS, types.icons);
     entries.push(`    icon: ${formatLiteralUnion(icons.finalValues, allowArbitrary)};`);
   }
 

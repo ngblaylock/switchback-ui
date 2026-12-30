@@ -105,11 +105,28 @@ async function getHighlighter() {
   return highlighterPromise;
 }
 
+const warnedThemes = new Set();
+
 export async function highlightJson(code, theme) {
   const highlighter = await getHighlighter();
   const loadedThemes = highlighter.getLoadedThemes();
-  const resolvedDark = theme && loadedThemes.includes(theme) ? theme : ${JSON.stringify(darkTheme)};
-  const resolvedLight = ${JSON.stringify(lightTheme)};
+  let resolvedLight = ${JSON.stringify(lightTheme)};
+  let resolvedDark = ${JSON.stringify(darkTheme)};
+
+  if (theme) {
+    if (loadedThemes.includes(theme)) {
+      resolvedDark = theme;
+    } else if (!warnedThemes.has(theme)) {
+      warnedThemes.add(theme);
+      console.warn(
+        '[switchback-ui] Shiki theme "' +
+          theme +
+          '" is not preloaded for <Debug>. Add it via switchback({ devTools: { darkShikiTheme: "' +
+          theme +
+          '" } }) (or lightShikiTheme) in your Vite config.'
+      );
+    }
+  }
 
   return highlighter.codeToHtml(code, {
     lang: 'json',

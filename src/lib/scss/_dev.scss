@@ -194,6 +194,24 @@ $_p: cfg.$prefix;
       gap: fn.css-var($_p, 'spacer-2');
     }
 
+    .dev-toolbar-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 24px;
+      min-block-size: 24px;
+      padding: 0;
+      border-radius: fn.css-var($_p, 'radius-sm');
+      background-color: fn.css-var($_p, 'dev-header-bg');
+      color: fn.css-var($_p, 'dev-header-on');
+      border: 0;
+      cursor: pointer;
+
+      &:focus-visible {
+        outline-color: fn.css-var($_p, 'dev-on');
+      }
+    }
+
     .dev-toolbar-collapse-container {
       position: relative;
       block-size: fn.css-var($_p, 'dev-toolbar-height');
@@ -216,6 +234,15 @@ $_p: cfg.$prefix;
             transition: opacity fn.css-var($_p, 'duration-base') fn.css-var($_p, 'ease-standard');
           }
 
+          // Allow touch users to tap anywhere on the collapsed strip to expand
+          .dev-toolbar-toggle::after {
+            content: '';
+            position: absolute;
+            inset-inline: 0;
+            inset-block-end: 0;
+            block-size: fn.css-var($_p, 'dev-toolbar-height');
+          }
+
           &:hover,
           &:focus-within {
             transform: translateY(0);
@@ -223,7 +250,23 @@ $_p: cfg.$prefix;
             .dev-toolbar-body {
               opacity: 1;
             }
+
+            .dev-toolbar-toggle::after {
+              content: none;
+            }
           }
+        }
+      }
+
+      &[data-expanded] .dev-toolbar-collapse .dev-toolbar {
+        transform: translateY(0);
+
+        .dev-toolbar-body {
+          opacity: 1;
+        }
+
+        .dev-toolbar-toggle::after {
+          content: none;
         }
       }
     }

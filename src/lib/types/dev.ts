@@ -32,7 +32,11 @@ export interface DebugProps extends Omit<HTMLAttributes<HTMLDivElement>, 'class'
   maxHeight?: string;
   /** Bindable reference to the root `<div>` element. */
   ref?: HTMLDivElement | null;
-  /** Shiki theme name when optional peer `shiki` is installed (defaults to `'material-theme'`). */
+  /**
+   * Optional Shiki theme override when optional peer `shiki` is installed.
+   * When using `switchback-ui/vite`, the requested theme must be preloaded via
+   * `devTools.lightShikiTheme` / `devTools.darkShikiTheme` (defaults to `github-light` / `material-theme`).
+   */
   shikiTheme?: string;
   /** Header label shown in the top-start of the card (defaults to `'Debug'`). */
   title?: string;

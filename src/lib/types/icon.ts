@@ -1,10 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { ClassValue, SVGAttributes } from 'svelte/elements';
-import type { SwitchbackTypeOverrides } from './layout.js';
-
-type ResolveSwitchbackType<K extends string, Default> = K extends keyof SwitchbackTypeOverrides
-  ? SwitchbackTypeOverrides[K]
-  : Default;
+import type { ResolveSwitchbackType } from './layout.js';
 
 /**
  * Iconify-compatible SVG payload rendered directly inside `<Icon>` with zero runtime dependencies.
@@ -87,11 +83,14 @@ export type IconFlip = 'horizontal' | 'vertical' | 'both';
 export type IconRotate = 90 | 180 | 270;
 
 /**
- * Universal icon input accepted by icon-bearing Switchback components
- * (`Button`, `IconButton`, `Alert`, `TextField`, etc.):
+ * Universal icon input accepted by icon-bearing Switchback components that support
+ * custom snippets (e.g. `Alert`, `TextField`):
  * - `IconName` string (`"home"`, `"mdi:open-in-new"`, or a built-in slot)
  * - `IconData` inline SVG payload
  * - Svelte `Snippet` for arbitrary custom markup
+ *
+ * Note: `IconButton` accepts `IconName | IconData` only (`children` is disallowed),
+ * and `Button` composes `<Icon>` directly via `children`.
  */
 export type IconSource = IconName | IconData | Snippet;
 

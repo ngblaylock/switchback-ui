@@ -22,6 +22,11 @@
   const capClass = $derived(cap && cap !== 'xs' ? `container-cap-${cap}` : undefined);
 </script>
 
-<svelte:element this={as} bind:this={ref} class={[containerClass, capClass, className]} {...rest}>
+<svelte:element
+  this={as}
+  bind:this={ref}
+  class={[containerClass, capClass, className]}
+  {...rest}
+>
   {@render children?.()}
 </svelte:element>

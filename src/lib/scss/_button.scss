@@ -149,7 +149,6 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
     &[aria-disabled='true'] {
       opacity: fn.css-var($_p, 'disabled-opacity');
       cursor: not-allowed;
-      pointer-events: none;
     }
 
     // Keep direct-child icons geometrically centered without altering control height
@@ -329,7 +328,6 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
   // --------------------------------------------------------------------------
 
   .button[data-loading]:not([data-loading='false']) {
-    pointer-events: none;
     cursor: progress;
     opacity: fn.css-var($_p, 'button-loading-opacity');
     color: transparent;
@@ -358,6 +356,12 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
     }
   }
 
+  // Hide the icon completely under the centered loading spinner on square icon-only buttons
+  .button-icon[data-loading]:not([data-loading='false']) {
+    #{fn.var-name($_p, 'button-loading-text-opacity')}: 0%;
+    color: transparent;
+  }
+
   @supports (color: color-mix(in oklab, red, white)) {
     .button[data-loading]:not([data-loading='false']) {
       color: color-mix(
@@ -365,6 +369,10 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
         var(#{$_color}) #{fn.css-var($_p, 'button-loading-text-opacity')},
         transparent
       );
+    }
+
+    .button-icon[data-loading]:not([data-loading='false']) {
+      color: transparent;
     }
   }
 }

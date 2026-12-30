@@ -1,5 +1,6 @@
 @use 'sass:list';
 @use 'sass:map';
+@use 'sass:meta';
 @use 'config' as cfg;
 @use 'functions' as fn;
 @use 'mixins' as mx;
@@ -205,22 +206,44 @@ $_shade-stops: (
     @include mx.emit-vars(map.get($theme-config, 'tokens'));
   }
 
-  @if ($mode == 'light' or $mode == 'dark') and map.has-key($theme-config, 'surface') {
+  @if map.has-key($theme-config, 'surface') or map.has-key($theme-config, 'tokens') {
     $theme-surface: map.get($theme-config, 'surface');
     $theme-tokens: map.get($theme-config, 'tokens');
-    $bg-fallback: map.get($theme-surface, 'base');
-    $border-fallback: map.get($theme-surface, 300);
-    $subtle-mix: 12%;
-    $border-mix: 30%;
-    @if $theme-tokens != null {
-      @if map.has-key($theme-tokens, 'subtle-mix') {
-        $subtle-mix: map.get($theme-tokens, 'subtle-mix');
-      }
-      @if map.has-key($theme-tokens, 'subtle-border-mix') {
-        $border-mix: map.get($theme-tokens, 'subtle-border-mix');
+    $bg-fallback: null;
+    $border-fallback: null;
+
+    @if $theme-surface != null and meta.type-of($theme-surface) == 'map' {
+      $bg-fallback: map.get($theme-surface, 'base');
+      $border-fallback: map.get($theme-surface, 300);
+    }
+
+    @if meta.type-of($bg-fallback) != 'color' and $theme-tokens != null {
+      $token-bg: map.get($theme-tokens, 'bg');
+      @if meta.type-of($token-bg) == 'color' {
+        $bg-fallback: $token-bg;
       }
     }
-    @include _emit-subtle-fallbacks($bg-fallback, $border-fallback, $subtle-mix, $border-mix);
+
+    @if meta.type-of($border-fallback) != 'color' and $theme-tokens != null {
+      $token-border: map.get($theme-tokens, 'border-color');
+      @if meta.type-of($token-border) == 'color' {
+        $border-fallback: $token-border;
+      }
+    }
+
+    @if meta.type-of($bg-fallback) == 'color' and meta.type-of($border-fallback) == 'color' {
+      $subtle-mix: 12%;
+      $border-mix: 30%;
+      @if $theme-tokens != null {
+        @if map.has-key($theme-tokens, 'subtle-mix') {
+          $subtle-mix: map.get($theme-tokens, 'subtle-mix');
+        }
+        @if map.has-key($theme-tokens, 'subtle-border-mix') {
+          $border-mix: map.get($theme-tokens, 'subtle-border-mix');
+        }
+      }
+      @include _emit-subtle-fallbacks($bg-fallback, $border-fallback, $subtle-mix, $border-mix);
+    }
   }
 }
 
@@ -233,12 +256,16 @@ $_shade-stops: (
       @include _emit-shade-ramp-fallback($role, $value);
     }
 
-    // 2. Extended data-visualization palette (+ auto WCAG contrast & sRGB 100-900 fallbacks)
-    @each $name, $value in cfg.$resolved-palette {
-      $token-base: 'palette-#{$name}';
-      #{fn.var-name(cfg.$prefix, $token-base)}: #{$value};
-      #{fn.var-name(cfg.$prefix, '#{$token-base}-on')}: #{fn.contrast-color($value)};
-      @include _emit-shade-ramp-fallback($token-base, $value);
+    // 2. Extended data-visualization palette (+ optional 100-900 shade ramps)
+    @if cfg.$enable-palette {
+      @each $name, $value in cfg.$resolved-palette {
+        $token-base: 'palette-#{$name}';
+        #{fn.var-name(cfg.$prefix, $token-base)}: #{$value};
+        #{fn.var-name(cfg.$prefix, '#{$token-base}-on')}: #{fn.contrast-color($value)};
+        @if cfg.$enable-palette-shades {
+          @include _emit-shade-ramp-fallback($token-base, $value);
+        }
+      }
     }
 
     // 3. Brand-derived surface tint controls (`--s-surface-hue` & `--s-surface-tint`)
@@ -355,14 +382,19 @@ $_shade-stops: (
       @each $role, $_ in cfg.$resolved-colors {
         @include _emit-shade-ramp-modern($role);
       }
-      @each $name, $_ in cfg.$resolved-palette {
-        @include _emit-shade-ramp-modern('palette-#{$name}');
+      @if cfg.$enable-palette and cfg.$enable-palette-shades {
+        @each $name, $_ in cfg.$resolved-palette {
+          @include _emit-shade-ramp-modern('palette-#{$name}');
+        }
       }
     }
 
-    :root,
-    [data-theme='light'],
-    [data-theme='dark'] {
+    // Recompute subtle & border mixes on every configured [data-theme] scope so custom themes inherit accurately
+    $subtle-selectors: (':root');
+    @each $name, $_ in cfg.$resolved-themes {
+      $subtle-selectors: list.append($subtle-selectors, "[data-theme='#{$name}']", comma);
+    }
+    #{$subtle-selectors} {
       @include _emit-subtle-modern();
     }
 

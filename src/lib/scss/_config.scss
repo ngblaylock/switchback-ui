@@ -522,6 +522,18 @@ $resolved-buttons: fn.resolve-map($_default-buttons, $buttons);
 /// Whether developer tool styles (`.dev-*`) are emitted in the compiled stylesheet.
 $enable-dev: true !default;
 
+/// Whether the 12-column responsive Flexbox grid (`.row`, `.col-*`, `.offset-*`, `.order-*`) is emitted.
+$enable-grid: true !default;
+
+/// Whether the extended non-semantic data-viz palette (`--s-palette-*`, `--s-palette-*-on`) is emitted.
+$enable-palette: true !default;
+
+/// Whether 9-step `100`–`900` shade ramps are emitted for the extended `$palette` hues (set to `false` to trim CSS).
+$enable-palette-shades: true !default;
+
+/// Whether utility classes (`src/lib/scss/_utilities.scss`) are emitted.
+$enable-utilities: true !default;
+
 /// Developer tools tokens (`DevToolbar`, `DevMqHelper`, `DevNote`, `Debug`).
 $_default-dev: (
   'color': fn.css-var($prefix, 'palette-pink', #a60c4c),

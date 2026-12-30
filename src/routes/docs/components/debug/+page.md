@@ -51,18 +51,18 @@ Pass any Svelte 5 `$state` or `$derived` value to `data` to inspect updates live
 
 ### Props
 
-| Prop          | Type                             | Default            | Description                                                                              |
-| :------------ | :------------------------------- | :----------------- | :--------------------------------------------------------------------------------------- |
-| `alwaysShow`  | `boolean`                        | `false`            | Render outside development builds too (e.g. staging or docs; always visible in dev).     |
-| `class`       | `ClassValue`                     | `undefined`        | Additional CSS classes merged after `.dev-debug`.                                        |
-| `data`        | `unknown`                        | _required_         | Any JavaScript value to serialize and inspect.                                           |
-| `highlighter` | `DebugHighlighter`               | `undefined`        | Optional per-instance async syntax highlighter overriding the registered `shiki` loader. |
-| `icon`        | `IconName \| IconData \| false`  | `'bug'`            | Leading icon inside the header bar, or `false` to hide it.                               |
-| `maxHeight`   | `string`                         | `'300px'`          | Maximum block size of the scrollable `<pre>` area (`--s-dev-debug-max-height`).          |
-| `ref`         | `HTMLDivElement \| null`         | `null`             | `$bindable` DOM `<div>` element reference.                                               |
-| `shikiTheme`  | `string`                         | `'material-theme'` | Shiki theme used when optional peer `shiki` is installed.                                |
-| `title`       | `string`                         | `'Debug'`          | Header label shown at the start of the card.                                             |
-| `...rest`     | `HTMLAttributes<HTMLDivElement>` | —                  | Forwarded to the root `.dev-debug` `<div>`.                                              |
+| Prop          | Type                             | Default     | Description                                                                               |
+| :------------ | :------------------------------- | :---------- | :---------------------------------------------------------------------------------------- |
+| `alwaysShow`  | `boolean`                        | `false`     | Render outside development builds too (e.g. staging or docs; always visible in dev).      |
+| `class`       | `ClassValue`                     | `undefined` | Additional CSS classes merged after `.dev-debug`.                                         |
+| `data`        | `unknown`                        | _required_  | Any JavaScript value to serialize and inspect.                                            |
+| `highlighter` | `DebugHighlighter`               | `undefined` | Optional per-instance async syntax highlighter overriding the registered `shiki` loader.  |
+| `icon`        | `IconName \| IconData \| false`  | `'bug'`     | Leading icon inside the header bar, or `false` to hide it.                                |
+| `maxHeight`   | `string`                         | `'300px'`   | Maximum block size of the scrollable `<pre>` area (`--s-dev-debug-max-height`).           |
+| `ref`         | `HTMLDivElement \| null`         | `null`      | `$bindable` DOM `<div>` element reference.                                                |
+| `shikiTheme`  | `string`                         | `undefined` | Optional Shiki theme override (must be preloaded via `devTools` in `switchback-ui/vite`). |
+| `title`       | `string`                         | `'Debug'`   | Header label shown at the start of the card.                                              |
+| `...rest`     | `HTMLAttributes<HTMLDivElement>` | —           | Forwarded to the root `.dev-debug` `<div>`.                                               |
 
 ### CSS Custom Properties
 

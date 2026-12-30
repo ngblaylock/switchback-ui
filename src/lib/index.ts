@@ -18,7 +18,8 @@ export {
   getLocale,
   getLocaleConfig,
   isRtl,
-  isRtlLocale
+  isRtlLocale,
+  setLocaleContext
 } from './config/locale.svelte.js';
 export { BUILTIN_ICONS } from './icons/builtins.js';
 export { ICON_SLOT_PRESETS } from './icons/presets.js';

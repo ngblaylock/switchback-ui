@@ -48,7 +48,7 @@ Whenever `DevToolbar` is visible (and `offset !== false`), it sets `--s-dev-tool
 
 ## Accessibility (WCAG 2.2)
 
-- **Keyboard reveal:** Collapsible toolbars expand on `:focus-within` as well as `:hover`, so keyboard users tabbing into toolbar controls see the full bar automatically.
+- **Keyboard & touch reveal:** Collapsible toolbars include a native toggle button (`aria-expanded`), expand on `:focus-within` and `:hover`, tap to expand on touch devices, and collapse with `Escape`.
 - **Reduced motion:** Collapse/expand transitions consume `--s-duration-base`, which automatically collapses to `0ms` under `prefers-reduced-motion: reduce`.
 
 ## API Reference

@@ -78,6 +78,7 @@
     bind:this={ref}
     aria-disabled={isInactive ? 'true' : elementRest['aria-disabled']}
     aria-busy={ariaBusy}
+    tabindex={isInactive ? -1 : elementRest.tabindex}
     data-loading={loadingAttr}
     class={classes}
     onclick={handleInactiveClick}

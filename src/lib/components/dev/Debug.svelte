@@ -11,7 +11,7 @@
     icon = 'bug',
     maxHeight = '300px',
     ref = $bindable(null),
-    shikiTheme = 'material-theme',
+    shikiTheme,
     title = 'Debug',
     ...rest
   }: DebugProps = $props();

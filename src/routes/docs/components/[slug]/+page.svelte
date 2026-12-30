@@ -1,17 +1,17 @@
 <script lang="ts">
   import type { PageProps } from './$types';
-  import { tocState } from '../../toc.svelte';
+  import { setTocItems } from '../../toc.svelte';
 
   let { data }: PageProps = $props();
 
-  $effect(() => {
-    tocState.set([
-      { id: 'overview', label: 'Overview' },
-      { id: 'playground', label: 'Interactive Playground' },
-      { id: 'examples', label: 'Examples & Code' },
-      { id: 'api-reference', label: 'API Reference' }
-    ]);
-  });
+  const tocItems = [
+    { id: 'overview', label: 'Overview' },
+    { id: 'playground', label: 'Interactive Playground' },
+    { id: 'examples', label: 'Examples & Code' },
+    { id: 'api-reference', label: 'API Reference' }
+  ];
+
+  setTocItems(tocItems);
 </script>
 
 <svelte:head>

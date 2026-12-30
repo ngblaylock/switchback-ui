@@ -6,11 +6,7 @@ import type {
   HTMLButtonAttributes
 } from 'svelte/elements';
 import type { IconData, IconName } from './icon.js';
-import type { SwitchbackTypeOverrides } from './layout.js';
-
-type ResolveSwitchbackType<K extends string, Default> = K extends keyof SwitchbackTypeOverrides
-  ? SwitchbackTypeOverrides[K]
-  : Default;
+import type { ResolveSwitchbackType } from './layout.js';
 
 /** Built-in color roles supported by `Button` and `IconButton`. */
 export type DefaultButtonColor =

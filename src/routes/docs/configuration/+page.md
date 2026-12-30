@@ -49,6 +49,12 @@ When using Sass, all configurable defaults live behind one `@use 'switchback-ui/
 - `$prefix` — CSS variable prefix (`'s'` → `--s-*`)
 - `$colors`, `$palette`, `$brand-role`, `$surface-hue`, `$surface-tint`, `$surface`, `$themes`
 - `$spacers` (`0`–`8`), `$radii`, `$typography`, `$borders`, `$focus`, `$elevation`, `$motion`, `$z-index`, `$controls`, `$icons`, `$buttons`, `$dev`, `$breakpoints`, `$grid`, `$stacks`
+- **Feature flags (opt-in/opt-out CSS weight):**
+  - `$enable-dev: true` — emit developer tool styles (`.dev-*`)
+  - `$enable-grid: true` — emit the 12-column responsive Flexbox grid (`.row`, `.col-*`, `.offset-*`, `.order-*`)
+  - `$enable-palette: true` — emit extended non-semantic data-viz palette tokens (`--s-palette-*`, `--s-palette-*-on`)
+  - `$enable-palette-shades: true` — emit 9-step `100`–`900` shade ramps for the 13 `$palette` hues (set to `false` to trim CSS when extended ramps aren't needed)
+  - `$enable-utilities: true` — emit utility classes (`_utilities.scss`)
 
 ## Vite plugin (`switchback-ui/vite`)
 
@@ -195,10 +201,13 @@ switchback({
 The plugin bootstraps `configureLocale()` automatically via `virtual:switchback/config` for both SSR and client rendering. You can also configure or read locale and direction reactively at runtime (with or without the Vite plugin):
 
 ```ts
-import { configureLocale, getDir, getLocale, isRtl } from 'switchback-ui';
+import { configureLocale, getDir, getLocale, isRtl, setLocaleContext } from 'switchback-ui';
 
-// Update dynamically (e.g. from a user language switcher)
+// Global client/boot-time default (avoid calling per-request during SSR)
 configureLocale({ locale: 'ar-SA', dir: 'auto' });
+
+// SSR-safe per-request / per-subtree override inside +layout.svelte
+setLocaleContext({ locale: data.locale, dir: 'auto' });
 
 getLocale(); // 'ar-SA'
 getDir(); // 'rtl' (inferred from 'ar-SA' when dir is 'auto')

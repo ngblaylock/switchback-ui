@@ -27,7 +27,7 @@ Place every new component into this consistent structure:
 - **Svelte 5.57+ idioms only:** Use `$props`, `$state`, `$derived`, `$effect`, `$bindable`, and `Snippet`. Never use Svelte 4 syntax (`export let`, `<slot>`, `createEventDispatcher`), deprecated `class:foo={cond}` (use `class={['base', { foo: cond }]}`), or `{@const ...}` in runes mode.
 - **Zero SvelteKit dependency in `src/lib/`:** Never import `$app/*` in library code. Use `typeof window !== 'undefined'` or `$effect` for browser-only logic.
 - **Concise, Svelte-idiomatic props:**
-  - Bare booleans (`disabled`, `loading`, `fluid`, `shown`) — no `is*` prefixes.
+  - Bare booleans (`disabled`, `loading`, `fluid`, `alwaysShow`) — no `is*` prefixes.
   - Polymorphic `href` (renders `<a>` when provided) and `as` for custom HTML tag overrides, with bindable `ref = $bindable(null)`.
   - Single responsive map props (`span`, `cols`, `offset`, `order`, `gap`, `gapX`, `gapY`) where responsive behavior applies.
   - Offer one clear way per feature rather than dual overlapping APIs.

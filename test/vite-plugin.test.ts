@@ -147,6 +147,28 @@ describe('generateDeclarationContent & writeDeclarationFile', () => {
     expect(dts).toContain("const SDebug: typeof import('switchback-ui').Debug;");
   });
 
+  it('preserves built-in IconSlotName values when types.icons extends defaults and allows replace', () => {
+    const extendedOptions = resolveComponentsOptions({
+      types: {
+        icons: ['home']
+      }
+    });
+    const extendedDts = generateDeclarationContent(new Map(), extendedOptions);
+    expect(extendedDts).toContain("'bug'");
+    expect(extendedDts).toContain("'close'");
+    expect(extendedDts).toContain("'tools'");
+    expect(extendedDts).toContain("'home'");
+
+    const replacedOptions = resolveComponentsOptions({
+      types: {
+        icons: { replace: ['home', 'close'] }
+      }
+    });
+    const replacedDts = generateDeclarationContent(new Map(), replacedOptions);
+    expect(replacedDts).toContain("icon: 'home' | 'close';");
+    expect(replacedDts).not.toContain("'bug'");
+  });
+
   it('appends (string & {}) when allowArbitrary is true and omits icon unless configured', () => {
     const options = resolveComponentsOptions({
       types: {
@@ -224,12 +246,22 @@ describe('transformSvelteCode — autoImport', () => {
     expect(res2!.code).toContain('let count = $state(0);');
   });
 
-  it('supports custom autoImport prefixes and dynamic script references', () => {
+  it('supports custom autoImport prefixes, dynamic script references, and emits a v3 source map', () => {
     const options = resolveComponentsOptions({ autoImport: { prefix: 'Sb' } });
     const src = `<script lang="ts">\n  const Comp = SbButton;\n</script>\n<Comp>Hi</Comp>`;
     const res = transformSvelteCode(src, 'Dyn.svelte', comps, options);
     expect(res).not.toBeNull();
     expect(res!.code).toContain("import { Button as SbButton } from 'switchback-ui';");
+    expect(res!.map).not.toBeNull();
+    expect(res!.map.version).toBe(3);
+    expect(res!.map.sources).toEqual(['Dyn.svelte']);
+    expect(res!.map.mappings.length).toBeGreaterThan(0);
+  });
+
+  it('does not falsely auto-import from prose text, strings, styles, or member accesses', () => {
+    const options = resolveComponentsOptions({ autoImport: true });
+    const src = `<script lang="ts">\n  const label = 'SButton';\n  const obj = { SIcon: 'x' };\n  const used = obj.SIcon;\n</script>\n<p>Mentioning SButton, SRow, and SCol in prose: {label} {used}</p>\n<style>\n  /* SDebug */\n  .SButton { color: red; }\n</style>`;
+    expect(transformSvelteCode(src, 'NoFalsePositives.svelte', comps, options)).toBeNull();
   });
 
   it('skips identifiers that are already imported or declared locally', () => {
