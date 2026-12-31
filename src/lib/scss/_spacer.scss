@@ -1,0 +1,12 @@
+// ==========================================================================
+// Switchback UI — Spacer (`.spacer`)
+// Empty flex-fill primitive that expands to push sibling items apart.
+// ==========================================================================
+
+@layer switchback.components {
+  .spacer {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+}

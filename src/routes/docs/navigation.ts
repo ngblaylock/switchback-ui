@@ -373,7 +373,7 @@ export const componentGroups: ComponentGroup[] = [
         name: 'Spacer',
         slug: 'spacer',
         group: 'Layout & Grid',
-        aliases: ['Flex Fill'],
+        aliases: ['Flex Fill', 'v-spacer'],
         summary:
           'Empty flex-fill primitive that expands to push sibling items apart inside Hstack, Vstack, and flex bars.'
       },

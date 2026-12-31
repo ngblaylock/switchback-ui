@@ -48,7 +48,7 @@ When using Sass, all configurable defaults live behind one `@use 'switchback-ui/
 
 - `$prefix` — CSS variable prefix (`'s'` → `--s-*`)
 - `$colors`, `$palette`, `$brand-role`, `$surface-hue`, `$surface-tint`, `$surface`, `$themes`
-- `$spacers` (`0`–`8`), `$radii`, `$typography`, `$borders`, `$focus`, `$elevation`, `$motion`, `$z-index`, `$controls`, `$icons`, `$buttons`, `$dev`, `$breakpoints`, `$grid`, `$stacks`
+- `$spacers` (`0`–`8`), `$radii`, `$typography`, `$borders`, `$focus`, `$elevation`, `$motion`, `$z-index`, `$controls`, `$icons`, `$buttons`, `$dev`, `$dividers`, `$breakpoints`, `$grid`, `$stacks`
 - **Feature flags (opt-in/opt-out CSS weight):**
   - `$enable-dev: true` — emit developer tool styles (`.dev-*`)
   - `$enable-grid: true` — emit the 12-column responsive Flexbox grid (`.row`, `.col-*`, `.offset-*`, `.order-*`)

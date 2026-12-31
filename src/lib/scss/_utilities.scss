@@ -277,9 +277,14 @@ $_surface-steps: (100, 200, 300, 400, 500, 600, 700, 800, 900);
     .vr {
       display: inline-block;
       align-self: stretch;
-      inline-size: fn.css-var(cfg.$prefix, 'border-width');
-      min-block-size: 1em;
-      background-color: fn.css-var(cfg.$prefix, 'border-color-strong');
+      inline-size: 0;
+      min-block-size: fn.css-var(cfg.$prefix, 'divider-min-height', 1em);
+      border-inline-start: fn.css-var(
+          cfg.$prefix,
+          'divider-width',
+          fn.css-var(cfg.$prefix, 'border-width')
+        )
+        solid fn.css-var(cfg.$prefix, 'divider-color', fn.css-var(cfg.$prefix, 'border-color'));
     }
 
     .truncate {

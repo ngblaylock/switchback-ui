@@ -6,6 +6,7 @@
     as,
     children,
     class: className,
+    color = 'surface',
     decorative = false,
     inset = false,
     ref = $bindable(null),
@@ -20,6 +21,7 @@
 
   const classes = $derived([
     'divider',
+    color !== 'surface' ? `divider-${color}` : undefined,
     {
       'divider-vertical': vertical,
       'divider-labeled': isLabeled,
@@ -33,14 +35,14 @@
   ]);
 </script>
 
+<!-- Separate branches so void `<hr>` never wraps children during SSR/hydration.
+     Labeled dividers omit `role="separator"` and `aria-hidden` so text, headings,
+     and interactive children keep their native semantics (lines are CSS pseudo-elements). -->
 {#if isLabeled}
   <svelte:element
     this={resolvedTag}
     bind:this={ref}
     class={classes}
-    role={decorative ? undefined : 'separator'}
-    aria-orientation={!decorative && vertical ? 'vertical' : undefined}
-    aria-hidden={decorative ? 'true' : undefined}
     {...rest}
   >
     <span class="divider-label">

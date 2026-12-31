@@ -4,18 +4,21 @@
 // ==========================================================================
 // Switchback UI — Divider (`.divider`)
 // Horizontal (`<hr>`) and vertical separators with optional labels,
-// dashed/dotted variants, and inset spacing.
+// dashed/dotted variants, orthogonal color roles, and inset spacing.
 // ==========================================================================
 
 $_p: cfg.$prefix;
 $_width: fn.css-var($_p, 'divider-width');
 $_style: fn.css-var($_p, 'divider-style');
+$_dot-size: fn.css-var($_p, 'divider-dot-size');
+$_dot-spacing: fn.css-var($_p, 'divider-dot-spacing');
 $_color: var(#{fn.var-name($_p, 'divider-color')}, #{fn.css-var($_p, 'border-color')});
 $_label-color: var(#{fn.var-name($_p, 'divider-label-color')}, #{fn.css-var($_p, 'text-muted')});
 
 @layer switchback.components {
   .divider {
     display: block;
+    flex-shrink: 0;
     align-self: stretch;
     justify-self: stretch;
     inline-size: auto;
@@ -30,10 +33,6 @@ $_label-color: var(#{fn.var-name($_p, 'divider-label-color')}, #{fn.css-var($_p,
     #{fn.var-name($_p, 'divider-style')}: dashed;
   }
 
-  .divider-dotted {
-    #{fn.var-name($_p, 'divider-style')}: dotted;
-  }
-
   .divider-inset {
     margin-inline: fn.css-var($_p, 'divider-inset');
   }
@@ -41,6 +40,7 @@ $_label-color: var(#{fn.var-name($_p, 'divider-label-color')}, #{fn.css-var($_p,
   .divider-vertical {
     display: inline-block;
     align-self: stretch;
+    justify-self: center;
     inline-size: 0;
     block-size: auto;
     min-block-size: fn.css-var($_p, 'divider-min-height');
@@ -85,9 +85,14 @@ $_label-color: var(#{fn.var-name($_p, 'divider-label-color')}, #{fn.css-var($_p,
 
   .divider-label {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: fn.css-var($_p, 'spacer-1');
-    white-space: nowrap;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    text-align: center;
+    overflow-wrap: anywhere;
   }
 
   .divider-vertical.divider-labeled {
@@ -115,6 +120,69 @@ $_label-color: var(#{fn.var-name($_p, 'divider-label-color')}, #{fn.css-var($_p,
 
     &.divider-align-end::after {
       flex: 0 0 fn.css-var($_p, 'spacer-4');
+    }
+  }
+
+  // Spaced circular dots using radial-gradient (avoids tight native border dotted rhythm)
+  .divider-dotted:not(.divider-labeled),
+  .divider-labeled.divider-dotted::before,
+  .divider-labeled.divider-dotted::after {
+    border-block-start: 0;
+    block-size: $_dot-size;
+    background-image: radial-gradient(circle closest-side, $_color 85%, transparent 100%);
+    background-size: $_dot-spacing $_dot-size;
+    background-repeat: repeat-x;
+    background-position: center;
+  }
+
+  .divider-dotted.divider-vertical:not(.divider-labeled),
+  .divider-labeled.divider-dotted.divider-vertical::before,
+  .divider-labeled.divider-dotted.divider-vertical::after {
+    border-inline-start: 0;
+    inline-size: $_dot-size;
+    block-size: auto;
+    background-size: $_dot-size $_dot-spacing;
+    background-repeat: repeat-y;
+  }
+
+  @media (forced-colors: active) {
+    .divider-dotted:not(.divider-labeled),
+    .divider-labeled.divider-dotted::before,
+    .divider-labeled.divider-dotted::after {
+      block-size: 0;
+      background-image: none;
+      border-block-start: $_width dotted CanvasText;
+    }
+
+    .divider-dotted.divider-vertical:not(.divider-labeled),
+    .divider-labeled.divider-dotted.divider-vertical::before,
+    .divider-labeled.divider-dotted.divider-vertical::after {
+      inline-size: 0;
+      block-size: auto;
+      background-image: none;
+      border-block-start: 0;
+      border-inline-start: $_width dotted CanvasText;
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Color roles (orthogonal to orientation, variant, and label alignment)
+  // --------------------------------------------------------------------------
+
+  .divider-surface {
+    #{fn.var-name($_p, 'divider-color')}: fn.css-var($_p, 'border-color');
+    #{fn.var-name($_p, 'divider-label-color')}: fn.css-var($_p, 'text-muted');
+  }
+
+  .divider-inverse {
+    #{fn.var-name($_p, 'divider-color')}: fn.css-var($_p, 'surface-900');
+    #{fn.var-name($_p, 'divider-label-color')}: fn.css-var($_p, 'surface-900');
+  }
+
+  @each $role, $_ in cfg.$resolved-colors {
+    .divider-#{$role} {
+      #{fn.var-name($_p, 'divider-color')}: fn.css-var($_p, '#{$role}-text');
+      #{fn.var-name($_p, 'divider-label-color')}: fn.css-var($_p, '#{$role}-text');
     }
   }
 

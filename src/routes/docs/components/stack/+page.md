@@ -31,7 +31,7 @@ import { Hstack, Vstack } from 'switchback-ui';
 
 ### Horizontal Stacks (`Hstack`)
 
-`Hstack` arranges items horizontally with `align-items: center`, making it ideal for button groups, action bars, inline metadata, and `.vr` vertical rules.
+`Hstack` arranges items horizontally with `align-items: center`, making it ideal for button groups, action bars, inline metadata, [`<Divider vertical />`](/docs/components/divider), and `.vr` vertical rules.
 
 <Demo component="DemoStackHorizontal" />
 

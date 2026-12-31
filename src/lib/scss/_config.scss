@@ -586,12 +586,15 @@ $stacks: () !default;
 $resolved-stacks: fn.resolve-map($_default-stacks, $stacks);
 
 /// Divider layout defaults (`Divider`).
-/// Set `'color'` or `'label-color'` here (or override `--s-divider-color` /
-/// `--s-divider-label-color` in CSS) to override theme-adaptive defaults
-/// (`--s-border-color` and `--s-text-muted`).
+/// `$dividers` emits static `:root` custom properties — use it for non-theme-dependent
+/// values (widths, spacing, dot sizing). For theme-adaptive color overrides (so nested
+/// `[data-theme]` subtrees continue to cascade), override `--s-divider-color` or
+/// `--s-divider-label-color` on `.divider` or `[data-theme]` instead.
 $_default-dividers: (
   'width': fn.css-var($prefix, 'border-width'),
   'style': fn.css-var($prefix, 'border-style'),
+  'dot-size': 2px,
+  'dot-spacing': 8px,
   'margin': fn.css-var($prefix, 'spacer-4'),
   'inset': fn.css-var($prefix, 'spacer-4'),
   'gap': fn.css-var($prefix, 'spacer-3'),

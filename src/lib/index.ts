@@ -10,6 +10,7 @@ export { default as Hstack } from './components/layout/Hstack.svelte';
 export { default as Icon } from './components/media/Icon.svelte';
 export { default as IconButton } from './components/actions/IconButton.svelte';
 export { default as Row } from './components/layout/Row.svelte';
+export { default as Spacer } from './components/layout/Spacer.svelte';
 export { default as Vstack } from './components/layout/Vstack.svelte';
 
 export { registerDebugHighlighter } from './components/dev/shiki.js';
@@ -91,9 +92,11 @@ export type {
   DefaultBreakpoint,
   DefaultColOffset,
   DefaultColSpan,
+  DefaultDividerColor,
   DefaultRowCols,
   DefaultSpacer,
   DividerAlign,
+  DividerColor,
   DividerProps,
   DividerVariant,
   GapValue,
@@ -102,6 +105,7 @@ export type {
   Responsive,
   RowColsValue,
   RowProps,
+  SpacerProps,
   SwitchbackTypeOverrides,
   VstackProps
 } from './types/layout.js';

@@ -119,10 +119,31 @@ interface BaseStackProps extends BaseLayoutProps {
 export interface HstackProps extends BaseStackProps {}
 export interface VstackProps extends BaseStackProps {}
 
+/** Built-in color roles supported by `Divider`. */
+export type DefaultDividerColor =
+  'accent' | 'brand' | 'danger' | 'info' | 'inverse' | 'success' | 'surface' | 'warning';
+
+type DividerColorOverride = ResolveSwitchbackType<'color', never>;
+
+/**
+ * Divider color role (`'surface'` default, `'inverse'`, core semantic roles, or any custom
+ * `$colors` role configured via Sass). Automatically narrows when `SwitchbackTypeOverrides['color']`
+ * (or `SwitchbackTypeOverrides['dividerColor']`) is configured.
+ */
+export type DividerColor = ResolveSwitchbackType<
+  'dividerColor',
+  [DividerColorOverride] extends [never]
+    ? DefaultDividerColor | (string & {})
+    : 'inverse' | 'surface' | DividerColorOverride
+>;
+
 export type DividerAlign = 'center' | 'end' | 'start';
 export type DividerVariant = 'dashed' | 'dotted' | 'solid';
 
-export interface DividerProps extends Omit<HTMLAttributes<HTMLElement>, 'children' | 'class'> {
+export interface DividerProps extends Omit<
+  HTMLAttributes<HTMLElement>,
+  'children' | 'class' | 'color'
+> {
   /** Label alignment when `children` is provided (`'center'` default, `'start'`, or `'end'`). */
   align?: DividerAlign;
   /** HTML tag override (defaults to `'hr'` without children, or `'div'` when labeled). */
@@ -131,7 +152,9 @@ export interface DividerProps extends Omit<HTMLAttributes<HTMLElement>, 'childre
   children?: Snippet;
   /** Additional CSS classes merged after `.divider` classes. */
   class?: ClassValue;
-  /** Hides purely decorative dividers from assistive technology (`aria-hidden="true"`). */
+  /** Semantic or surface color role (defaults to `'surface'`). */
+  color?: DividerColor;
+  /** Hides purely decorative unlabeled dividers from assistive technology (`aria-hidden="true"`). Ignored when `children` is provided so visible labels remain accessible. */
   decorative?: boolean;
   /** Adds inline margin (or block margin when `vertical`) so the divider stops short of edges. */
   inset?: boolean;
@@ -141,4 +164,15 @@ export interface DividerProps extends Omit<HTMLAttributes<HTMLElement>, 'childre
   variant?: DividerVariant;
   /** Renders a vertical separator suitable for `<Hstack>`, toolbars, and side-by-side layouts. */
   vertical?: boolean;
+}
+
+export interface SpacerProps extends Omit<HTMLAttributes<HTMLElement>, 'children' | 'class'> {
+  /** HTML tag rendered for the spacer (defaults to `'div'`). */
+  as?: LayoutElementTag;
+  /** `Spacer` is always empty; pass sibling items around it instead of children. */
+  children?: never;
+  /** Additional CSS classes merged after `.spacer`. */
+  class?: ClassValue;
+  /** Bindable reference to the rendered DOM element. */
+  ref?: HTMLElement | null;
 }
