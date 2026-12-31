@@ -1,4 +1,5 @@
 export { default as Button } from './components/actions/Button.svelte';
+export { Card } from './components/data/card/index.js';
 export { default as Col } from './components/layout/Col.svelte';
 export { default as Container } from './components/layout/Container.svelte';
 export { default as Debug } from './components/dev/Debug.svelte';
@@ -47,6 +48,21 @@ export type {
   IconButtonAsElementProps,
   IconButtonProps
 } from './types/button.js';
+
+export type {
+  CardAsAnchorProps,
+  CardAsElementProps,
+  CardBodyProps,
+  CardColor,
+  CardElementTag,
+  CardElevation,
+  CardFooterProps,
+  CardHeaderProps,
+  CardMediaProps,
+  CardProps,
+  CardVariant,
+  DefaultCardColor
+} from './types/card.js';
 
 export type {
   ColorRole,

@@ -1,0 +1,197 @@
+@use 'config' as cfg;
+@use 'functions' as fn;
+@use 'mixins' as mx;
+
+// ==========================================================================
+// Switchback UI — Card (`.card`, `.card-header`, `.card-body`, `.card-footer`, `.card-media`)
+// Orthogonal class architecture:
+//   .card                         -> default solid surface
+//   .card-{surface|inverse|role}  -> color role
+//   .card-subtle                  -> subtle tinted fill variant
+//   .card-elevation-{1..4}        -> shadow elevation
+// ==========================================================================
+
+$_p: cfg.$prefix;
+
+// Internal role-level custom properties (set by color classes, consumed by variants)
+$_solid-bg: fn.var-name($_p, 'card-solid-bg');
+$_solid-color: fn.var-name($_p, 'card-solid-color');
+$_solid-border: fn.var-name($_p, 'card-solid-border');
+$_solid-section-border: fn.var-name($_p, 'card-solid-section-border');
+$_subtle-bg: fn.var-name($_p, 'card-subtle-bg');
+$_subtle-color: fn.var-name($_p, 'card-subtle-color');
+$_subtle-border: fn.var-name($_p, 'card-subtle-border');
+$_subtle-section-border: fn.var-name($_p, 'card-subtle-section-border');
+
+// Active custom properties (overridable directly by consumers)
+$_bg: fn.var-name($_p, 'card-bg');
+$_color: fn.var-name($_p, 'card-color');
+$_border-color: fn.var-name($_p, 'card-border-color');
+$_section-border: fn.var-name($_p, 'card-section-border');
+$_shadow: fn.var-name($_p, 'card-shadow');
+
+@layer switchback.components {
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    overflow: hidden;
+    background-color: var(#{$_bg}, var(#{$_solid-bg}, #{fn.css-var($_p, 'bg')}));
+    color: var(#{$_color}, var(#{$_solid-color}, #{fn.css-var($_p, 'text')}));
+    border: fn.css-var($_p, 'card-border-width') fn.css-var($_p, 'border-style')
+      var(#{$_border-color}, var(#{$_solid-border}, #{fn.css-var($_p, 'border-color')}));
+    border-radius: fn.css-var($_p, 'card-radius');
+    box-shadow: var(#{$_shadow}, none);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      @include mx.focus-ring;
+    }
+  }
+
+  .card-subtle {
+    #{$_bg}: var(#{$_subtle-bg}, #{fn.css-var($_p, 'bg-subtle')});
+    #{$_color}: var(#{$_subtle-color}, #{fn.css-var($_p, 'text')});
+    #{$_border-color}: var(#{$_subtle-border}, #{fn.css-var($_p, 'border-color')});
+    #{$_section-border}: var(#{$_subtle-section-border}, #{fn.css-var($_p, 'border-color')});
+  }
+
+  a.card,
+  .card:has(.stretched-link) {
+    transition:
+      border-color fn.css-var($_p, 'duration-fast') fn.css-var($_p, 'ease-standard'),
+      box-shadow fn.css-var($_p, 'duration-fast') fn.css-var($_p, 'ease-standard');
+
+    &:hover {
+      border-color: fn.css-var(
+        $_p,
+        'card-hover-border-color',
+        fn.css-var($_p, 'border-color-strong')
+      );
+      box-shadow: fn.css-var($_p, 'card-hover-shadow', fn.css-var($_p, 'elevation-2'));
+    }
+  }
+
+  @for $level from 1 through 4 {
+    .card-elevation-#{$level} {
+      #{$_shadow}: fn.css-var($_p, 'elevation-#{$level}');
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Subcomponents (Header, Body, Footer, Media)
+  // --------------------------------------------------------------------------
+
+  .card-header {
+    padding-block: fn.css-var($_p, 'card-header-padding-y');
+    padding-inline: fn.css-var($_p, 'card-padding-x');
+    border-block-end: fn.css-var($_p, 'card-border-width') fn.css-var($_p, 'border-style')
+      var(#{$_section-border}, var(#{$_solid-section-border}, #{fn.css-var($_p, 'border-color')}));
+
+    > :last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  .card-body {
+    flex: 1 1 auto;
+    padding-block: fn.css-var($_p, 'card-padding-y');
+    padding-inline: fn.css-var($_p, 'card-padding-x');
+
+    > :last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  .card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: fn.css-var($_p, 'card-footer-gap');
+    padding-block: fn.css-var($_p, 'card-footer-padding-y');
+    padding-inline: fn.css-var($_p, 'card-padding-x');
+    border-block-start: fn.css-var($_p, 'card-border-width') fn.css-var($_p, 'border-style')
+      var(#{$_section-border}, var(#{$_solid-section-border}, #{fn.css-var($_p, 'border-color')}));
+
+    > :last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  .card-media {
+    overflow: hidden;
+
+    > img,
+    > picture,
+    > video,
+    > svg {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Color roles (orthogonal to .card-subtle and .card-elevation-*)
+  // --------------------------------------------------------------------------
+
+  .card-surface {
+    #{$_solid-bg}: fn.css-var($_p, 'bg');
+    #{$_solid-color}: fn.css-var($_p, 'text');
+    #{$_solid-border}: fn.css-var($_p, 'border-color');
+    #{$_solid-section-border}: fn.css-var($_p, 'border-color');
+    #{$_subtle-bg}: fn.css-var($_p, 'bg-subtle');
+    #{$_subtle-color}: fn.css-var($_p, 'text');
+    #{$_subtle-border}: fn.css-var($_p, 'border-color');
+    #{$_subtle-section-border}: fn.css-var($_p, 'border-color');
+  }
+
+  .card-inverse {
+    #{$_solid-bg}: fn.css-var($_p, 'surface-900');
+    #{$_solid-color}: fn.css-var($_p, 'surface');
+    #{$_solid-border}: fn.css-var($_p, 'surface-900');
+    #{$_solid-section-border}: fn.css-var($_p, 'surface-700');
+    #{$_subtle-bg}: fn.css-var($_p, 'surface-800');
+    #{$_subtle-color}: fn.css-var($_p, 'surface');
+    #{$_subtle-border}: fn.css-var($_p, 'surface-700');
+    #{$_subtle-section-border}: fn.css-var($_p, 'surface-700');
+
+    a:not(.button) {
+      color: inherit;
+    }
+  }
+
+  @each $role, $_ in cfg.$resolved-colors {
+    .card-#{$role} {
+      #{$_solid-bg}: fn.css-var($_p, $role);
+      #{$_solid-color}: fn.css-var($_p, '#{$role}-on');
+      #{$_solid-border}: fn.css-var($_p, $role);
+      #{$_solid-section-border}: fn.css-var($_p, '#{$role}-700');
+      #{$_subtle-bg}: fn.css-var($_p, '#{$role}-subtle');
+      #{$_subtle-color}: fn.css-var($_p, '#{$role}-text');
+      #{$_subtle-border}: fn.css-var($_p, '#{$role}-border');
+      #{$_subtle-section-border}: fn.css-var($_p, '#{$role}-border');
+
+      &:not(.card-subtle) a:not(.button) {
+        color: inherit;
+      }
+    }
+  }
+
+  @supports (color: color-mix(in oklab, red, white)) {
+    @each $role, $_ in cfg.$resolved-colors {
+      .card-#{$role} {
+        #{$_solid-section-border}: color-mix(
+          in oklab,
+          #{fn.css-var($_p, '#{$role}-on')} 22%,
+          transparent
+        );
+      }
+    }
+  }
+}

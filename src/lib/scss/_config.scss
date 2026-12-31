@@ -603,3 +603,20 @@ $_default-dividers: (
 );
 $dividers: () !default;
 $resolved-dividers: fn.resolve-map($_default-dividers, $dividers);
+
+/// Card layout defaults (`Card`).
+/// `$cards` emits static `:root` custom properties — use it for non-theme-dependent
+/// values (radii, padding, border width). For theme-adaptive color overrides (so nested
+/// `[data-theme]` subtrees continue to cascade), override `--s-card-bg`, `--s-card-color`,
+/// or `--s-card-border-color` on `.card` or `[data-theme]` instead.
+$_default-cards: (
+  'radius': fn.css-var($prefix, 'radius-lg'),
+  'padding-x': fn.css-var($prefix, 'spacer-4'),
+  'padding-y': fn.css-var($prefix, 'spacer-4'),
+  'header-padding-y': fn.css-var($prefix, 'spacer-3'),
+  'footer-padding-y': fn.css-var($prefix, 'spacer-3'),
+  'footer-gap': fn.css-var($prefix, 'spacer-2'),
+  'border-width': fn.css-var($prefix, 'border-width')
+);
+$cards: () !default;
+$resolved-cards: fn.resolve-map($_default-cards, $cards);

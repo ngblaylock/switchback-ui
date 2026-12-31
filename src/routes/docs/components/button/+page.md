@@ -5,6 +5,7 @@ status: Ready
 ---
 
 <script lang="ts">
+  import { DevNote } from 'switchback-ui';
   import Demo from '../../Demo.svelte';
   import PlaygroundButton from './PlaygroundButton.svelte';
 </script>
@@ -12,6 +13,15 @@ status: Ready
 # Button
 
 Action button with `solid`, Bootstrap-style `outline`, and Vuetify-style `ghost` variants, `surface`, `inverse`, and semantic colors, text-input height parity, direct-child `<Icon>` support, width-preserving loading state, and polymorphic `href` rendering.
+
+<DevNote title="Variant TODO">
+  <p>
+    Evaluate button variants before <code>0.1.0</code>: decide whether to keep or drop
+    <code>outline</code> buttons, and whether to add a tinted <code>subtle</code> variant (matching
+    <code>Card</code>'s <code>solid</code> / <code>subtle</code> surface language) alongside
+    <code>ghost</code>.
+  </p>
+</DevNote>
 
 ```ts
 import { Button } from 'switchback-ui';

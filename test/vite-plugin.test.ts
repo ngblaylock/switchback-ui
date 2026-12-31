@@ -43,6 +43,7 @@ describe('extractExportedComponentNames & scanSwitchbackComponents', () => {
   it('scans all Switchback UI components (including dev helpers) from src/lib', () => {
     const comps = makeComponents();
     expect(comps.has('Button')).toBe(true);
+    expect(comps.has('Card')).toBe(true);
     expect(comps.has('IconButton')).toBe(true);
     expect(comps.has('Container')).toBe(true);
     expect(comps.has('Divider')).toBe(true);

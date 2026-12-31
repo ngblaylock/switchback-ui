@@ -86,6 +86,9 @@ export default defineConfig({
 - `Button` — `as`, `children`, `class`, `color` (`'surface'` default, `'inverse'`, semantic roles), `disabled`, `href`, `loading`, `ref` (`$bindable`), `size` (`'sm' | 'md' | 'lg'`), `variant` (`'solid' | 'outline' | 'ghost'`). Defaults to `type="button"`.
 - `IconButton` — Same orthogonal styling/polymorphic API as `Button`, with required `icon: IconName | IconData` and `label: string` (`aria-label`). Disallows `children`. Hides icon underneath the spinner when `loading`.
 
+### Data Display
+- `Card` (`Card.Header`, `Card.Body`, `Card.Footer`, `Card.Media`) — `as`, `children`, `class`, `color` (`'surface'` default, `'inverse'`, semantic roles), `elevation` (`0`–`4`), `href`, `ref`, `variant` (`'solid'` default | `'subtle'`). `Card.Footer` is a horizontal flex row (`--s-card-footer-gap`). Subcomponents accept `as`, `children`, `class`, `ref`.
+
 ### Layout
 - `Container` — `as`, `cap` (`.container-cap-<bp>`), `fluid` (`boolean | Breakpoint`), `ref`.
 - `Divider` — `align` (`'start' | 'center' | 'end'`), `as`, `children` (optional label/icon), `class`, `color` (`'surface'` default, `'inverse'`, semantic roles), `decorative` (unlabeled only), `inset`, `ref`, `variant` (`'solid' | 'dashed' | 'dotted'`), `vertical` (renders `<hr>` unlabeled or `<div>` labeled without `role="separator"`; zero block margin inside `Vstack`).

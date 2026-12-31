@@ -109,7 +109,9 @@ export const componentGroups: ComponentGroup[] = [
         name: 'Card',
         slug: 'card',
         group: 'Data Display',
-        summary: 'Flexible surface container with header, body, media, and footer snippets.'
+        aliases: ['CardHeader', 'CardBody', 'CardFooter', 'CardMedia'],
+        summary:
+          'Compound surface container (Card, Card.Header, Card.Body, Card.Footer, Card.Media) with solid and subtle variants, orthogonal colors, elevation tiers, and link/stretched-link support.'
       },
       {
         name: 'Chip',
