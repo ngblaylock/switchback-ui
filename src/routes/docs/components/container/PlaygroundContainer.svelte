@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Container, Hstack, Vstack } from 'switchback-ui';
+  import { Card, Container, Hstack, Vstack } from 'switchback-ui';
   import type { DefaultBreakpoint } from 'switchback-ui';
   import CodeBlock from '../../CodeBlock.svelte';
 
@@ -42,56 +42,61 @@
   });
 </script>
 
-<div class="playground-card rounded-md mb-5">
-  <Hstack
-    gap={4}
-    class="playground-controls p-3"
-  >
-    <Vstack gap={1}>
-      <label
-        for="container-fluid"
-        class="text-sm fw-semibold"
-      >
-        fluid
-      </label>
-      <select
-        id="container-fluid"
-        class="control-select"
-        bind:value={fluidChoice}
-      >
-        <option value="default">false (default stepped)</option>
-        <option value="true">true (always 100%)</option>
-        <option value="sm">"sm" (fluid until 576px)</option>
-        <option value="md">"md" (fluid until 768px)</option>
-        <option value="lg">"lg" (fluid until 1024px)</option>
-        <option value="xl">"xl" (fluid until 1280px)</option>
-        <option value="xxl">"xxl" (fluid until 1536px)</option>
-      </select>
-    </Vstack>
+<Card
+  variant="subtle"
+  class="playground-card mb-5"
+>
+  <Card.Header class="bg-surface-200">
+    <Hstack
+      gap={4}
+      class="playground-controls"
+    >
+      <Vstack gap={1}>
+        <label
+          for="container-fluid"
+          class="text-sm fw-semibold"
+        >
+          fluid
+        </label>
+        <select
+          id="container-fluid"
+          class="control-select"
+          bind:value={fluidChoice}
+        >
+          <option value="default">false (default stepped)</option>
+          <option value="true">true (always 100%)</option>
+          <option value="sm">"sm" (fluid until 576px)</option>
+          <option value="md">"md" (fluid until 768px)</option>
+          <option value="lg">"lg" (fluid until 1024px)</option>
+          <option value="xl">"xl" (fluid until 1280px)</option>
+          <option value="xxl">"xxl" (fluid until 1536px)</option>
+        </select>
+      </Vstack>
 
-    <Vstack gap={1}>
-      <label
-        for="container-cap"
-        class="text-sm fw-semibold"
-      >
-        cap
-      </label>
-      <select
-        id="container-cap"
-        class="control-select"
-        bind:value={capChoice}
-      >
-        <option value="none">undefined (no cap)</option>
-        <option value="sm">"sm" (max 540px)</option>
-        <option value="md">"md" (max 720px)</option>
-        <option value="lg">"lg" (max 960px)</option>
-        <option value="xl">"xl" (max 1200px)</option>
-        <option value="xxl">"xxl" (max 1440px)</option>
-      </select>
-    </Vstack>
-  </Hstack>
+      <Vstack gap={1}>
+        <label
+          for="container-cap"
+          class="text-sm fw-semibold"
+        >
+          cap
+        </label>
+        <select
+          id="container-cap"
+          class="control-select"
+          bind:value={capChoice}
+        >
+          <option value="none">undefined (no cap)</option>
+          <option value="sm">"sm" (max 540px)</option>
+          <option value="md">"md" (max 720px)</option>
+          <option value="lg">"lg" (max 960px)</option>
+          <option value="xl">"xl" (max 1200px)</option>
+          <option value="xxl">"xxl" (max 1440px)</option>
+        </select>
+      </Vstack>
+    </Hstack>
+  </Card.Header>
 
-  <div class="playground-preview p-4">
+  <Card.Body>
     <Container
       fluid={resolvedFluid}
       cap={resolvedCap}
@@ -104,32 +109,24 @@
         Resize your browser window to watch this container respond.
       </p>
     </Container>
-  </div>
+  </Card.Body>
 
   <CodeBlock
     code={codePreview}
     lang="svelte"
     flush
   />
-</div>
+</Card>
 
 <style>
-  .playground-card {
-    border: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-    background-color: var(--s-bg-subtle);
-    overflow: hidden;
-  }
-
-  .playground-card :global(.playground-controls) {
+  :global(.playground-card .playground-controls) {
     align-items: end;
-    background-color: var(--s-bg-muted);
-    border-block-end: var(--s-border-width) var(--s-border-style) var(--s-border-color);
   }
 
   .control-select {
     padding-block: var(--s-spacer-1);
     padding-inline: var(--s-spacer-2);
-    border: var(--s-border-width) var(--s-border-style) var(--s-border-color-strong);
+    border: var(--s-border-width) var(--s-border-style) var(--s-surface-500);
     border-radius: var(--s-radius-sm);
     background-color: var(--s-bg);
     color: var(--s-text);

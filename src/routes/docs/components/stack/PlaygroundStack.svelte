@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Hstack, Vstack } from 'switchback-ui';
+  import { Card, Hstack, Vstack } from 'switchback-ui';
   import type { GapValue } from 'switchback-ui';
   import CodeBlock from '../../CodeBlock.svelte';
 
@@ -33,63 +33,68 @@
   });
 </script>
 
-<div class="playground-card rounded-md mb-5">
-  <Hstack
-    gap={4}
-    class="playground-controls p-3"
-  >
-    <Vstack gap={1}>
-      <label
-        for="stack-orientation"
-        class="text-sm fw-semibold"
-      >
-        Component
+<Card
+  variant="subtle"
+  class="playground-card mb-5"
+>
+  <Card.Header class="bg-surface-200">
+    <Hstack
+      gap={4}
+      class="playground-controls"
+    >
+      <Vstack gap={1}>
+        <label
+          for="stack-orientation"
+          class="text-sm fw-semibold"
+        >
+          Component
+        </label>
+        <select
+          id="stack-orientation"
+          class="control-select"
+          bind:value={orientation}
+        >
+          <option value="horizontal">Hstack (horizontal)</option>
+          <option value="vertical">Vstack (vertical)</option>
+        </select>
+      </Vstack>
+
+      <Vstack gap={1}>
+        <label
+          for="stack-gap"
+          class="text-sm fw-semibold"
+        >
+          gap
+        </label>
+        <select
+          id="stack-gap"
+          class="control-select"
+          bind:value={gapChoice}
+        >
+          <option value="default">default (2 — 8px)</option>
+          <option value="0">0 (0px)</option>
+          <option value="1">1 (4px)</option>
+          <option value="2">2 (8px)</option>
+          <option value="3">3 (12px)</option>
+          <option value="4">4 (16px)</option>
+          <option value="5">5 (24px)</option>
+          <option value="6">6 (32px)</option>
+          <option value="7">7 (48px)</option>
+          <option value="8">8 (64px)</option>
+        </select>
+      </Vstack>
+
+      <label class="control-check text-sm fw-semibold">
+        <input
+          type="checkbox"
+          bind:checked={nowrap}
+        />
+        nowrap
       </label>
-      <select
-        id="stack-orientation"
-        class="control-select"
-        bind:value={orientation}
-      >
-        <option value="horizontal">Hstack (horizontal)</option>
-        <option value="vertical">Vstack (vertical)</option>
-      </select>
-    </Vstack>
+    </Hstack>
+  </Card.Header>
 
-    <Vstack gap={1}>
-      <label
-        for="stack-gap"
-        class="text-sm fw-semibold"
-      >
-        gap
-      </label>
-      <select
-        id="stack-gap"
-        class="control-select"
-        bind:value={gapChoice}
-      >
-        <option value="default">default (2 — 8px)</option>
-        <option value="0">0 (0px)</option>
-        <option value="1">1 (4px)</option>
-        <option value="2">2 (8px)</option>
-        <option value="3">3 (12px)</option>
-        <option value="4">4 (16px)</option>
-        <option value="5">5 (24px)</option>
-        <option value="6">6 (32px)</option>
-        <option value="7">7 (48px)</option>
-        <option value="8">8 (64px)</option>
-      </select>
-    </Vstack>
-
-    <label class="control-check text-sm fw-semibold">
-      <input
-        type="checkbox"
-        bind:checked={nowrap}
-      />
-      nowrap
-    </label>
-  </Hstack>
-
-  <div class="playground-preview p-4">
+  <Card.Body>
     <div class="preview-frame rounded-sm p-3">
       {#if orientation === 'horizontal'}
         <Hstack
@@ -115,32 +120,24 @@
         </Vstack>
       {/if}
     </div>
-  </div>
+  </Card.Body>
 
   <CodeBlock
     code={codePreview}
     lang="svelte"
     flush
   />
-</div>
+</Card>
 
 <style>
-  .playground-card {
-    border: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-    background-color: var(--s-bg-subtle);
-    overflow: hidden;
-  }
-
-  .playground-card :global(.playground-controls) {
+  :global(.playground-card .playground-controls) {
     align-items: end;
-    background-color: var(--s-bg-muted);
-    border-block-end: var(--s-border-width) var(--s-border-style) var(--s-border-color);
   }
 
   .control-select {
     padding-block: var(--s-spacer-1);
     padding-inline: var(--s-spacer-2);
-    border: var(--s-border-width) var(--s-border-style) var(--s-border-color-strong);
+    border: var(--s-border-width) var(--s-border-style) var(--s-surface-500);
     border-radius: var(--s-radius-sm);
     background-color: var(--s-bg);
     color: var(--s-text);

@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Component } from 'svelte';
+  import { Card } from 'switchback-ui';
   import CodeBlock from './CodeBlock.svelte';
 
   const demoModules = import.meta.glob<{ default: Component }>(
@@ -32,16 +33,19 @@
   });
 </script>
 
-<div class="demo-card rounded-md mb-5">
-  <div class="demo-preview p-4">
+<Card
+  variant="subtle"
+  class="mb-5"
+>
+  <Card.Body>
     {#if DemoComponent}
       <DemoComponent />
     {:else}
-      <p class="fg-danger mb-0 text-sm">
+      <p class="fg-danger text-sm">
         Missing demo component: <code>{component}.svelte</code>
       </p>
     {/if}
-  </div>
+  </Card.Body>
 
   {#if sourceCode}
     <CodeBlock
@@ -50,12 +54,4 @@
       flush
     />
   {/if}
-</div>
-
-<style>
-  .demo-card {
-    border: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-    background-color: var(--s-bg-subtle);
-    overflow: hidden;
-  }
-</style>
+</Card>

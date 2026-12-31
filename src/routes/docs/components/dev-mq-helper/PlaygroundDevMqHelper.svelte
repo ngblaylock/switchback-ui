@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DevMqHelper } from 'switchback-ui';
+  import { Card, DevMqHelper } from 'switchback-ui';
   import type { DevMqHelperPosition } from 'switchback-ui';
   import CodeBlock from '../../CodeBlock.svelte';
 
@@ -34,50 +34,55 @@
   });
 </script>
 
-<div class="playground-card rounded-md mb-5">
-  <div class="playground-controls p-3">
-    <div class="control-field">
-      <label
-        for="mq-position"
-        class="text-sm fw-semibold"
-      >
-        position
-      </label>
-      <select
-        id="mq-position"
-        class="control-select"
-        bind:value={position}
-      >
-        {#each positions as item (item)}
-          <option value={item}>
-            {item === 'inline' ? '"inline" (default)' : `"${item}"`}
-          </option>
-        {/each}
-      </select>
-    </div>
+<Card
+  variant="subtle"
+  class="mb-5"
+>
+  <Card.Header class="bg-surface-200">
+    <div class="playground-controls">
+      <div class="control-field">
+        <label
+          for="mq-position"
+          class="text-sm fw-semibold"
+        >
+          position
+        </label>
+        <select
+          id="mq-position"
+          class="control-select"
+          bind:value={position}
+        >
+          {#each positions as item (item)}
+            <option value={item}>
+              {item === 'inline' ? '"inline" (default)' : `"${item}"`}
+            </option>
+          {/each}
+        </select>
+      </div>
 
-    <div class="control-toggles">
-      <label class="control-check text-sm">
-        <input
-          type="checkbox"
-          bind:checked={alwaysShow}
-        />
-        <span>alwaysShow</span>
-      </label>
-
-      {#if position !== 'inline'}
+      <div class="control-toggles">
         <label class="control-check text-sm">
           <input
             type="checkbox"
-            bind:checked={floatOnViewport}
+            bind:checked={alwaysShow}
           />
-          <span>Float on full viewport</span>
+          <span>alwaysShow</span>
         </label>
-      {/if}
-    </div>
-  </div>
 
-  <div class="playground-preview p-4">
+        {#if position !== 'inline'}
+          <label class="control-check text-sm">
+            <input
+              type="checkbox"
+              bind:checked={floatOnViewport}
+            />
+            <span>Float on full viewport</span>
+          </label>
+        {/if}
+      </div>
+    </div>
+  </Card.Header>
+
+  <Card.Body>
     <div class={['preview-stage rounded-sm', { 'preview-stage-bounded': position !== 'inline' }]}>
       {#if position === 'inline'}
         <span class="text-sm fg-muted">Inline pill:</span>
@@ -99,14 +104,14 @@
         </span>
       {/if}
     </div>
-  </div>
+  </Card.Body>
 
   <CodeBlock
     code={codePreview}
     lang="svelte"
     flush
   />
-</div>
+</Card>
 
 {#if floatOnViewport && position !== 'inline'}
   <DevMqHelper
@@ -116,19 +121,11 @@
 {/if}
 
 <style>
-  .playground-card {
-    border: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-    background-color: var(--s-bg-subtle);
-    overflow: hidden;
-  }
-
   .playground-controls {
     display: flex;
     flex-wrap: wrap;
     align-items: end;
     gap: var(--s-spacer-4);
-    background-color: var(--s-bg-muted);
-    border-block-end: var(--s-border-width) var(--s-border-style) var(--s-border-color);
   }
 
   .control-field {
@@ -140,7 +137,7 @@
   .control-select {
     padding-block: var(--s-spacer-1);
     padding-inline: var(--s-spacer-2);
-    border: var(--s-border-width) var(--s-border-style) var(--s-border-color-strong);
+    border: var(--s-border-width) var(--s-border-style) var(--s-surface-500);
     border-radius: var(--s-radius-sm);
     background-color: var(--s-bg);
     color: var(--s-text);

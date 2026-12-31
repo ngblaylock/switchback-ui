@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, Hstack, Icon, Vstack } from 'switchback-ui';
+  import { Button, Card, Hstack, Icon, Vstack } from 'switchback-ui';
   import type { ButtonSize, ButtonVariant, DefaultButtonColor } from 'switchback-ui';
   import CodeBlock from '../../CodeBlock.svelte';
 
@@ -56,115 +56,124 @@
   });
 </script>
 
-<div class="playground-card rounded-md mb-5">
-  <Hstack
-    gap={4}
-    class="playground-controls p-3"
-  >
-    <Vstack gap={1}>
-      <label
-        for="btn-color"
-        class="text-sm fw-semibold"
-      >
-        color
-      </label>
-      <select
-        id="btn-color"
-        class="control-select"
-        bind:value={color}
-      >
-        {#each colors as item (item)}
-          <option value={item}>{item === 'surface' ? '"surface" (default)' : `"${item}"`}</option>
-        {/each}
-      </select>
-    </Vstack>
-
-    <Vstack gap={1}>
-      <label
-        for="btn-variant"
-        class="text-sm fw-semibold"
-      >
-        variant
-      </label>
-      <select
-        id="btn-variant"
-        class="control-select"
-        bind:value={variant}
-      >
-        {#each variants as item (item)}
-          <option value={item}>{item === 'solid' ? '"solid" (default)' : `"${item}"`}</option>
-        {/each}
-      </select>
-    </Vstack>
-
-    <Vstack gap={1}>
-      <label
-        for="btn-size"
-        class="text-sm fw-semibold"
-      >
-        size
-      </label>
-      <select
-        id="btn-size"
-        class="control-select"
-        bind:value={size}
-      >
-        {#each sizes as item (item)}
-          <option value={item}>
-            {item === 'sm' ? '"sm" (28px)' : item === 'md' ? '"md" (36px, default)' : '"lg" (44px)'}
-          </option>
-        {/each}
-      </select>
-    </Vstack>
-
-    <Vstack gap={1}>
-      <label
-        for="btn-icons"
-        class="text-sm fw-semibold"
-      >
-        icons (children)
-      </label>
-      <select
-        id="btn-icons"
-        class="control-select"
-        bind:value={iconLayout}
-      >
-        <option value="none">none</option>
-        <option value="start">leading icon</option>
-        <option value="end">trailing icon</option>
-        <option value="both">leading + trailing</option>
-      </select>
-    </Vstack>
-
+<Card
+  variant="subtle"
+  class="playground-card mb-5"
+>
+  <Card.Header class="bg-surface-200">
     <Hstack
-      gap={3}
-      class="py-1"
+      gap={4}
+      class="playground-controls"
     >
-      <label class="control-check text-sm">
-        <input
-          type="checkbox"
-          bind:checked={disabled}
-        />
-        <span>disabled</span>
-      </label>
-      <label class="control-check text-sm">
-        <input
-          type="checkbox"
-          bind:checked={loading}
-        />
-        <span>loading</span>
-      </label>
-      <label class="control-check text-sm">
-        <input
-          type="checkbox"
-          bind:checked={pill}
-        />
-        <span>.rounded-pill</span>
-      </label>
-    </Hstack>
-  </Hstack>
+      <Vstack gap={1}>
+        <label
+          for="btn-color"
+          class="text-sm fw-semibold"
+        >
+          color
+        </label>
+        <select
+          id="btn-color"
+          class="control-select"
+          bind:value={color}
+        >
+          {#each colors as item (item)}
+            <option value={item}>{item === 'surface' ? '"surface" (default)' : `"${item}"`}</option>
+          {/each}
+        </select>
+      </Vstack>
 
-  <div class="playground-preview p-4">
+      <Vstack gap={1}>
+        <label
+          for="btn-variant"
+          class="text-sm fw-semibold"
+        >
+          variant
+        </label>
+        <select
+          id="btn-variant"
+          class="control-select"
+          bind:value={variant}
+        >
+          {#each variants as item (item)}
+            <option value={item}>{item === 'solid' ? '"solid" (default)' : `"${item}"`}</option>
+          {/each}
+        </select>
+      </Vstack>
+
+      <Vstack gap={1}>
+        <label
+          for="btn-size"
+          class="text-sm fw-semibold"
+        >
+          size
+        </label>
+        <select
+          id="btn-size"
+          class="control-select"
+          bind:value={size}
+        >
+          {#each sizes as item (item)}
+            <option value={item}>
+              {item === 'sm'
+                ? '"sm" (28px)'
+                : item === 'md'
+                  ? '"md" (36px, default)'
+                  : '"lg" (44px)'}
+            </option>
+          {/each}
+        </select>
+      </Vstack>
+
+      <Vstack gap={1}>
+        <label
+          for="btn-icons"
+          class="text-sm fw-semibold"
+        >
+          icons (children)
+        </label>
+        <select
+          id="btn-icons"
+          class="control-select"
+          bind:value={iconLayout}
+        >
+          <option value="none">none</option>
+          <option value="start">leading icon</option>
+          <option value="end">trailing icon</option>
+          <option value="both">leading + trailing</option>
+        </select>
+      </Vstack>
+
+      <Hstack
+        gap={3}
+        class="py-1"
+      >
+        <label class="control-check text-sm">
+          <input
+            type="checkbox"
+            bind:checked={disabled}
+          />
+          <span>disabled</span>
+        </label>
+        <label class="control-check text-sm">
+          <input
+            type="checkbox"
+            bind:checked={loading}
+          />
+          <span>loading</span>
+        </label>
+        <label class="control-check text-sm">
+          <input
+            type="checkbox"
+            bind:checked={pill}
+          />
+          <span>.rounded-pill</span>
+        </label>
+      </Hstack>
+    </Hstack>
+  </Card.Header>
+
+  <Card.Body>
     <Hstack class="preview-stage">
       <Button
         {color}
@@ -195,32 +204,24 @@
         {/if}
       </Button>
     </Hstack>
-  </div>
+  </Card.Body>
 
   <CodeBlock
     code={codePreview}
     lang="svelte"
     flush
   />
-</div>
+</Card>
 
 <style>
-  .playground-card {
-    border: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-    background-color: var(--s-bg-subtle);
-    overflow: hidden;
-  }
-
-  .playground-card :global(.playground-controls) {
+  :global(.playground-card .playground-controls) {
     align-items: end;
-    background-color: var(--s-bg-muted);
-    border-block-end: var(--s-border-width) var(--s-border-style) var(--s-border-color);
   }
 
   .control-select {
     padding-block: var(--s-spacer-1);
     padding-inline: var(--s-spacer-2);
-    border: var(--s-border-width) var(--s-border-style) var(--s-border-color-strong);
+    border: var(--s-border-width) var(--s-border-style) var(--s-surface-500);
     border-radius: var(--s-radius-sm);
     background-color: var(--s-bg);
     color: var(--s-text);
@@ -233,7 +234,7 @@
     cursor: pointer;
   }
 
-  .playground-card :global(.preview-stage) {
+  :global(.playground-card .preview-stage) {
     min-block-size: 48px;
   }
 </style>

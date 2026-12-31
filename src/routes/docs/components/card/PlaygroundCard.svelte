@@ -45,99 +45,104 @@
   });
 </script>
 
-<div class="playground-card rounded-md mb-5">
-  <Hstack
-    gap={4}
-    class="playground-controls p-3"
-    role="group"
-    aria-label="Card playground controls"
-  >
-    <Vstack gap={1}>
-      <label
-        for="card-variant"
-        class="text-sm fw-semibold"
-      >
-        variant
+<Card
+  variant="subtle"
+  class="playground-card mb-5"
+>
+  <Card.Header class="bg-surface-200">
+    <Hstack
+      gap={4}
+      class="playground-controls"
+      role="group"
+      aria-label="Card playground controls"
+    >
+      <Vstack gap={1}>
+        <label
+          for="card-variant"
+          class="text-sm fw-semibold"
+        >
+          variant
+        </label>
+        <select
+          id="card-variant"
+          class="control-select"
+          bind:value={variant}
+        >
+          <option value="solid">solid (default)</option>
+          <option value="subtle">subtle</option>
+        </select>
+      </Vstack>
+
+      <Vstack gap={1}>
+        <label
+          for="card-color"
+          class="text-sm fw-semibold"
+        >
+          color
+        </label>
+        <select
+          id="card-color"
+          class="control-select"
+          bind:value={color}
+        >
+          <option value="surface">surface (default)</option>
+          <option value="inverse">inverse</option>
+          <option value="brand">brand</option>
+          <option value="accent">accent</option>
+          <option value="success">success</option>
+          <option value="info">info</option>
+          <option value="warning">warning</option>
+          <option value="danger">danger</option>
+        </select>
+      </Vstack>
+
+      <Vstack gap={1}>
+        <label
+          for="card-elevation"
+          class="text-sm fw-semibold"
+        >
+          elevation
+        </label>
+        <select
+          id="card-elevation"
+          class="control-select"
+          bind:value={elevation}
+        >
+          <option value={0}>0 (none)</option>
+          <option value={1}>1</option>
+          <option value={2}>2</option>
+          <option value={3}>3</option>
+          <option value={4}>4</option>
+        </select>
+      </Vstack>
+
+      <label class="control-check text-sm fw-semibold">
+        <input
+          type="checkbox"
+          bind:checked={showMedia}
+        />
+        Card.Media
       </label>
-      <select
-        id="card-variant"
-        class="control-select"
-        bind:value={variant}
-      >
-        <option value="solid">solid (default)</option>
-        <option value="subtle">subtle</option>
-      </select>
-    </Vstack>
 
-    <Vstack gap={1}>
-      <label
-        for="card-color"
-        class="text-sm fw-semibold"
-      >
-        color
+      <label class="control-check text-sm fw-semibold">
+        <input
+          type="checkbox"
+          bind:checked={showHeader}
+        />
+        Card.Header
       </label>
-      <select
-        id="card-color"
-        class="control-select"
-        bind:value={color}
-      >
-        <option value="surface">surface (default)</option>
-        <option value="inverse">inverse</option>
-        <option value="brand">brand</option>
-        <option value="accent">accent</option>
-        <option value="success">success</option>
-        <option value="info">info</option>
-        <option value="warning">warning</option>
-        <option value="danger">danger</option>
-      </select>
-    </Vstack>
 
-    <Vstack gap={1}>
-      <label
-        for="card-elevation"
-        class="text-sm fw-semibold"
-      >
-        elevation
+      <label class="control-check text-sm fw-semibold">
+        <input
+          type="checkbox"
+          bind:checked={showFooter}
+        />
+        Card.Footer
       </label>
-      <select
-        id="card-elevation"
-        class="control-select"
-        bind:value={elevation}
-      >
-        <option value={0}>0 (none)</option>
-        <option value={1}>1</option>
-        <option value={2}>2</option>
-        <option value={3}>3</option>
-        <option value={4}>4</option>
-      </select>
-    </Vstack>
+    </Hstack>
+  </Card.Header>
 
-    <label class="control-check text-sm fw-semibold">
-      <input
-        type="checkbox"
-        bind:checked={showMedia}
-      />
-      Card.Media
-    </label>
-
-    <label class="control-check text-sm fw-semibold">
-      <input
-        type="checkbox"
-        bind:checked={showHeader}
-      />
-      Card.Header
-    </label>
-
-    <label class="control-check text-sm fw-semibold">
-      <input
-        type="checkbox"
-        bind:checked={showFooter}
-      />
-      Card.Footer
-    </label>
-  </Hstack>
-
-  <div class="playground-preview p-4">
+  <Card.Body>
     <div class="preview-stage">
       <Card
         {variant}
@@ -175,26 +180,18 @@
         {/if}
       </Card>
     </div>
-  </div>
+  </Card.Body>
 
   <CodeBlock
     code={codePreview}
     lang="svelte"
     flush
   />
-</div>
+</Card>
 
 <style>
-  .playground-card {
-    border: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-    background-color: var(--s-bg-subtle);
-    overflow: hidden;
-  }
-
-  .playground-card :global(.playground-controls) {
+  :global(.playground-card .playground-controls) {
     align-items: end;
-    background-color: var(--s-bg-muted);
-    border-block-end: var(--s-border-width) var(--s-border-style) var(--s-border-color);
   }
 
   .control-select {

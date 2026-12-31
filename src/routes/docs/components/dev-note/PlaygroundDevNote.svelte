@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DevNote } from 'switchback-ui';
+  import { Card, DevNote } from 'switchback-ui';
   import CodeBlock from '../../CodeBlock.svelte';
 
   type IconChoice = 'tools' | 'bug' | 'warning' | 'info' | 'none';
@@ -28,58 +28,63 @@
   });
 </script>
 
-<div class="playground-card rounded-md mb-5">
-  <div class="playground-controls p-3">
-    <div class="control-field">
-      <label
-        for="dev-note-title"
-        class="text-sm fw-semibold"
-      >
-        title
-      </label>
-      <select
-        id="dev-note-title"
-        class="control-select"
-        bind:value={title}
-      >
-        <option value="Dev Note">"Dev Note" (default)</option>
-        <option value="API Todo">"API Todo"</option>
-        <option value="QA Checklist">"QA Checklist"</option>
-      </select>
-    </div>
+<Card
+  variant="subtle"
+  class="mb-5"
+>
+  <Card.Header class="bg-surface-200">
+    <div class="playground-controls">
+      <div class="control-field">
+        <label
+          for="dev-note-title"
+          class="text-sm fw-semibold"
+        >
+          title
+        </label>
+        <select
+          id="dev-note-title"
+          class="control-select"
+          bind:value={title}
+        >
+          <option value="Dev Note">"Dev Note" (default)</option>
+          <option value="API Todo">"API Todo"</option>
+          <option value="QA Checklist">"QA Checklist"</option>
+        </select>
+      </div>
 
-    <div class="control-field">
-      <label
-        for="dev-note-icon"
-        class="text-sm fw-semibold"
-      >
-        icon
-      </label>
-      <select
-        id="dev-note-icon"
-        class="control-select"
-        bind:value={iconChoice}
-      >
-        <option value="tools">"tools" (default)</option>
-        <option value="bug">"bug"</option>
-        <option value="warning">"warning"</option>
-        <option value="info">"info"</option>
-        <option value="none">false (hidden)</option>
-      </select>
-    </div>
+      <div class="control-field">
+        <label
+          for="dev-note-icon"
+          class="text-sm fw-semibold"
+        >
+          icon
+        </label>
+        <select
+          id="dev-note-icon"
+          class="control-select"
+          bind:value={iconChoice}
+        >
+          <option value="tools">"tools" (default)</option>
+          <option value="bug">"bug"</option>
+          <option value="warning">"warning"</option>
+          <option value="info">"info"</option>
+          <option value="none">false (hidden)</option>
+        </select>
+      </div>
 
-    <div class="control-toggles">
-      <label class="control-check text-sm">
-        <input
-          type="checkbox"
-          bind:checked={alwaysShow}
-        />
-        <span>alwaysShow</span>
-      </label>
+      <div class="control-toggles">
+        <label class="control-check text-sm">
+          <input
+            type="checkbox"
+            bind:checked={alwaysShow}
+          />
+          <span>alwaysShow</span>
+        </label>
+      </div>
     </div>
-  </div>
+  </Card.Header>
 
-  <div class="playground-preview p-4">
+  <Card.Body>
     <DevNote
       {title}
       icon={resolvedIcon}
@@ -88,29 +93,21 @@
     >
       <p>Remember to swap mock fixture data before shipping.</p>
     </DevNote>
-  </div>
+  </Card.Body>
 
   <CodeBlock
     code={codePreview}
     lang="svelte"
     flush
   />
-</div>
+</Card>
 
 <style>
-  .playground-card {
-    border: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-    background-color: var(--s-bg-subtle);
-    overflow: hidden;
-  }
-
   .playground-controls {
     display: flex;
     flex-wrap: wrap;
     align-items: end;
     gap: var(--s-spacer-4);
-    background-color: var(--s-bg-muted);
-    border-block-end: var(--s-border-width) var(--s-border-style) var(--s-border-color);
   }
 
   .control-field {
@@ -122,7 +119,7 @@
   .control-select {
     padding-block: var(--s-spacer-1);
     padding-inline: var(--s-spacer-2);
-    border: var(--s-border-width) var(--s-border-style) var(--s-border-color-strong);
+    border: var(--s-border-width) var(--s-border-style) var(--s-surface-500);
     border-radius: var(--s-radius-sm);
     background-color: var(--s-bg);
     color: var(--s-text);

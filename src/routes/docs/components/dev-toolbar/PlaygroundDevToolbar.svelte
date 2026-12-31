@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, DevToolbar, Icon } from 'switchback-ui';
+  import { Button, Card, DevToolbar, Icon } from 'switchback-ui';
   import CodeBlock from '../../CodeBlock.svelte';
 
   let title = $state('Development');
@@ -25,52 +25,57 @@
   });
 </script>
 
-<div class="playground-card rounded-md mb-5">
-  <div class="playground-controls p-3">
-    <div class="control-field">
-      <label
-        for="dev-tb-title"
-        class="text-sm fw-semibold"
-      >
-        title
-      </label>
-      <select
-        id="dev-tb-title"
-        class="control-select"
-        bind:value={title}
-      >
-        <option value="Development">"Development" (default)</option>
-        <option value="Staging">"Staging"</option>
-        <option value="Local Preview">"Local Preview"</option>
-      </select>
-    </div>
+<Card
+  variant="subtle"
+  class="mb-5"
+>
+  <Card.Header class="bg-surface-200">
+    <div class="playground-controls">
+      <div class="control-field">
+        <label
+          for="dev-tb-title"
+          class="text-sm fw-semibold"
+        >
+          title
+        </label>
+        <select
+          id="dev-tb-title"
+          class="control-select"
+          bind:value={title}
+        >
+          <option value="Development">"Development" (default)</option>
+          <option value="Staging">"Staging"</option>
+          <option value="Local Preview">"Local Preview"</option>
+        </select>
+      </div>
 
-    <div class="control-toggles">
-      <label class="control-check text-sm">
-        <input
-          type="checkbox"
-          bind:checked={collapsible}
-        />
-        <span>collapsible</span>
-      </label>
-      <label class="control-check text-sm">
-        <input
-          type="checkbox"
-          bind:checked={sticky}
-        />
-        <span>sticky</span>
-      </label>
-      <label class="control-check text-sm">
-        <input
-          type="checkbox"
-          bind:checked={alwaysShow}
-        />
-        <span>alwaysShow</span>
-      </label>
+      <div class="control-toggles">
+        <label class="control-check text-sm">
+          <input
+            type="checkbox"
+            bind:checked={collapsible}
+          />
+          <span>collapsible</span>
+        </label>
+        <label class="control-check text-sm">
+          <input
+            type="checkbox"
+            bind:checked={sticky}
+          />
+          <span>sticky</span>
+        </label>
+        <label class="control-check text-sm">
+          <input
+            type="checkbox"
+            bind:checked={alwaysShow}
+          />
+          <span>alwaysShow</span>
+        </label>
+      </div>
     </div>
-  </div>
+  </Card.Header>
 
-  <div class="playground-preview p-4">
+  <Card.Body>
     <div class="toolbar-stage rounded-sm">
       <DevToolbar
         {title}
@@ -111,29 +116,21 @@
         </p>
       </div>
     </div>
-  </div>
+  </Card.Body>
 
   <CodeBlock
     code={codePreview}
     lang="svelte"
     flush
   />
-</div>
+</Card>
 
 <style>
-  .playground-card {
-    border: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-    background-color: var(--s-bg-subtle);
-    overflow: hidden;
-  }
-
   .playground-controls {
     display: flex;
     flex-wrap: wrap;
     align-items: end;
     gap: var(--s-spacer-4);
-    background-color: var(--s-bg-muted);
-    border-block-end: var(--s-border-width) var(--s-border-style) var(--s-border-color);
   }
 
   .control-field {
@@ -145,7 +142,7 @@
   .control-select {
     padding-block: var(--s-spacer-1);
     padding-inline: var(--s-spacer-2);
-    border: var(--s-border-width) var(--s-border-style) var(--s-border-color-strong);
+    border: var(--s-border-width) var(--s-border-style) var(--s-surface-500);
     border-radius: var(--s-radius-sm);
     background-color: var(--s-bg);
     color: var(--s-text);

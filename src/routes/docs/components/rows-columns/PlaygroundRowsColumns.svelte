@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Col, Hstack, Row, Vstack } from 'switchback-ui';
+  import { Card, Col, Hstack, Row, Vstack } from 'switchback-ui';
   import type {
     ColOffsetValue,
     ColOrderValue,
@@ -93,144 +93,149 @@
   });
 </script>
 
-<div class="playground-card rounded-md mb-5">
-  <Hstack
-    gap={4}
-    class="playground-controls p-3"
-  >
-    <Vstack gap={1}>
-      <label
-        for="rc-cols"
-        class="text-sm fw-semibold"
-      >
-        Row: cols
-      </label>
-      <select
-        id="rc-cols"
-        class="control-select"
-        bind:value={colsChoice}
-      >
-        <option value="none">undefined</option>
-        <option value="auto">"auto"</option>
-        <option value="1">1</option>
-        <option value="2">2</option>
-        <option value="3">3</option>
-        <option value="4">4</option>
-        <option value="6">6</option>
-      </select>
-    </Vstack>
+<Card
+  variant="subtle"
+  class="playground-card mb-5"
+>
+  <Card.Header class="bg-surface-200">
+    <Hstack
+      gap={4}
+      class="playground-controls"
+    >
+      <Vstack gap={1}>
+        <label
+          for="rc-cols"
+          class="text-sm fw-semibold"
+        >
+          Row: cols
+        </label>
+        <select
+          id="rc-cols"
+          class="control-select"
+          bind:value={colsChoice}
+        >
+          <option value="none">undefined</option>
+          <option value="auto">"auto"</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="6">6</option>
+        </select>
+      </Vstack>
 
-    <Vstack gap={1}>
-      <label
-        for="rc-gap-x"
-        class="text-sm fw-semibold"
-      >
-        Row: gapX
-      </label>
-      <select
-        id="rc-gap-x"
-        class="control-select"
-        bind:value={gapXChoice}
-      >
-        <option value="default">default (16px)</option>
-        <option value="0">0 (0px)</option>
-        <option value="1">1 (4px)</option>
-        <option value="2">2 (8px)</option>
-        <option value="3">3 (12px)</option>
-        <option value="4">4 (16px)</option>
-        <option value="5">5 (24px)</option>
-        <option value="6">6 (32px)</option>
-      </select>
-    </Vstack>
+      <Vstack gap={1}>
+        <label
+          for="rc-gap-x"
+          class="text-sm fw-semibold"
+        >
+          Row: gapX
+        </label>
+        <select
+          id="rc-gap-x"
+          class="control-select"
+          bind:value={gapXChoice}
+        >
+          <option value="default">default (16px)</option>
+          <option value="0">0 (0px)</option>
+          <option value="1">1 (4px)</option>
+          <option value="2">2 (8px)</option>
+          <option value="3">3 (12px)</option>
+          <option value="4">4 (16px)</option>
+          <option value="5">5 (24px)</option>
+          <option value="6">6 (32px)</option>
+        </select>
+      </Vstack>
 
-    <Vstack gap={1}>
-      <label
-        for="rc-gap-y"
-        class="text-sm fw-semibold"
-      >
-        Row: gapY
-      </label>
-      <select
-        id="rc-gap-y"
-        class="control-select"
-        bind:value={gapYChoice}
-      >
-        <option value="default">default (0px)</option>
-        <option value="0">0 (0px)</option>
-        <option value="1">1 (4px)</option>
-        <option value="2">2 (8px)</option>
-        <option value="3">3 (12px)</option>
-        <option value="4">4 (16px)</option>
-        <option value="5">5 (24px)</option>
-        <option value="6">6 (32px)</option>
-      </select>
-    </Vstack>
+      <Vstack gap={1}>
+        <label
+          for="rc-gap-y"
+          class="text-sm fw-semibold"
+        >
+          Row: gapY
+        </label>
+        <select
+          id="rc-gap-y"
+          class="control-select"
+          bind:value={gapYChoice}
+        >
+          <option value="default">default (0px)</option>
+          <option value="0">0 (0px)</option>
+          <option value="1">1 (4px)</option>
+          <option value="2">2 (8px)</option>
+          <option value="3">3 (12px)</option>
+          <option value="4">4 (16px)</option>
+          <option value="5">5 (24px)</option>
+          <option value="6">6 (32px)</option>
+        </select>
+      </Vstack>
 
-    <Vstack gap={1}>
-      <label
-        for="rc-span"
-        class="text-sm fw-semibold"
-      >
-        Active Col: span
-      </label>
-      <select
-        id="rc-span"
-        class="control-select"
-        bind:value={spanChoice}
-      >
-        <option value="default">undefined (.col)</option>
-        <option value="auto">"auto"</option>
-        <option value="3">3 (25%)</option>
-        <option value="4">4 (33%)</option>
-        <option value="6">6 (50%)</option>
-        <option value="8">8 (67%)</option>
-        <option value="12">12 (100%)</option>
-      </select>
-    </Vstack>
+      <Vstack gap={1}>
+        <label
+          for="rc-span"
+          class="text-sm fw-semibold"
+        >
+          Active Col: span
+        </label>
+        <select
+          id="rc-span"
+          class="control-select"
+          bind:value={spanChoice}
+        >
+          <option value="default">undefined (.col)</option>
+          <option value="auto">"auto"</option>
+          <option value="3">3 (25%)</option>
+          <option value="4">4 (33%)</option>
+          <option value="6">6 (50%)</option>
+          <option value="8">8 (67%)</option>
+          <option value="12">12 (100%)</option>
+        </select>
+      </Vstack>
 
-    <Vstack gap={1}>
-      <label
-        for="rc-offset"
-        class="text-sm fw-semibold"
-      >
-        Active Col: offset
-      </label>
-      <select
-        id="rc-offset"
-        class="control-select"
-        bind:value={offsetChoice}
-      >
-        <option value="0">0 (none)</option>
-        <option value="1">1</option>
-        <option value="2">2</option>
-        <option value="3">3</option>
-        <option value="4">4</option>
-      </select>
-    </Vstack>
+      <Vstack gap={1}>
+        <label
+          for="rc-offset"
+          class="text-sm fw-semibold"
+        >
+          Active Col: offset
+        </label>
+        <select
+          id="rc-offset"
+          class="control-select"
+          bind:value={offsetChoice}
+        >
+          <option value="0">0 (none)</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+      </Vstack>
 
-    <Vstack gap={1}>
-      <label
-        for="rc-order"
-        class="text-sm fw-semibold"
-      >
-        Active Col: order
-      </label>
-      <select
-        id="rc-order"
-        class="control-select"
-        bind:value={orderChoice}
-      >
-        <option value="none">undefined</option>
-        <option value="first">"first" (-1)</option>
-        <option value="last">"last" (6)</option>
-        <option value="0">0</option>
-        <option value="1">1</option>
-        <option value="2">2</option>
-      </select>
-    </Vstack>
-  </Hstack>
+      <Vstack gap={1}>
+        <label
+          for="rc-order"
+          class="text-sm fw-semibold"
+        >
+          Active Col: order
+        </label>
+        <select
+          id="rc-order"
+          class="control-select"
+          bind:value={orderChoice}
+        >
+          <option value="none">undefined</option>
+          <option value="first">"first" (-1)</option>
+          <option value="last">"last" (6)</option>
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+        </select>
+      </Vstack>
+    </Hstack>
+  </Card.Header>
 
-  <div class="playground-preview p-4">
+  <Card.Body>
     <Row
       cols={resolvedCols}
       gapX={resolvedGapX}
@@ -252,32 +257,24 @@
         <div class="bg-brand-subtle fg-brand rounded-sm p-2 text-sm text-center">Col 3</div>
       </Col>
     </Row>
-  </div>
+  </Card.Body>
 
   <CodeBlock
     code={codePreview}
     lang="svelte"
     flush
   />
-</div>
+</Card>
 
 <style>
-  .playground-card {
-    border: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-    background-color: var(--s-bg-subtle);
-    overflow: hidden;
-  }
-
-  .playground-card :global(.playground-controls) {
+  :global(.playground-card .playground-controls) {
     align-items: end;
-    background-color: var(--s-bg-muted);
-    border-block-end: var(--s-border-width) var(--s-border-style) var(--s-border-color);
   }
 
   .control-select {
     padding-block: var(--s-spacer-1);
     padding-inline: var(--s-spacer-2);
-    border: var(--s-border-width) var(--s-border-style) var(--s-border-color-strong);
+    border: var(--s-border-width) var(--s-border-style) var(--s-surface-500);
     border-radius: var(--s-radius-sm);
     background-color: var(--s-bg);
     color: var(--s-text);

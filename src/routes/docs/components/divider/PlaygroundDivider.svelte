@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Divider, Hstack, Vstack } from 'switchback-ui';
+  import { Card, Divider, Hstack, Vstack } from 'switchback-ui';
   import type { DividerAlign, DividerColor, DividerVariant } from 'switchback-ui';
   import CodeBlock from '../../CodeBlock.svelte';
 
@@ -43,118 +43,123 @@
   });
 </script>
 
-<div class="playground-card rounded-md mb-5">
-  <Hstack
-    gap={4}
-    class="playground-controls p-3"
-    role="group"
-    aria-label="Divider playground controls"
-  >
-    <Vstack gap={1}>
-      <label
-        for="divider-color"
-        class="text-sm fw-semibold"
-      >
-        color
+<Card
+  variant="subtle"
+  class="playground-card mb-5"
+>
+  <Card.Header class="bg-surface-200">
+    <Hstack
+      gap={4}
+      class="playground-controls"
+      role="group"
+      aria-label="Divider playground controls"
+    >
+      <Vstack gap={1}>
+        <label
+          for="divider-color"
+          class="text-sm fw-semibold"
+        >
+          color
+        </label>
+        <select
+          id="divider-color"
+          class="control-select"
+          bind:value={color}
+        >
+          <option value="surface">surface (default)</option>
+          <option value="inverse">inverse</option>
+          <option value="brand">brand</option>
+          <option value="accent">accent</option>
+          <option value="success">success</option>
+          <option value="info">info</option>
+          <option value="warning">warning</option>
+          <option value="danger">danger</option>
+        </select>
+      </Vstack>
+
+      <Vstack gap={1}>
+        <label
+          for="divider-variant"
+          class="text-sm fw-semibold"
+        >
+          variant
+        </label>
+        <select
+          id="divider-variant"
+          class="control-select"
+          bind:value={variant}
+        >
+          <option value="solid">solid (default)</option>
+          <option value="dashed">dashed</option>
+          <option value="dotted">dotted</option>
+        </select>
+      </Vstack>
+
+      <Vstack gap={1}>
+        <label
+          for="divider-label"
+          class="text-sm fw-semibold"
+        >
+          children
+        </label>
+        <select
+          id="divider-label"
+          class="control-select"
+          bind:value={labelPreset}
+        >
+          <option value="none">None (unlabeled)</option>
+          <option value="or">"or"</option>
+          <option value="Section">"Section"</option>
+        </select>
+      </Vstack>
+
+      <Vstack gap={1}>
+        <label
+          for="divider-align"
+          class="text-sm fw-semibold"
+        >
+          align
+        </label>
+        <select
+          id="divider-align"
+          class="control-select"
+          disabled={!hasLabel}
+          bind:value={align}
+        >
+          <option value="start">start</option>
+          <option value="center">center (default)</option>
+          <option value="end">end</option>
+        </select>
+      </Vstack>
+
+      <label class="control-check text-sm fw-semibold">
+        <input
+          type="checkbox"
+          bind:checked={vertical}
+        />
+        vertical
       </label>
-      <select
-        id="divider-color"
-        class="control-select"
-        bind:value={color}
-      >
-        <option value="surface">surface (default)</option>
-        <option value="inverse">inverse</option>
-        <option value="brand">brand</option>
-        <option value="accent">accent</option>
-        <option value="success">success</option>
-        <option value="info">info</option>
-        <option value="warning">warning</option>
-        <option value="danger">danger</option>
-      </select>
-    </Vstack>
 
-    <Vstack gap={1}>
-      <label
-        for="divider-variant"
-        class="text-sm fw-semibold"
-      >
-        variant
+      <label class="control-check text-sm fw-semibold">
+        <input
+          type="checkbox"
+          bind:checked={inset}
+        />
+        inset
       </label>
-      <select
-        id="divider-variant"
-        class="control-select"
-        bind:value={variant}
-      >
-        <option value="solid">solid (default)</option>
-        <option value="dashed">dashed</option>
-        <option value="dotted">dotted</option>
-      </select>
-    </Vstack>
 
-    <Vstack gap={1}>
-      <label
-        for="divider-label"
-        class="text-sm fw-semibold"
-      >
-        children
+      <label class="control-check text-sm fw-semibold">
+        <input
+          type="checkbox"
+          disabled={hasLabel}
+          bind:checked={decorative}
+        />
+        decorative
       </label>
-      <select
-        id="divider-label"
-        class="control-select"
-        bind:value={labelPreset}
-      >
-        <option value="none">None (unlabeled)</option>
-        <option value="or">"or"</option>
-        <option value="Section">"Section"</option>
-      </select>
-    </Vstack>
+    </Hstack>
+  </Card.Header>
 
-    <Vstack gap={1}>
-      <label
-        for="divider-align"
-        class="text-sm fw-semibold"
-      >
-        align
-      </label>
-      <select
-        id="divider-align"
-        class="control-select"
-        disabled={!hasLabel}
-        bind:value={align}
-      >
-        <option value="start">start</option>
-        <option value="center">center (default)</option>
-        <option value="end">end</option>
-      </select>
-    </Vstack>
-
-    <label class="control-check text-sm fw-semibold">
-      <input
-        type="checkbox"
-        bind:checked={vertical}
-      />
-      vertical
-    </label>
-
-    <label class="control-check text-sm fw-semibold">
-      <input
-        type="checkbox"
-        bind:checked={inset}
-      />
-      inset
-    </label>
-
-    <label class="control-check text-sm fw-semibold">
-      <input
-        type="checkbox"
-        disabled={hasLabel}
-        bind:checked={decorative}
-      />
-      decorative
-    </label>
-  </Hstack>
-
-  <div class="playground-preview p-4">
+  <Card.Body>
     <div class="preview-frame rounded-sm p-4">
       {#if vertical}
         <Hstack
@@ -205,26 +210,18 @@
         <div class="preview-block rounded-sm p-3 text-sm fg-muted">Second section</div>
       {/if}
     </div>
-  </div>
+  </Card.Body>
 
   <CodeBlock
     code={codePreview}
     lang="svelte"
     flush
   />
-</div>
+</Card>
 
 <style>
-  .playground-card {
-    border: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-    background-color: var(--s-bg-subtle);
-    overflow: hidden;
-  }
-
-  .playground-card :global(.playground-controls) {
+  :global(.playground-card .playground-controls) {
     align-items: end;
-    background-color: var(--s-bg-muted);
-    border-block-end: var(--s-border-width) var(--s-border-style) var(--s-border-color);
   }
 
   .control-select {

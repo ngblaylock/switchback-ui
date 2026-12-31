@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, Hstack, Spacer, Vstack } from 'switchback-ui';
+  import { Button, Card, Hstack, Spacer, Vstack } from 'switchback-ui';
   import CodeBlock from '../../CodeBlock.svelte';
 
   type LayoutMode = 'toolbar' | 'centered' | 'vertical';
@@ -19,33 +19,38 @@
   });
 </script>
 
-<div class="playground-card rounded-md mb-5">
-  <Hstack
-    gap={4}
-    class="playground-controls p-3"
-    role="group"
-    aria-label="Spacer playground controls"
-  >
-    <Vstack gap={1}>
-      <label
-        for="spacer-mode"
-        class="text-sm fw-semibold"
-      >
-        Layout pattern
-      </label>
-      <select
-        id="spacer-mode"
-        class="control-select"
-        bind:value={mode}
-      >
-        <option value="toolbar">Toolbar split (Hstack + 1 Spacer)</option>
-        <option value="centered">Centered item (Hstack + 2 Spacers)</option>
-        <option value="vertical">Bottom footer (Vstack + 1 Spacer)</option>
-      </select>
-    </Vstack>
-  </Hstack>
+<Card
+  variant="subtle"
+  class="playground-card mb-5"
+>
+  <Card.Header class="bg-surface-200">
+    <Hstack
+      gap={4}
+      class="playground-controls"
+      role="group"
+      aria-label="Spacer playground controls"
+    >
+      <Vstack gap={1}>
+        <label
+          for="spacer-mode"
+          class="text-sm fw-semibold"
+        >
+          Layout pattern
+        </label>
+        <select
+          id="spacer-mode"
+          class="control-select"
+          bind:value={mode}
+        >
+          <option value="toolbar">Toolbar split (Hstack + 1 Spacer)</option>
+          <option value="centered">Centered item (Hstack + 2 Spacers)</option>
+          <option value="vertical">Bottom footer (Vstack + 1 Spacer)</option>
+        </select>
+      </Vstack>
+    </Hstack>
+  </Card.Header>
 
-  <div class="playground-preview p-4">
+  <Card.Body>
     <div class="preview-frame rounded-sm p-4">
       {#if mode === 'toolbar'}
         <Hstack
@@ -107,26 +112,18 @@
         </Vstack>
       {/if}
     </div>
-  </div>
+  </Card.Body>
 
   <CodeBlock
     code={codePreview}
     lang="svelte"
     flush
   />
-</div>
+</Card>
 
 <style>
-  .playground-card {
-    border: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-    background-color: var(--s-bg-subtle);
-    overflow: hidden;
-  }
-
-  .playground-card :global(.playground-controls) {
+  :global(.playground-card .playground-controls) {
     align-items: end;
-    background-color: var(--s-bg-muted);
-    border-block-end: var(--s-border-width) var(--s-border-style) var(--s-border-color);
   }
 
   .control-select {
