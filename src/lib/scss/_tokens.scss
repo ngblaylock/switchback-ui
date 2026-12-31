@@ -296,6 +296,7 @@ $_shade-stops: (
       @include mx.emit-vars(cfg.$resolved-dev, 'dev');
     }
     @include mx.emit-vars(cfg.$resolved-stacks, 'stack');
+    @include mx.emit-vars(cfg.$resolved-dividers, 'divider');
 
     #{fn.var-name(cfg.$prefix, 'grid-columns')}: #{map.get(cfg.$resolved-grid, 'columns')};
     #{fn.var-name(cfg.$prefix, 'grid-gap-x')}: #{fn.calc-length(

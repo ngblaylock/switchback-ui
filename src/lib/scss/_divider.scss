@@ -1,0 +1,125 @@
+@use 'config' as cfg;
+@use 'functions' as fn;
+
+// ==========================================================================
+// Switchback UI — Divider (`.divider`)
+// Horizontal (`<hr>`) and vertical separators with optional labels,
+// dashed/dotted variants, and inset spacing.
+// ==========================================================================
+
+$_p: cfg.$prefix;
+$_width: fn.css-var($_p, 'divider-width');
+$_style: fn.css-var($_p, 'divider-style');
+$_color: var(#{fn.var-name($_p, 'divider-color')}, #{fn.css-var($_p, 'border-color')});
+$_label-color: var(#{fn.var-name($_p, 'divider-label-color')}, #{fn.css-var($_p, 'text-muted')});
+
+@layer switchback.components {
+  .divider {
+    display: block;
+    align-self: stretch;
+    justify-self: stretch;
+    inline-size: auto;
+    block-size: 0;
+    margin-block: fn.css-var($_p, 'divider-margin');
+    margin-inline: 0;
+    border: 0;
+    border-block-start: $_width $_style $_color;
+  }
+
+  .divider-dashed {
+    #{fn.var-name($_p, 'divider-style')}: dashed;
+  }
+
+  .divider-dotted {
+    #{fn.var-name($_p, 'divider-style')}: dotted;
+  }
+
+  .divider-inset {
+    margin-inline: fn.css-var($_p, 'divider-inset');
+  }
+
+  .divider-vertical {
+    display: inline-block;
+    align-self: stretch;
+    inline-size: 0;
+    block-size: auto;
+    min-block-size: fn.css-var($_p, 'divider-min-height');
+    margin-block: 0;
+    margin-inline: 0;
+    border: 0;
+    border-inline-start: $_width $_style $_color;
+    vertical-align: middle;
+
+    &.divider-inset {
+      margin-inline: 0;
+      margin-block: fn.css-var($_p, 'divider-inset');
+    }
+  }
+
+  .divider-labeled {
+    display: flex;
+    align-items: center;
+    gap: fn.css-var($_p, 'divider-gap');
+    block-size: auto;
+    border: 0;
+    color: $_label-color;
+    font-size: fn.css-var($_p, 'divider-label-font-size');
+    line-height: fn.css-var($_p, 'line-height-tight');
+
+    &::before,
+    &::after {
+      content: '';
+      flex: 1 1 0%;
+      min-inline-size: fn.css-var($_p, 'spacer-4');
+      border-block-start: $_width $_style $_color;
+    }
+
+    &.divider-align-start::before {
+      flex: 0 0 fn.css-var($_p, 'spacer-5');
+    }
+
+    &.divider-align-end::after {
+      flex: 0 0 fn.css-var($_p, 'spacer-5');
+    }
+  }
+
+  .divider-label {
+    display: inline-flex;
+    align-items: center;
+    gap: fn.css-var($_p, 'spacer-1');
+    white-space: nowrap;
+  }
+
+  .divider-vertical.divider-labeled {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    inline-size: auto;
+    min-block-size: fn.css-var($_p, 'divider-min-height');
+    border: 0;
+
+    &::before,
+    &::after {
+      content: '';
+      flex: 1 1 0%;
+      inline-size: 0;
+      min-inline-size: 0;
+      min-block-size: fn.css-var($_p, 'spacer-3');
+      border-block-start: 0;
+      border-inline-start: $_width $_style $_color;
+    }
+
+    &.divider-align-start::before {
+      flex: 0 0 fn.css-var($_p, 'spacer-4');
+    }
+
+    &.divider-align-end::after {
+      flex: 0 0 fn.css-var($_p, 'spacer-4');
+    }
+  }
+
+  // Let `<Vstack gap={...}>` own vertical rhythm without double spacing
+  .vstack > .divider:not(.divider-vertical) {
+    margin-block: 0;
+  }
+}

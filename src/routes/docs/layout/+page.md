@@ -6,12 +6,12 @@ status: In Progress
 
 # Layout & Grid
 
-Bootstrap 6-inspired responsive layout primitives (`Container`, `Row`, `Col`, `Hstack`, `Vstack`, plus planned MVP `Grid`), colon-prefix breakpoint classes, upper-bound container caps, and unified `gap` utilities powered by native Flexbox `gap` (zero negative margins).
+Bootstrap 6-inspired responsive layout primitives (`Container`, `Divider`, `Row`, `Col`, `Hstack`, `Vstack`, plus planned MVP `Grid`), colon-prefix breakpoint classes, upper-bound container caps, and unified `gap` utilities powered by native Flexbox `gap` (zero negative margins).
 
 ## Layout & grid components
 
 - [Container](/docs/components/container) — Responsive max-width wrapper supporting `fluid` breakpoints (`.md:container`) and `cap` upper-bound modifiers (`.container-cap-lg`).
-- [Divider](/docs/components/divider) — Planned horizontal (`<hr>`) and vertical (`.vr`) separator component.
+- [Divider](/docs/components/divider) — Horizontal (`<hr>`) and vertical separator supporting optional aligned labels, `solid`/`dashed`/`dotted` variants, inset margins, and stack rhythm.
 - [Grid](/docs/components/grid) — Planned MVP CSS Grid + container-query layout companion.
 - [Rows & Columns](/docs/components/rows-columns) (`Row` & `Col`) — 12-column Flexbox grid using native CSS `gap` (defaulting to `--s-grid-gap-x: var(--s-spacer-4)` and `--s-grid-gap-y: 0px`), responsive `row-cols-*`, `span`, `offset`, and `order`.
 - [Spacer](/docs/components/spacer) — Planned empty flex-fill layout primitive for pushing sibling items apart inside stacks and flex containers.

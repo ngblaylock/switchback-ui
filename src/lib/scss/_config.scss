@@ -584,3 +584,19 @@ $_default-stacks: (
 );
 $stacks: () !default;
 $resolved-stacks: fn.resolve-map($_default-stacks, $stacks);
+
+/// Divider layout defaults (`Divider`).
+/// Set `'color'` or `'label-color'` here (or override `--s-divider-color` /
+/// `--s-divider-label-color` in CSS) to override theme-adaptive defaults
+/// (`--s-border-color` and `--s-text-muted`).
+$_default-dividers: (
+  'width': fn.css-var($prefix, 'border-width'),
+  'style': fn.css-var($prefix, 'border-style'),
+  'margin': fn.css-var($prefix, 'spacer-4'),
+  'inset': fn.css-var($prefix, 'spacer-4'),
+  'gap': fn.css-var($prefix, 'spacer-3'),
+  'label-font-size': fn.css-var($prefix, 'font-size-sm'),
+  'min-height': 1em
+);
+$dividers: () !default;
+$resolved-dividers: fn.resolve-map($_default-dividers, $dividers);

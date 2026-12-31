@@ -88,6 +88,7 @@ export default defineConfig({
 
 ### Layout
 - `Container` — `as`, `cap` (`.container-cap-<bp>`), `fluid` (`boolean | Breakpoint`), `ref`.
+- `Divider` — `align` (`'start' | 'center' | 'end'`), `as`, `children` (optional label/icon), `class`, `decorative`, `inset`, `ref`, `variant` (`'solid' | 'dashed' | 'dotted'`), `vertical`.
 - `Row` — `as`, `cols` (1–6 or `'auto'`, responsive), `gap`, `gapX`, `gapY` (0–8, responsive), `ref`.
 - `Col` — `as`, `offset` (0–11, responsive), `order` (0–5 / `'first'` / `'last'`, responsive), `span` (1–12 / `'auto'` / `'fill'`, responsive), `ref`.
 - `Hstack` / `Vstack` — `as`, `gap`, `gapX`, `gapY` (0–8, responsive), `nowrap`, `ref`.

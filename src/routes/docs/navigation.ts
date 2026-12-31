@@ -352,7 +352,7 @@ export const componentGroups: ComponentGroup[] = [
         group: 'Layout & Grid',
         aliases: ['hr', 'vr', 'Separator'],
         summary:
-          'Horizontal (<hr>) and vertical (.vr) visual separator for dividing sections and stack items.'
+          'Horizontal (<hr>) and vertical separator with optional aligned labels, dashed/dotted variants, inset spacing, and automatic Vstack rhythm.'
       },
       {
         name: 'Grid',

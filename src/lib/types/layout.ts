@@ -118,3 +118,27 @@ interface BaseStackProps extends BaseLayoutProps {
 
 export interface HstackProps extends BaseStackProps {}
 export interface VstackProps extends BaseStackProps {}
+
+export type DividerAlign = 'center' | 'end' | 'start';
+export type DividerVariant = 'dashed' | 'dotted' | 'solid';
+
+export interface DividerProps extends Omit<HTMLAttributes<HTMLElement>, 'children' | 'class'> {
+  /** Label alignment when `children` is provided (`'center'` default, `'start'`, or `'end'`). */
+  align?: DividerAlign;
+  /** HTML tag override (defaults to `'hr'` without children, or `'div'` when labeled). */
+  as?: LayoutElementTag;
+  /** Optional inline label, icon, or badge rendered between divider lines. */
+  children?: Snippet;
+  /** Additional CSS classes merged after `.divider` classes. */
+  class?: ClassValue;
+  /** Hides purely decorative dividers from assistive technology (`aria-hidden="true"`). */
+  decorative?: boolean;
+  /** Adds inline margin (or block margin when `vertical`) so the divider stops short of edges. */
+  inset?: boolean;
+  /** Bindable reference to the rendered DOM element. */
+  ref?: HTMLElement | null;
+  /** Line border style (`'solid'` default, `'dashed'`, or `'dotted'`). */
+  variant?: DividerVariant;
+  /** Renders a vertical separator suitable for `<Hstack>`, toolbars, and side-by-side layouts. */
+  vertical?: boolean;
+}

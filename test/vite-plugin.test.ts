@@ -45,6 +45,7 @@ describe('extractExportedComponentNames & scanSwitchbackComponents', () => {
     expect(comps.has('Button')).toBe(true);
     expect(comps.has('IconButton')).toBe(true);
     expect(comps.has('Container')).toBe(true);
+    expect(comps.has('Divider')).toBe(true);
     expect(comps.has('Hstack')).toBe(true);
     expect(comps.has('Vstack')).toBe(true);
     expect(comps.has('Row')).toBe(true);

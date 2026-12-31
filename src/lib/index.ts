@@ -5,6 +5,7 @@ export { default as Debug } from './components/dev/Debug.svelte';
 export { default as DevMqHelper } from './components/dev/DevMqHelper.svelte';
 export { default as DevNote } from './components/dev/DevNote.svelte';
 export { default as DevToolbar } from './components/dev/DevToolbar.svelte';
+export { default as Divider } from './components/layout/Divider.svelte';
 export { default as Hstack } from './components/layout/Hstack.svelte';
 export { default as Icon } from './components/media/Icon.svelte';
 export { default as IconButton } from './components/actions/IconButton.svelte';
@@ -92,6 +93,9 @@ export type {
   DefaultColSpan,
   DefaultRowCols,
   DefaultSpacer,
+  DividerAlign,
+  DividerProps,
+  DividerVariant,
   GapValue,
   HstackProps,
   LayoutElementTag,
