@@ -4,6 +4,7 @@
     "strict": true,
     "paths": {
       "switchback-ui": ["./src/lib/index.ts"],
+      "switchback-ui/theme": ["./src/lib/theme/index.ts"],
       "switchback-ui/vite": ["./src/lib/vite/index.ts"]
     }
   },

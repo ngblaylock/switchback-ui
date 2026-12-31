@@ -12,6 +12,7 @@ export { default as Icon } from './components/media/Icon.svelte';
 export { default as IconButton } from './components/actions/IconButton.svelte';
 export { default as Row } from './components/layout/Row.svelte';
 export { default as Spacer } from './components/layout/Spacer.svelte';
+export { default as ThemeSwitcher } from './components/actions/ThemeSwitcher.svelte';
 export { default as Vstack } from './components/layout/Vstack.svelte';
 
 export { registerDebugHighlighter } from './components/dev/shiki.js';
@@ -96,6 +97,13 @@ export type {
   IconSlotName,
   IconSource
 } from './types/icon.js';
+
+export type {
+  ThemePreference,
+  ThemeSwitcherItem,
+  ThemeSwitcherMode,
+  ThemeSwitcherProps
+} from './types/theme.js';
 
 export type {
   Breakpoint,

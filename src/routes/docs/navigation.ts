@@ -486,11 +486,12 @@ export const componentGroups: ComponentGroup[] = [
           'In-page heading navigation with nested depth, IntersectionObserver scrollspy tracking, and aria-current="location" (built on a reusable Svelte 5 scrollspy attachment).'
       },
       {
-        name: 'ThemeSwitch',
-        slug: 'theme-switch',
+        name: 'ThemeSwitcher',
+        slug: 'theme-switcher',
         group: 'Navigation & Shells',
+        aliases: ['Dark Mode', 'Color Mode', 'Theme Toggle', 'ThemeSwitch'],
         summary:
-          'Reactive theme switcher (toggle, icon-button, and custom snippet modes) supporting light, dark, system, and custom themes.'
+          'Flash-free theme control (cycle, segmented, and toggle modes) for light, dark, system, and custom themes with per-theme icons and a documented init script.'
       }
     ]
   },

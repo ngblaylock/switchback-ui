@@ -39,6 +39,7 @@ export default defineConfig(async () => {
   return {
     resolve: {
       alias: {
+        'switchback-ui/theme': new URL('./src/lib/theme/index.ts', import.meta.url).pathname,
         'switchback-ui/vite': new URL('./src/lib/vite/index.ts', import.meta.url).pathname,
         'switchback-ui': new URL('./src/lib/index.ts', import.meta.url).pathname
       }

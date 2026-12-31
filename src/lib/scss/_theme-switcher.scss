@@ -1,0 +1,30 @@
+@use 'config' as cfg;
+@use 'functions' as fn;
+
+// ==========================================================================
+// Switchback UI — ThemeSwitcher (`.theme-switcher`)
+// Icon-only `cycle` / `toggle` buttons stack one icon per theme and show the
+// active one. `<ThemeSwitcher>` also emits `:root[data-theme-preference]` rules
+// so the correct icon appears before hydration (no flash).
+// ==========================================================================
+
+$_p: cfg.$prefix;
+
+@layer switchback.components {
+  .theme-switcher-segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(#{fn.var-name($_p, 'theme-switcher-gap')}, #{fn.css-var($_p, 'spacer-1')});
+  }
+
+  .theme-switcher-icon {
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    &[data-active] {
+      display: inline-flex;
+    }
+  }
+}

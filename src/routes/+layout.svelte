@@ -1,7 +1,7 @@
 <script lang="ts">
   import { asset } from '$app/paths';
   import { page } from '$app/state';
-  import { Button, DevMqHelper, DevToolbar, Icon } from 'switchback-ui';
+  import { Button, DevMqHelper, DevToolbar, Icon, ThemeSwitcher } from 'switchback-ui';
   import '#lib/scss/index.scss';
   import type { LayoutProps } from './$types';
   import BrandLogo from './BrandLogo.svelte';
@@ -23,54 +23,9 @@
     }
   ] as const;
 
-  type ThemeMode = 'light' | 'dark' | 'system';
-
   let { children }: LayoutProps = $props();
 
-  let themeMode = $state<ThemeMode>('system');
-
   const isDocsRoute = $derived(page.url.pathname.startsWith('/docs'));
-
-  function applyTheme(mode: ThemeMode) {
-    if (typeof document === 'undefined') return;
-    document.documentElement.dataset.theme = mode;
-  }
-
-  function readSavedTheme(): ThemeMode | null {
-    try {
-      const saved = localStorage.getItem('switchback-outline-theme');
-      if (saved === 'light' || saved === 'dark' || saved === 'system') {
-        return saved;
-      }
-    } catch {
-      // Storage unavailable in restricted/sandboxed contexts
-    }
-    return null;
-  }
-
-  function writeSavedTheme(mode: ThemeMode) {
-    try {
-      localStorage.setItem('switchback-outline-theme', mode);
-    } catch {
-      // Storage unavailable in restricted/sandboxed contexts
-    }
-  }
-
-  function setTheme(mode: ThemeMode) {
-    themeMode = mode;
-    if (typeof window !== 'undefined') {
-      writeSavedTheme(mode);
-    }
-    applyTheme(mode);
-  }
-
-  $effect(() => {
-    const saved = readSavedTheme();
-    if (saved) {
-      themeMode = saved;
-    }
-    applyTheme(themeMode);
-  });
 </script>
 
 <svelte:head>
@@ -185,33 +140,7 @@
     </div>
 
     <div class="header-right">
-      <div
-        class="theme-segmented"
-        role="group"
-        aria-label="Color theme"
-      >
-        <button
-          type="button"
-          aria-pressed={themeMode === 'light'}
-          onclick={() => setTheme('light')}
-        >
-          Light
-        </button>
-        <button
-          type="button"
-          aria-pressed={themeMode === 'dark'}
-          onclick={() => setTheme('dark')}
-        >
-          Dark
-        </button>
-        <button
-          type="button"
-          aria-pressed={themeMode === 'system'}
-          onclick={() => setTheme('system')}
-        >
-          System
-        </button>
-      </div>
+      <ThemeSwitcher size="sm" />
     </div>
   </div>
 </header>

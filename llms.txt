@@ -86,6 +86,8 @@ export default defineConfig({
 - `Button` — `as`, `children`, `class`, `color` (`'surface'` default, `'inverse'`, semantic roles), `disabled`, `href`, `loading`, `ref` (`$bindable`), `size` (`'sm' | 'md' | 'lg'`), `variant` (`'solid' | 'outline' | 'ghost'`). Defaults to `type="button"`.
 - `IconButton` — Same orthogonal styling/polymorphic API as `Button`, with required `icon: IconName | IconData` and `label: string` (`aria-label`). Disallows `children`. Hides icon underneath the spinner when `loading`.
 
+- `ThemeSwitcher` — `children` (`Snippet<[{ active, icon, label, theme }]>`), `class`, `color`, `icons`, `label`, `labels`, `mode` (`'cycle'` default | `'segmented'` | `'toggle'`), `onchange`, `ref`, `size`, `storageKey` (`'switchback-theme'`, `null` disables), `target` (defaults to `<html>`), `themes` (`['light','dark','system']`), `value` (`$bindable`), `variant` (`'ghost'` default). Writes `data-theme`, `data-theme-preference`, `data-theme-resolved`. To avoid a theme flash, inline the init script from the docs in `<head>` before hydration.
+
 ### Data Display
 - `Card` (`Card.Header`, `Card.Body`, `Card.Footer`, `Card.Media`) — `as`, `children`, `class`, `color` (`'surface'` default, `'inverse'`, semantic roles), `elevation` (`0`–`4`), `href`, `ref`, `variant` (`'solid'` default | `'subtle'`). `Card.Footer` is a horizontal flex row (`--s-card-footer-gap`). Subcomponents accept `as`, `children`, `class`, `ref`.
 
@@ -111,6 +113,7 @@ export default defineConfig({
 - Locale & RTL: `configureLocale`, `setLocaleContext` (SSR-safe per-request/subtree override), `getLocaleConfig`, `getLocale`, `getDir`, `isRtl`, `isRtlLocale`.
 - Icons: `configureIcons`, `registerIcons`, `getIconConfig`, `resolveIcon`, `BUILTIN_ICONS`, `ICON_SLOT_PRESETS`.
 - Debug highlighting: `registerDebugHighlighter`.
+- Theme runtime (`switchback-ui/theme`): `getTheme`, `setTheme`, `onThemeChange`, `resolveTheme`, `applyTheme`.
 
 ## WCAG 2.2 Conventions
 

@@ -29,6 +29,10 @@
     "./css/*": "./dist/css/*",
     "./scss": "./dist/scss/index.scss",
     "./scss/*": "./dist/scss/*",
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "default": "./dist/theme/index.js"
+    },
     "./vite": {
       "types": "./dist/vite/index.d.ts",
       "default": "./dist/vite/index.js"

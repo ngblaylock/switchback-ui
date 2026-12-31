@@ -28,6 +28,7 @@
 @use 'icon';
 @use 'button';
 @use 'card';
+@use 'theme-switcher';
 @use 'dev';
 
 // Utilities (highest cascade layer — overrides components without !important)

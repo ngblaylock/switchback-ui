@@ -10,6 +10,23 @@
       name="text-scale"
       content="scale"
     />
+    <script>
+      // Apply the saved theme before first paint so there is no light-to-dark flash.
+      (function () {
+        try {
+          var d = document.documentElement;
+          var t = localStorage.getItem('switchback-theme') || 'system';
+          d.dataset.theme = t;
+          d.dataset.themePreference = t;
+          d.dataset.themeResolved =
+            t === 'system'
+              ? matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+              : t;
+        } catch (e) {}
+      })();
+    </script>
     %sveltekit.head%
   </head>
   <body data-sveltekit-preload-data="hover">
