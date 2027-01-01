@@ -457,7 +457,9 @@ export const componentGroups: ComponentGroup[] = [
         name: 'Breadcrumb',
         slug: 'breadcrumb',
         group: 'Navigation & Shells',
-        summary: 'Accessible hierarchical breadcrumb trail with aria-current="page".'
+        aliases: ['Breadcrumbs', 'Trail', 'Path'],
+        summary:
+          'Accessible hierarchical breadcrumb trail (Breadcrumb, Breadcrumb.Item) with / default separator, single-line horizontal scroll with edge fade (opt-in wrap), and aria-current="page".'
       },
       {
         name: 'Nav',

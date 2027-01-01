@@ -2,6 +2,7 @@ export { Accordion } from './components/data/accordion/index.js';
 export { default as Avatar } from './components/media/Avatar.svelte';
 export { default as AvatarGroup } from './components/media/AvatarGroup.svelte';
 export { default as Badge } from './components/data/Badge.svelte';
+export { Breadcrumb } from './components/navigation/breadcrumb/index.js';
 export { default as Button } from './components/actions/Button.svelte';
 export { Card } from './components/data/card/index.js';
 export { default as Chip } from './components/data/Chip.svelte';
@@ -73,6 +74,14 @@ export type {
   BadgeVariant,
   DefaultBadgeColor
 } from './types/badge.js';
+
+export type {
+  BreadcrumbItemAsAnchorProps,
+  BreadcrumbItemAsElementProps,
+  BreadcrumbItemProps,
+  BreadcrumbProps,
+  BreadcrumbSize
+} from './types/breadcrumb.js';
 
 export type {
   ButtonAsAnchorProps,

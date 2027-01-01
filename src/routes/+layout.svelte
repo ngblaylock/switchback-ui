@@ -6,7 +6,10 @@
     Button,
     DevMqHelper,
     DevToolbar,
+    Divider,
+    Hstack,
     Icon,
+    IconButton,
     Navbar,
     Spacer,
     ThemeSwitcher
@@ -24,11 +27,6 @@
       href: 'https://github.com/users/ngblaylock/projects/21',
       icon: 'layout-kanban',
       label: 'GitHub Project'
-    },
-    {
-      href: 'https://github.com/ngblaylock/switchback-ui',
-      icon: 'brand-github',
-      label: 'GitHub Repo'
     }
   ] as const;
 
@@ -157,7 +155,25 @@
 
     <Spacer />
 
-    <ThemeSwitcher size="sm" />
+    <Hstack
+      gap={2}
+      nowrap
+    >
+      <IconButton
+        href="https://github.com/ngblaylock/switchback-ui"
+        icon="brand-github"
+        label="GitHub repository"
+        size="sm"
+        variant="ghost"
+        target="_blank"
+        rel="noopener noreferrer"
+      />
+      <Divider
+        vertical
+        decorative
+      />
+      <ThemeSwitcher size="sm" />
+    </Hstack>
   </Navbar.Collapse>
 </Navbar>
 

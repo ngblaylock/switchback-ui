@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Breadcrumb } from 'switchback-ui';
   import type { PageProps } from './$types';
   import { setTocItems } from '../../toc.svelte';
 
@@ -18,18 +19,12 @@
   <title>{data.component.name} — Switchback UI</title>
 </svelte:head>
 
-<nav
-  class="breadcrumb mb-3 text-sm"
-  aria-label="Breadcrumb"
->
-  <a href="/">Home</a>
-  <span aria-hidden="true">/</span>
-  <a href="/docs/components">Components</a>
-  <span aria-hidden="true">/</span>
-  <span>{data.component.group}</span>
-  <span aria-hidden="true">/</span>
-  <span aria-current="page">{data.component.name}</span>
-</nav>
+<Breadcrumb class="mb-3">
+  <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
+  <Breadcrumb.Item href="/docs/components">Components</Breadcrumb.Item>
+  <Breadcrumb.Item>{data.component.group}</Breadcrumb.Item>
+  <Breadcrumb.Item current>{data.component.name}</Breadcrumb.Item>
+</Breadcrumb>
 
 <h1>{data.component.name}</h1>
 <p class="text-sm mb-3">

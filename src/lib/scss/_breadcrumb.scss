@@ -1,0 +1,230 @@
+@use 'config' as cfg;
+@use 'functions' as fn;
+@use 'mixins' as mx;
+
+// ==========================================================================
+// Switchback UI — Breadcrumb Component
+// Accessible hierarchical path trail with single-line horizontal scroll
+// default (NN/g aligned) and optional opt-in wrapping:
+//   .breadcrumb              -> <nav> container with theme-safe mask fade
+//   .breadcrumb-list         -> <ol> flex row
+//   .breadcrumb-item         -> <li> item holding decorative separator + label
+//   .breadcrumb-item:first-child > .breadcrumb-separator -> hidden
+//   .breadcrumb-link         -> <a> interactive ancestor link
+//   .breadcrumb-current      -> current page span (aria-current="page")
+//   .breadcrumb-sm / -lg     -> size tiers
+//   .breadcrumb-wrap         -> opt-in multi-line wrapping
+// ==========================================================================
+
+$_p: cfg.$prefix;
+
+$_font-size: fn.var-name($_p, 'breadcrumb-font-size');
+$_gap: fn.var-name($_p, 'breadcrumb-gap');
+$_icon-size: fn.var-name($_p, 'breadcrumb-icon-size');
+$_item-gap: fn.var-name($_p, 'breadcrumb-item-gap');
+$_fade-width: fn.var-name($_p, 'breadcrumb-fade-width');
+$_radius: fn.var-name($_p, 'breadcrumb-radius');
+$_link-color: fn.var-name($_p, 'breadcrumb-link-color');
+$_link-hover-color: fn.var-name($_p, 'breadcrumb-link-hover-color');
+$_current-color: fn.var-name($_p, 'breadcrumb-current-color');
+$_separator-color: fn.var-name($_p, 'breadcrumb-separator-color');
+$_lib-icon-size: fn.var-name($_p, 'icon-size');
+
+@layer switchback.components {
+  .breadcrumb {
+    #{$_font-size}: fn.css-var($_p, 'breadcrumb-font-size-md');
+    #{$_gap}: fn.css-var($_p, 'breadcrumb-gap-md');
+    #{$_icon-size}: fn.css-var($_p, 'breadcrumb-icon-size-md');
+    #{$_link-color}: fn.css-var($_p, 'text-muted');
+    #{$_link-hover-color}: fn.css-var($_p, 'link');
+    #{$_current-color}: fn.css-var($_p, 'text');
+    #{$_separator-color}: fn.css-var($_p, 'text-muted');
+
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    font-size: var(#{$_font-size});
+    line-height: fn.css-var($_p, 'line-height-base');
+    color: var(#{$_separator-color});
+  }
+
+  .breadcrumb-sm {
+    #{$_font-size}: fn.css-var($_p, 'breadcrumb-font-size-sm');
+    #{$_gap}: fn.css-var($_p, 'breadcrumb-gap-sm');
+    #{$_icon-size}: fn.css-var($_p, 'breadcrumb-icon-size-sm');
+  }
+
+  .breadcrumb-lg {
+    #{$_font-size}: fn.css-var($_p, 'breadcrumb-font-size-lg');
+    #{$_gap}: fn.css-var($_p, 'breadcrumb-gap-lg');
+    #{$_icon-size}: fn.css-var($_p, 'breadcrumb-icon-size-lg');
+  }
+
+  .breadcrumb-list {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(#{$_gap});
+    inline-size: 100%;
+    max-inline-size: 100%;
+    margin-block: 0;
+    padding-block: fn.css-var($_p, 'spacer-1');
+    padding-inline: fn.css-var($_p, 'focus-offset');
+    list-style: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scroll-padding-inline: var(#{$_fade-width});
+    scrollbar-width: thin;
+  }
+
+  // Subtle theme-independent edge fade affordances while horizontally overflowing
+  .breadcrumb[data-fade-start] .breadcrumb-list {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 var(#{$_fade-width}),
+      #000 100%
+    );
+    mask-image: linear-gradient(to right, transparent 0, #000 var(#{$_fade-width}), #000 100%);
+  }
+
+  .breadcrumb[data-fade-end] .breadcrumb-list {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0,
+      #000 calc(100% - var(#{$_fade-width})),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0,
+      #000 calc(100% - var(#{$_fade-width})),
+      transparent 100%
+    );
+  }
+
+  .breadcrumb[data-fade-start][data-fade-end] .breadcrumb-list {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 var(#{$_fade-width}),
+      #000 calc(100% - var(#{$_fade-width})),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 var(#{$_fade-width}),
+      #000 calc(100% - var(#{$_fade-width})),
+      transparent 100%
+    );
+  }
+
+  // Flip single-sided fade gradients in RTL containers
+  [dir='rtl'] .breadcrumb[data-fade-start] .breadcrumb-list {
+    -webkit-mask-image: linear-gradient(
+      to left,
+      transparent 0,
+      #000 var(#{$_fade-width}),
+      #000 100%
+    );
+    mask-image: linear-gradient(to left, transparent 0, #000 var(#{$_fade-width}), #000 100%);
+  }
+
+  [dir='rtl'] .breadcrumb[data-fade-end] .breadcrumb-list {
+    -webkit-mask-image: linear-gradient(
+      to left,
+      #000 0,
+      #000 calc(100% - var(#{$_fade-width})),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to left,
+      #000 0,
+      #000 calc(100% - var(#{$_fade-width})),
+      transparent 100%
+    );
+  }
+
+  // Opt-in multi-line wrapping
+  .breadcrumb-wrap .breadcrumb-list {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    overflow-y: visible;
+    white-space: normal;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .breadcrumb-item {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(#{$_gap});
+  }
+
+  .breadcrumb-item:first-child > .breadcrumb-separator {
+    display: none;
+  }
+
+  .breadcrumb-separator {
+    #{$_lib-icon-size}: var(#{$_icon-size});
+
+    display: inline-flex;
+    align-items: center;
+    color: var(#{$_separator-color});
+    user-select: none;
+  }
+
+  .breadcrumb-link,
+  .breadcrumb-current,
+  .breadcrumb-text {
+    #{$_lib-icon-size}: var(#{$_icon-size});
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(#{$_item-gap});
+    border-radius: var(#{$_radius});
+  }
+
+  .breadcrumb-link {
+    color: var(#{$_link-color});
+    text-decoration: none;
+    transition: color fn.css-var($_p, 'duration-fast') fn.css-var($_p, 'easing-standard');
+
+    &:hover {
+      color: var(#{$_link-hover-color});
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    &:focus-visible {
+      @include mx.focus-ring;
+    }
+  }
+
+  .breadcrumb-current {
+    font-weight: fn.css-var($_p, 'font-weight-medium');
+    color: var(#{$_current-color});
+  }
+
+  .breadcrumb-text {
+    color: var(#{$_separator-color});
+  }
+
+  .breadcrumb-item-disabled .breadcrumb-link,
+  .breadcrumb-item-disabled .breadcrumb-current,
+  .breadcrumb-item-disabled .breadcrumb-text {
+    opacity: 0.5;
+    cursor: not-allowed;
+    text-decoration: none;
+  }
+
+  .breadcrumb-item-disabled .breadcrumb-link:hover {
+    color: var(#{$_link-color});
+    text-decoration: none;
+  }
+}

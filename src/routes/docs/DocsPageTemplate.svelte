@@ -1,5 +1,6 @@
 <script lang="ts">
   import { untrack, type Snippet } from 'svelte';
+  import { Breadcrumb } from 'switchback-ui';
   import { setTocItems } from './toc.svelte';
 
   interface TocHeading {
@@ -41,21 +42,18 @@
   <title>{resolvedTitle} — Switchback UI</title>
 </svelte:head>
 
-<nav
-  class="breadcrumb mb-3 text-sm"
-  aria-label="Breadcrumb"
->
-  <a href="/">Home</a>
-  {#if group}
-    <span aria-hidden="true">/</span>
-    <span>{group}</span>
-  {/if}
-  <span aria-hidden="true">/</span>
-  <span aria-current="page">{resolvedTitle}</span>
+<div class="d-flex align-items-center gap-2 mb-3">
+  <Breadcrumb>
+    <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
+    {#if group}
+      <Breadcrumb.Item>{group}</Breadcrumb.Item>
+    {/if}
+    <Breadcrumb.Item current>{resolvedTitle}</Breadcrumb.Item>
+  </Breadcrumb>
   {#if status}
-    <span class="ms-2">({status})</span>
+    <span class="text-sm text-muted flex-shrink-0">({status})</span>
   {/if}
-</nav>
+</div>
 
 <article class="docs-article">
   {@render children()}

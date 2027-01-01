@@ -758,6 +758,29 @@ $_default-badges: (
 $badges: () !default;
 $resolved-badges: fn.resolve-map($_default-badges, $badges);
 
+/// Breadcrumb component defaults (`Breadcrumb`, `Breadcrumb.Item`).
+/// `$breadcrumbs` emits static `:root` custom properties — use it for non-theme-dependent
+/// values (font sizes, gaps, icon sizes, fade width, radii). For theme-adaptive color
+/// overrides (so nested `[data-theme]` subtrees continue to cascade), override
+/// `--s-breadcrumb-link-color`, `--s-breadcrumb-current-color`, or
+/// `--s-breadcrumb-separator-color` on `.breadcrumb` or `[data-theme]` instead.
+$_default-breadcrumbs: (
+  'font-size-sm': fn.css-var($prefix, 'font-size-xs'),
+  'font-size-md': fn.css-var($prefix, 'font-size-sm'),
+  'font-size-lg': fn.css-var($prefix, 'font-size-base'),
+  'gap-sm': fn.css-var($prefix, 'spacer-1'),
+  'gap-md': fn.css-var($prefix, 'spacer-2'),
+  'gap-lg': fn.css-var($prefix, 'spacer-2'),
+  'item-gap': fn.css-var($prefix, 'spacer-1'),
+  'icon-size-sm': 0.875rem,
+  'icon-size-md': fn.css-var($prefix, 'icon-size-sm'),
+  'icon-size-lg': 1.125rem,
+  'fade-width': 2rem,
+  'radius': fn.css-var($prefix, 'radius-sm')
+);
+$breadcrumbs: () !default;
+$resolved-breadcrumbs: fn.resolve-map($_default-breadcrumbs, $breadcrumbs);
+
 /// Chip component defaults (`Chip`).
 /// `$chips` emits static `:root` custom properties — use it for non-theme-dependent
 /// values (radii, heights, padding, font sizes, close button sizes, border width).
