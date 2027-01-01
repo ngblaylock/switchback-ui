@@ -32,6 +32,15 @@ $_shadow: fn.var-name($_p, 'card-shadow');
 
 @layer switchback.components {
   .card {
+    #{$_solid-bg}: fn.css-var($_p, 'bg');
+    #{$_solid-color}: fn.css-var($_p, 'text');
+    #{$_solid-border}: fn.css-var($_p, 'border-color');
+    #{$_solid-section-border}: fn.css-var($_p, 'border-color');
+    #{$_subtle-bg}: fn.css-var($_p, 'bg-subtle');
+    #{$_subtle-color}: fn.css-var($_p, 'text');
+    #{$_subtle-border}: fn.css-var($_p, 'border-color');
+    #{$_subtle-section-border}: fn.css-var($_p, 'border-color');
+
     position: relative;
     display: flex;
     flex-direction: column;
@@ -55,10 +64,20 @@ $_shadow: fn.var-name($_p, 'card-shadow');
   }
 
   .card-subtle {
-    #{$_bg}: var(#{$_subtle-bg}, #{fn.css-var($_p, 'bg-subtle')});
-    #{$_color}: var(#{$_subtle-color}, #{fn.css-var($_p, 'text')});
-    #{$_border-color}: var(#{$_subtle-border}, #{fn.css-var($_p, 'border-color')});
-    #{$_section-border}: var(#{$_subtle-section-border}, #{fn.css-var($_p, 'border-color')});
+    background-color: var(#{$_bg}, var(#{$_subtle-bg}, #{fn.css-var($_p, 'bg-subtle')}));
+    color: var(#{$_color}, var(#{$_subtle-color}, #{fn.css-var($_p, 'text')}));
+    border-color: var(
+      #{$_border-color},
+      var(#{$_subtle-border}, #{fn.css-var($_p, 'border-color')})
+    );
+
+    > .card-header,
+    > .card-footer {
+      border-color: var(
+        #{$_section-border},
+        var(#{$_subtle-section-border}, #{fn.css-var($_p, 'border-color')})
+      );
+    }
   }
 
   a.card,

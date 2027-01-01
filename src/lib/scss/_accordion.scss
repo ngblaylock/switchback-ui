@@ -1,0 +1,304 @@
+@use 'config' as cfg;
+@use 'functions' as fn;
+@use 'mixins' as mx;
+
+// ==========================================================================
+// Switchback UI — Accordion Component
+// Flush by default (compose inside `<Card>` for a bordered container):
+//   .accordion            -> root stack with subtle dividers between items
+//   .accordion-solid      -> solid fill triggers (default: subtle)
+//   .accordion-{color}    -> orthogonal color role (inverse or semantic)
+//   .accordion-{sm|lg}    -> compact/comfortable density
+//   .accordion-item       -> single disclosure item
+//   .accordion-header     -> semantic heading wrapper (zero default margin)
+//   .accordion-trigger    -> full-width native button with focus ring
+//   .accordion-icon       -> trailing indicator (rotates or swaps)
+//   .accordion-panel      -> uncolored grid-row collapsible region (0fr -> 1fr)
+// ==========================================================================
+
+$_p: cfg.$prefix;
+
+// Internal role-level custom properties (set by color roles, consumed by variants)
+$_subtle-bg: fn.var-name($_p, 'accordion-subtle-bg');
+$_subtle-color: fn.var-name($_p, 'accordion-subtle-color');
+$_subtle-hover-bg: fn.var-name($_p, 'accordion-subtle-hover-bg');
+$_subtle-border: fn.var-name($_p, 'accordion-subtle-border');
+$_solid-bg: fn.var-name($_p, 'accordion-solid-bg');
+$_solid-color: fn.var-name($_p, 'accordion-solid-color');
+$_solid-hover-bg: fn.var-name($_p, 'accordion-solid-hover-bg');
+$_solid-border: fn.var-name($_p, 'accordion-solid-border');
+
+// Active custom properties (overridable directly by consumers)
+$_bg: fn.var-name($_p, 'accordion-bg');
+$_color: fn.var-name($_p, 'accordion-color');
+$_border-color: fn.var-name($_p, 'accordion-border-color');
+$_border-width: fn.var-name($_p, 'accordion-border-width');
+$_trigger-bg: fn.var-name($_p, 'accordion-trigger-bg');
+$_trigger-color: fn.var-name($_p, 'accordion-trigger-color');
+$_trigger-hover-bg: fn.var-name($_p, 'accordion-trigger-hover-bg');
+$_trigger-padding-x: fn.var-name($_p, 'accordion-trigger-padding-x');
+$_trigger-padding-y: fn.var-name($_p, 'accordion-trigger-padding-y');
+$_panel-bg: fn.var-name($_p, 'accordion-panel-bg');
+$_panel-color: fn.var-name($_p, 'accordion-panel-color');
+$_panel-padding-x: fn.var-name($_p, 'accordion-panel-padding-x');
+$_panel-padding-y: fn.var-name($_p, 'accordion-panel-padding-y');
+$_font-size: fn.var-name($_p, 'accordion-font-size');
+$_panel-font-size: fn.var-name($_p, 'accordion-panel-font-size');
+$_gap: fn.var-name($_p, 'accordion-gap');
+$_icon-size: fn.var-name($_p, 'accordion-icon-size');
+$_lib-icon-size: fn.var-name($_p, 'icon-size');
+
+@layer switchback.components {
+  .accordion {
+    // Default role: surface
+    #{$_subtle-bg}: transparent;
+    #{$_subtle-color}: fn.css-var($_p, 'text');
+    #{$_subtle-hover-bg}: fn.css-var($_p, 'surface-200');
+    #{$_subtle-border}: fn.css-var($_p, 'border-color');
+    #{$_solid-bg}: fn.css-var($_p, 'bg');
+    #{$_solid-color}: fn.css-var($_p, 'text');
+    #{$_solid-hover-bg}: fn.css-var($_p, 'surface-200');
+    #{$_solid-border}: fn.css-var($_p, 'border-color');
+
+    // Default variant: subtle
+    #{$_bg}: transparent;
+    #{$_color}: fn.css-var($_p, 'text');
+    #{$_border-color}: var(#{$_subtle-border});
+    #{$_trigger-bg}: var(#{$_subtle-bg});
+    #{$_trigger-color}: var(#{$_subtle-color});
+    #{$_trigger-hover-bg}: var(#{$_subtle-hover-bg});
+    #{$_panel-bg}: fn.css-var($_p, 'bg');
+    #{$_panel-color}: fn.css-var($_p, 'text');
+    #{$_trigger-padding-x}: fn.css-var($_p, 'accordion-padding-x-md');
+    #{$_trigger-padding-y}: fn.css-var($_p, 'accordion-padding-y-md');
+    #{$_panel-padding-x}: fn.css-var($_p, 'accordion-padding-x-md');
+    #{$_panel-padding-y}: fn.css-var($_p, 'accordion-panel-padding-y-md');
+    #{$_font-size}: fn.css-var($_p, 'accordion-font-size-md');
+    #{$_panel-font-size}: fn.css-var($_p, 'accordion-panel-font-size-md');
+    #{$_gap}: fn.css-var($_p, 'accordion-gap-md');
+    #{$_icon-size}: fn.css-var($_p, 'accordion-icon-size-md');
+
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+    background-color: var(#{$_bg});
+    color: var(#{$_color});
+  }
+
+  // --------------------------------------------------------------------------
+  // Variant modifier
+  // --------------------------------------------------------------------------
+
+  .accordion-solid {
+    #{$_border-color}: var(#{$_solid-border});
+    #{$_trigger-bg}: var(#{$_solid-bg});
+    #{$_trigger-color}: var(#{$_solid-color});
+    #{$_trigger-hover-bg}: var(#{$_solid-hover-bg});
+  }
+
+  // --------------------------------------------------------------------------
+  // Density modifiers
+  // --------------------------------------------------------------------------
+
+  .accordion-sm {
+    #{$_trigger-padding-x}: fn.css-var($_p, 'accordion-padding-x-sm');
+    #{$_trigger-padding-y}: fn.css-var($_p, 'accordion-padding-y-sm');
+    #{$_panel-padding-x}: fn.css-var($_p, 'accordion-padding-x-sm');
+    #{$_panel-padding-y}: fn.css-var($_p, 'accordion-panel-padding-y-sm');
+    #{$_font-size}: fn.css-var($_p, 'accordion-font-size-sm');
+    #{$_panel-font-size}: fn.css-var($_p, 'accordion-panel-font-size-sm');
+    #{$_gap}: fn.css-var($_p, 'accordion-gap-sm');
+    #{$_icon-size}: fn.css-var($_p, 'accordion-icon-size-sm');
+  }
+
+  .accordion-lg {
+    #{$_trigger-padding-x}: fn.css-var($_p, 'accordion-padding-x-lg');
+    #{$_trigger-padding-y}: fn.css-var($_p, 'accordion-padding-y-lg');
+    #{$_panel-padding-x}: fn.css-var($_p, 'accordion-padding-x-lg');
+    #{$_panel-padding-y}: fn.css-var($_p, 'accordion-panel-padding-y-lg');
+    #{$_font-size}: fn.css-var($_p, 'accordion-font-size-lg');
+    #{$_panel-font-size}: fn.css-var($_p, 'accordion-panel-font-size-lg');
+    #{$_gap}: fn.css-var($_p, 'accordion-gap-lg');
+    #{$_icon-size}: fn.css-var($_p, 'accordion-icon-size-lg');
+  }
+
+  // --------------------------------------------------------------------------
+  // Color roles (orthogonal to .accordion-solid)
+  // --------------------------------------------------------------------------
+
+  .accordion-inverse {
+    #{$_subtle-bg}: fn.css-var($_p, 'surface-800');
+    #{$_subtle-color}: fn.css-var($_p, 'surface');
+    #{$_subtle-hover-bg}: fn.css-var($_p, 'surface-700');
+    #{$_subtle-border}: fn.css-var($_p, 'surface-700');
+    #{$_solid-bg}: fn.css-var($_p, 'surface-900');
+    #{$_solid-color}: fn.css-var($_p, 'surface');
+    #{$_solid-hover-bg}: fn.css-var($_p, 'surface-800');
+    #{$_solid-border}: fn.css-var($_p, 'surface-700');
+  }
+
+  @each $role, $_ in cfg.$resolved-colors {
+    .accordion-#{$role} {
+      #{$_subtle-bg}: fn.css-var($_p, '#{$role}-subtle');
+      #{$_subtle-color}: fn.css-var($_p, '#{$role}-text');
+      #{$_subtle-hover-bg}: fn.css-var($_p, '#{$role}-100');
+      #{$_subtle-border}: fn.css-var($_p, '#{$role}-border');
+      #{$_solid-bg}: fn.css-var($_p, $role);
+      #{$_solid-color}: fn.css-var($_p, '#{$role}-on');
+      #{$_solid-hover-bg}: fn.css-var($_p, '#{$role}-700');
+      #{$_solid-border}: fn.css-var($_p, '#{$role}-700');
+    }
+  }
+
+  @supports (color: color-mix(in oklab, red, white)) {
+    .accordion {
+      #{$_subtle-hover-bg}: color-mix(in oklab, #{fn.css-var($_p, 'surface-900')} 6%, transparent);
+    }
+
+    .accordion-inverse {
+      #{$_subtle-hover-bg}: color-mix(
+        in oklab,
+        #{fn.css-var($_p, 'surface-800')},
+        #{fn.css-var($_p, 'surface')} 10%
+      );
+      #{$_solid-hover-bg}: color-mix(
+        in oklab,
+        #{fn.css-var($_p, 'surface-900')},
+        #{fn.css-var($_p, 'surface')} 12%
+      );
+    }
+
+    @each $role, $_ in cfg.$resolved-colors {
+      .accordion-#{$role} {
+        #{$_subtle-hover-bg}: color-mix(
+          in oklab,
+          #{fn.css-var($_p, $role)} 16%,
+          #{fn.css-var($_p, 'bg')}
+        );
+        #{$_solid-hover-bg}: color-mix(in oklab, #{fn.css-var($_p, $role)}, black 12%);
+        #{$_solid-border}: color-mix(in oklab, #{fn.css-var($_p, '#{$role}-on')} 22%, transparent);
+      }
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Item, Header & Trigger
+  // --------------------------------------------------------------------------
+
+  .accordion-item {
+    border-block-end: var(#{$_border-width}) fn.css-var($_p, 'border-style') var(#{$_border-color});
+
+    &:last-child {
+      border-block-end: 0;
+    }
+  }
+
+  .accordion-header {
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+
+  .accordion-trigger {
+    #{$_lib-icon-size}: var(#{$_icon-size});
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(#{$_gap});
+    inline-size: 100%;
+    padding-block: var(#{$_trigger-padding-y});
+    padding-inline: var(#{$_trigger-padding-x});
+    font-family: fn.css-var($_p, 'font-sans');
+    font-size: var(#{$_font-size});
+    font-weight: fn.css-var($_p, 'accordion-font-weight');
+    line-height: fn.css-var($_p, 'line-height-normal');
+    text-align: start;
+    color: var(#{$_trigger-color});
+    background-color: var(#{$_trigger-bg});
+    border: 0;
+    cursor: pointer;
+    transition:
+      background-color fn.css-var($_p, 'duration-fast') fn.css-var($_p, 'ease-standard'),
+      color fn.css-var($_p, 'duration-fast') fn.css-var($_p, 'ease-standard');
+
+    &:hover:not(:disabled) {
+      background-color: var(#{$_trigger-hover-bg});
+    }
+
+    &:focus-visible {
+      @include mx.focus-ring;
+      z-index: 1;
+    }
+
+    &:disabled {
+      opacity: fn.css-var($_p, 'disabled-opacity');
+      cursor: not-allowed;
+    }
+  }
+
+  .accordion-leading,
+  .accordion-trailing {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .accordion-label {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .accordion-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-inline-start: auto;
+    color: inherit;
+    transition: transform fn.css-var($_p, 'duration-fast') fn.css-var($_p, 'ease-standard');
+
+    &.accordion-icon-rotate.open {
+      transform: rotate(-180deg);
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Collapsible Panel (uncolored content area, grid-row animation)
+  // --------------------------------------------------------------------------
+
+  .accordion-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    background-color: var(#{$_panel-bg});
+    color: var(#{$_panel-color});
+    transition:
+      grid-template-rows fn.css-var($_p, 'duration-base') fn.css-var($_p, 'ease-standard'),
+      visibility fn.css-var($_p, 'duration-base') fn.css-var($_p, 'ease-standard');
+
+    &.open {
+      grid-template-rows: 1fr;
+      visibility: visible;
+    }
+  }
+
+  .accordion-panel-inner {
+    min-block-size: 0;
+    overflow: hidden;
+  }
+
+  .accordion-panel-content {
+    padding-block: var(#{$_panel-padding-y});
+    padding-inline: var(#{$_panel-padding-x});
+    font-size: var(#{$_panel-font-size});
+    line-height: fn.css-var($_p, 'line-height-normal');
+    color: inherit;
+
+    > :last-child {
+      margin-block-end: 0;
+    }
+  }
+}

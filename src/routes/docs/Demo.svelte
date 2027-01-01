@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Component } from 'svelte';
-  import { Card } from 'switchback-ui';
+  import { Accordion, Card, Icon } from 'switchback-ui';
   import CodeBlock from './CodeBlock.svelte';
 
   const demoModules = import.meta.glob<{ default: Component }>(
@@ -33,10 +33,7 @@
   });
 </script>
 
-<Card
-  variant="subtle"
-  class="mb-5"
->
+<Card class="mb-5">
   <Card.Body>
     {#if DemoComponent}
       <DemoComponent />
@@ -48,10 +45,32 @@
   </Card.Body>
 
   {#if sourceCode}
-    <CodeBlock
-      code={sourceCode}
-      lang="svelte"
-      flush
-    />
+    <Accordion
+      color="brand"
+      variant="solid"
+    >
+      <Accordion.Item>
+        <Accordion.Trigger>
+          {#snippet leading()}
+            <Icon name="code" />
+          {/snippet}
+          View code
+        </Accordion.Trigger>
+        <Accordion.Panel class="demo-code-panel">
+          <CodeBlock
+            code={sourceCode}
+            lang="svelte"
+            flush
+          />
+        </Accordion.Panel>
+      </Accordion.Item>
+    </Accordion>
   {/if}
 </Card>
+
+<style>
+  :global(.demo-code-panel) {
+    --s-accordion-panel-padding-x: 0;
+    --s-accordion-panel-padding-y: 0;
+  }
+</style>

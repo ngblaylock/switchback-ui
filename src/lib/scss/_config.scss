@@ -758,6 +758,35 @@ $_default-badges: (
 $badges: () !default;
 $resolved-badges: fn.resolve-map($_default-badges, $badges);
 
+/// Accordion component defaults (`Accordion`, `Accordion.Item`, `Accordion.Trigger`, `Accordion.Panel`).
+$_default-accordions: (
+  'border-width': fn.css-var($prefix, 'border-width'),
+  'font-weight': fn.css-var($prefix, 'font-weight-semibold'),
+  'padding-x-sm': fn.css-var($prefix, 'spacer-3'),
+  'padding-y-sm': fn.css-var($prefix, 'spacer-2'),
+  'padding-x-md': fn.css-var($prefix, 'spacer-4'),
+  'padding-y-md': fn.css-var($prefix, 'spacer-3'),
+  'padding-x-lg': fn.css-var($prefix, 'spacer-5'),
+  'padding-y-lg': fn.css-var($prefix, 'spacer-4'),
+  'panel-padding-y-sm': fn.css-var($prefix, 'spacer-2'),
+  'panel-padding-y-md': fn.css-var($prefix, 'spacer-3'),
+  'panel-padding-y-lg': fn.css-var($prefix, 'spacer-4'),
+  'font-size-sm': fn.css-var($prefix, 'font-size-sm'),
+  'font-size-md': fn.css-var($prefix, 'font-size-base'),
+  'font-size-lg': fn.css-var($prefix, 'font-size-lg'),
+  'panel-font-size-sm': fn.css-var($prefix, 'font-size-xs'),
+  'panel-font-size-md': fn.css-var($prefix, 'font-size-sm'),
+  'panel-font-size-lg': fn.css-var($prefix, 'font-size-base'),
+  'gap-sm': fn.css-var($prefix, 'spacer-2'),
+  'gap-md': fn.css-var($prefix, 'spacer-3'),
+  'gap-lg': fn.css-var($prefix, 'spacer-3'),
+  'icon-size-sm': fn.css-var($prefix, 'icon-size-xs'),
+  'icon-size-md': fn.css-var($prefix, 'icon-size-sm'),
+  'icon-size-lg': fn.css-var($prefix, 'icon-size-md')
+);
+$accordions: () !default;
+$resolved-accordions: fn.resolve-map($_default-accordions, $accordions);
+
 /// ListGroup component defaults (`ListGroup`, `ListGroup.Item`, `ListGroup.Header`, `ListGroup.Divider`).
 $_default-list-groups: (
   'item-radius': fn.css-var($prefix, 'radius-md'),

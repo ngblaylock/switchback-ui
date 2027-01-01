@@ -297,6 +297,7 @@ $_shade-stops: (
     }
     @include mx.emit-vars(cfg.$resolved-stacks, 'stack');
     @include mx.emit-vars(cfg.$resolved-dividers, 'divider');
+    @include mx.emit-vars(cfg.$resolved-accordions, 'accordion');
     @include mx.emit-vars(cfg.$resolved-avatars, 'avatar');
     @include mx.emit-vars(cfg.$resolved-badges, 'badge');
     @include mx.emit-vars(cfg.$resolved-cards, 'card');

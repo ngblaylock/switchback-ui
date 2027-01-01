@@ -1,3 +1,4 @@
+export { Accordion } from './components/data/accordion/index.js';
 export { default as Avatar } from './components/media/Avatar.svelte';
 export { default as AvatarGroup } from './components/media/AvatarGroup.svelte';
 export { default as Badge } from './components/data/Badge.svelte';
@@ -38,6 +39,19 @@ export {
   registerIcons,
   resolveIcon
 } from './icons/registry.svelte.js';
+
+export type {
+  AccordionColor,
+  AccordionElementTag,
+  AccordionHeadingLevel,
+  AccordionItemProps,
+  AccordionPanelProps,
+  AccordionProps,
+  AccordionSize,
+  AccordionTriggerProps,
+  AccordionVariant,
+  DefaultAccordionColor
+} from './types/accordion.js';
 
 export type {
   AvatarColor,

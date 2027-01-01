@@ -110,7 +110,9 @@ export const componentGroups: ComponentGroup[] = [
         name: 'Accordion',
         slug: 'accordion',
         group: 'Data Display',
-        summary: 'Accessible disclosure panels supporting single or multi-expand modes.'
+        aliases: ['Disclosure', 'Collapse', 'FAQ', 'Expander'],
+        summary:
+          'Flush-by-default accessible disclosure panels (Accordion, Item, Trigger, Panel) supporting multi-open or single-open mode, customizable rotating or swapping icons, and keyboard navigation.'
       },
       {
         name: 'Badge',
