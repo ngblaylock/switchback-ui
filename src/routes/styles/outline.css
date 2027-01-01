@@ -4,38 +4,7 @@
    come directly from `src/lib/scss/index.scss`.
    ========================================================================== */
 
-/* Header */
-.site-header {
-  border-block-end: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-  background-color: var(--s-bg-subtle);
-  padding-block: var(--s-spacer-3);
-  padding-inline: var(--s-spacer-4);
-}
-
-.site-header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-spacer-4);
-}
-
-.header-left,
-.header-right,
-.top-nav {
-  display: flex;
-  align-items: center;
-  gap: var(--s-spacer-3);
-}
-
-.brand-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-spacer-2);
-  color: var(--s-text);
-  font-weight: var(--s-font-weight-bold);
-  text-decoration: none;
-}
-
+/* Brand Logo */
 .brand-logo {
   inline-size: 1.65rem;
   block-size: auto;

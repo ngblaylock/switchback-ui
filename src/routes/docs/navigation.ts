@@ -472,8 +472,9 @@ export const componentGroups: ComponentGroup[] = [
         name: 'Navbar',
         slug: 'navbar',
         group: 'Navigation & Shells',
+        aliases: ['Topbar', 'Header', 'Navigation Bar', 'AppBar'],
         summary:
-          'Responsive top bar with brand, toggler, nav links, dropdowns, and right-aligned actions.'
+          'Responsive compound top bar (Navbar, Brand, Toggler, Collapse, Nav, Link, Text) with inline mobile collapse, orthogonal colors, sticky/fixed placement, and --s-navbar-offset coordination.'
       },
       {
         name: 'SideNav',

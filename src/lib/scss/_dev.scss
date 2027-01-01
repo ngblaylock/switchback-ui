@@ -213,8 +213,11 @@ $_p: cfg.$prefix;
     }
 
     .dev-toolbar-collapse-container {
-      position: relative;
       block-size: fn.css-var($_p, 'dev-toolbar-height');
+
+      &:not(.dev-toolbar-sticky) {
+        position: relative;
+      }
 
       .dev-toolbar-collapse {
         position: absolute;

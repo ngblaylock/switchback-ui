@@ -1,0 +1,456 @@
+@use 'sass:map';
+@use 'config' as cfg;
+@use 'functions' as fn;
+@use 'mixins' as mx;
+
+// ==========================================================================
+// Switchback UI — Navbar (`.navbar`, `.navbar-brand`, `.navbar-toggler`,
+// `.navbar-collapse`, `.navbar-nav`, `.navbar-item`, `.navbar-link`,
+// `.navbar-text`)
+//
+// Orthogonal class architecture:
+//   .navbar                               -> default solid surface bar
+//   .navbar-color-{surface|inverse|role}  -> color role
+//   .navbar-subtle                        -> subtle tinted fill variant
+//   .navbar-bordered                -> adds divider border
+//   .navbar-elevation-{1..4}        -> shadow elevation
+//   .navbar-{sm|lg}                 -> height & padding density
+//   .navbar-expand                  -> always expanded inline
+//   .navbar-expand-{bp}             -> expands inline at breakpoint `bp`
+//   .navbar-sticky                  -> sticky top (clears --s-dev-toolbar-offset)
+//   .navbar-fixed-top               -> fixed top (clears --s-dev-toolbar-offset)
+//   .navbar-fixed-bottom            -> fixed bottom
+// ==========================================================================
+
+$_p: cfg.$prefix;
+
+// Internal role-level custom properties (set by color classes, consumed by variants)
+$_solid-bg: fn.var-name($_p, 'navbar-solid-bg');
+$_solid-color: fn.var-name($_p, 'navbar-solid-color');
+$_solid-border: fn.var-name($_p, 'navbar-solid-border');
+$_solid-hover-bg: fn.var-name($_p, 'navbar-solid-hover-bg');
+$_solid-active-bg: fn.var-name($_p, 'navbar-solid-active-bg');
+$_subtle-bg: fn.var-name($_p, 'navbar-subtle-bg');
+$_subtle-color: fn.var-name($_p, 'navbar-subtle-color');
+$_subtle-border: fn.var-name($_p, 'navbar-subtle-border');
+$_subtle-hover-bg: fn.var-name($_p, 'navbar-subtle-hover-bg');
+
+// Active custom properties (overridable directly by consumers)
+$_bg: fn.var-name($_p, 'navbar-bg');
+$_color: fn.var-name($_p, 'navbar-color');
+$_border-color: fn.var-name($_p, 'navbar-border-color');
+$_hover-bg: fn.var-name($_p, 'navbar-hover-bg');
+$_active-bg: fn.var-name($_p, 'navbar-active-bg');
+$_shadow: fn.var-name($_p, 'navbar-shadow');
+$_min-height: fn.var-name($_p, 'navbar-min-height');
+$_padding-y: fn.var-name($_p, 'navbar-padding-y');
+$_brand-font-size: fn.var-name($_p, 'navbar-brand-font-size');
+$_focus-color: fn.var-name($_p, 'focus-color');
+
+@mixin _navbar-expanded {
+  flex-wrap: nowrap;
+
+  > [class*='container'] {
+    flex-wrap: nowrap;
+  }
+
+  .navbar-toggler {
+    display: none;
+  }
+
+  .navbar-collapse {
+    display: flex;
+    flex-basis: auto;
+    flex-grow: 1;
+    flex-direction: row;
+    align-items: center;
+    gap: fn.css-var($_p, 'navbar-gap');
+    padding-block: 0;
+    border-block-start: 0;
+    overflow: visible;
+    visibility: visible;
+    grid-template-rows: none;
+    transition: none;
+  }
+
+  .navbar-collapse-inner,
+  .navbar-collapse.show > .navbar-collapse-inner {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex: 1 1 auto;
+    gap: fn.css-var($_p, 'navbar-gap');
+    overflow: visible;
+    margin-block-start: 0;
+    padding-block: 0;
+    border-block-start: 0;
+  }
+
+  .navbar-nav {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .navbar-link {
+    inline-size: auto;
+    border-inline-start: 0;
+    border-block-end: fn.css-var($_p, 'navbar-indicator-width', 2px) solid transparent;
+
+    &:hover:not([aria-disabled='true']):not(:disabled):not(.active):not([aria-current='page']) {
+      border-block-end-color: fn.css-var($_p, 'border-color-strong');
+    }
+
+    @supports (color: color-mix(in srgb, currentColor 40%, transparent)) {
+      &:hover:not([aria-disabled='true']):not(:disabled):not(.active):not([aria-current='page']) {
+        border-block-end-color: color-mix(in srgb, currentColor 40%, transparent);
+      }
+    }
+
+    &.active,
+    &[aria-current='page'] {
+      border-block-end-color: currentColor;
+    }
+  }
+}
+
+@layer switchback.components {
+  .navbar {
+    #{$_min-height}: fn.css-var($_p, 'navbar-min-height-md');
+    #{$_padding-y}: fn.css-var($_p, 'navbar-padding-y-md');
+    #{$_brand-font-size}: fn.css-var($_p, 'navbar-brand-font-size-md');
+
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    justify-content: space-between;
+    inline-size: 100%;
+    column-gap: fn.css-var($_p, 'navbar-gap');
+    row-gap: 0;
+    min-block-size: var(#{$_min-height});
+    padding-block: var(#{$_padding-y});
+    padding-inline: fn.css-var($_p, 'navbar-padding-x');
+    background-color: var(#{$_bg}, var(#{$_solid-bg}, #{fn.css-var($_p, 'bg')}));
+    color: var(#{$_color}, var(#{$_solid-color}, #{fn.css-var($_p, 'text')}));
+    box-shadow: var(#{$_shadow}, none);
+
+    > [class*='container'] {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      align-content: center;
+      justify-content: space-between;
+      column-gap: fn.css-var($_p, 'navbar-gap');
+      row-gap: 0;
+      inline-size: 100%;
+    }
+
+    &:has(> [class*='container']) {
+      padding-inline: 0;
+    }
+  }
+
+  .navbar-bordered {
+    border-block-end: fn.css-var($_p, 'navbar-border-width') fn.css-var($_p, 'border-style')
+      var(#{$_border-color}, var(#{$_solid-border}, #{fn.css-var($_p, 'border-color')}));
+  }
+
+  .navbar-subtle {
+    #{$_bg}: var(#{$_subtle-bg}, #{fn.css-var($_p, 'bg-subtle')});
+    #{$_color}: var(#{$_subtle-color}, #{fn.css-var($_p, 'text')});
+    #{$_border-color}: var(#{$_subtle-border}, #{fn.css-var($_p, 'border-color')});
+    #{$_hover-bg}: var(#{$_subtle-hover-bg}, #{fn.css-var($_p, 'bg-muted')});
+    #{$_active-bg}: fn.css-var($_p, 'surface-200');
+  }
+
+  .navbar-sticky {
+    position: sticky;
+    inset-block-start: fn.css-var($_p, 'dev-toolbar-offset', 0px);
+    z-index: fn.css-var($_p, 'z-header');
+  }
+
+  .navbar-fixed-top {
+    position: fixed;
+    inset-block-start: fn.css-var($_p, 'dev-toolbar-offset', 0px);
+    inset-inline: 0;
+    z-index: fn.css-var($_p, 'z-header');
+  }
+
+  .navbar-fixed-bottom {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    z-index: fn.css-var($_p, 'z-header');
+
+    &.navbar-bordered {
+      border-block-end: 0;
+      border-block-start: fn.css-var($_p, 'navbar-border-width') fn.css-var($_p, 'border-style')
+        var(#{$_border-color}, var(#{$_solid-border}, #{fn.css-var($_p, 'border-color')}));
+    }
+  }
+
+  .navbar-sm {
+    #{$_min-height}: fn.css-var($_p, 'navbar-min-height-sm');
+    #{$_padding-y}: fn.css-var($_p, 'navbar-padding-y-sm');
+    #{$_brand-font-size}: fn.css-var($_p, 'navbar-brand-font-size-sm');
+  }
+
+  .navbar-lg {
+    #{$_min-height}: fn.css-var($_p, 'navbar-min-height-lg');
+    #{$_padding-y}: fn.css-var($_p, 'navbar-padding-y-lg');
+    #{$_brand-font-size}: fn.css-var($_p, 'navbar-brand-font-size-lg');
+  }
+
+  @for $level from 1 through 4 {
+    .navbar-elevation-#{$level} {
+      #{$_shadow}: fn.css-var($_p, 'elevation-#{$level}');
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Subcomponents (Brand, Toggler, Collapse, Nav, Link, Text)
+  // --------------------------------------------------------------------------
+
+  .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: fn.css-var($_p, 'navbar-brand-gap');
+    flex-shrink: 0;
+    padding-block: fn.css-var($_p, 'spacer-1');
+    color: inherit;
+    font-size: var(#{$_brand-font-size});
+    font-weight: fn.css-var($_p, 'navbar-brand-font-weight');
+    line-height: fn.css-var($_p, 'line-height-tight');
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: fn.css-var($_p, 'radius-sm');
+
+    &:hover {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      @include mx.focus-ring;
+    }
+  }
+
+  .navbar-toggler {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: fn.css-var($_p, 'control-height-md');
+    block-size: fn.css-var($_p, 'control-height-md');
+    padding: 0;
+    color: inherit;
+    background-color: transparent;
+    border: fn.css-var($_p, 'navbar-border-width') fn.css-var($_p, 'border-style')
+      var(#{$_border-color}, var(#{$_solid-border}, #{fn.css-var($_p, 'border-color')}));
+    border-radius: fn.css-var($_p, 'navbar-toggler-radius');
+    cursor: pointer;
+    transition: background-color fn.css-var($_p, 'duration-fast') fn.css-var($_p, 'ease-standard');
+
+    &:hover {
+      background-color: var(
+        #{$_hover-bg},
+        var(#{$_solid-hover-bg}, #{fn.css-var($_p, 'bg-subtle')})
+      );
+    }
+
+    @supports (color: color-mix(in srgb, currentColor 10%, transparent)) {
+      &:hover {
+        background-color: var(#{$_hover-bg}, color-mix(in srgb, currentColor 10%, transparent));
+      }
+    }
+
+    &:focus-visible {
+      @include mx.focus-ring;
+    }
+  }
+
+  .navbar-collapse {
+    flex-basis: 100%;
+    flex-grow: 1;
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows fn.css-var($_p, 'duration-base') fn.css-var($_p, 'ease-standard'),
+      visibility fn.css-var($_p, 'duration-base') fn.css-var($_p, 'ease-standard');
+
+    &.show {
+      grid-template-rows: 1fr;
+      visibility: visible;
+    }
+  }
+
+  .navbar-collapse-inner {
+    display: flex;
+    flex-direction: column;
+    gap: fn.css-var($_p, 'spacer-2');
+    min-block-size: 0;
+    overflow: hidden;
+  }
+
+  .navbar-collapse.show > .navbar-collapse-inner {
+    margin-block-start: fn.css-var($_p, 'navbar-collapse-padding-y');
+    padding-block-start: fn.css-var($_p, 'navbar-collapse-padding-y');
+    border-block-start: fn.css-var($_p, 'navbar-border-width') fn.css-var($_p, 'border-style')
+      var(#{$_border-color}, var(#{$_solid-border}, #{fn.css-var($_p, 'border-color')}));
+  }
+
+  .navbar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: fn.css-var($_p, 'navbar-nav-gap');
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .navbar-item {
+    display: flex;
+    align-items: center;
+  }
+
+  .navbar-link {
+    display: inline-flex;
+    align-items: center;
+    gap: fn.css-var($_p, 'spacer-2');
+    inline-size: 100%;
+    padding-block: fn.css-var($_p, 'navbar-link-padding-y');
+    padding-inline: fn.css-var($_p, 'navbar-link-padding-x');
+    color: inherit;
+    background-color: transparent;
+    border: 0 solid transparent;
+    border-inline-start: fn.css-var($_p, 'navbar-indicator-width', 2px) solid transparent;
+    border-radius: 0;
+    font-family: inherit;
+    font-size: fn.css-var($_p, 'navbar-link-font-size');
+    font-weight: fn.css-var($_p, 'navbar-link-font-weight');
+    line-height: fn.css-var($_p, 'line-height-tight');
+    text-align: start;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      border-color fn.css-var($_p, 'duration-fast') fn.css-var($_p, 'ease-standard'),
+      color fn.css-var($_p, 'duration-fast') fn.css-var($_p, 'ease-standard');
+
+    &:hover:not([aria-disabled='true']):not(:disabled):not(.active):not([aria-current='page']) {
+      color: inherit;
+      border-inline-start-color: fn.css-var($_p, 'border-color-strong');
+      text-decoration: none;
+    }
+
+    @supports (color: color-mix(in srgb, currentColor 40%, transparent)) {
+      &:hover:not([aria-disabled='true']):not(:disabled):not(.active):not([aria-current='page']) {
+        border-inline-start-color: color-mix(in srgb, currentColor 40%, transparent);
+      }
+    }
+
+    &.active,
+    &[aria-current='page'] {
+      border-inline-start-color: currentColor;
+      font-weight: fn.css-var($_p, 'font-weight-semibold');
+    }
+
+    &:disabled,
+    &[aria-disabled='true'] {
+      opacity: fn.css-var($_p, 'disabled-opacity');
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      @include mx.focus-ring;
+    }
+  }
+
+  .navbar-text {
+    display: inline-flex;
+    align-items: center;
+    padding-block: fn.css-var($_p, 'spacer-1');
+    font-size: fn.css-var($_p, 'font-size-sm');
+    opacity: 0.85;
+  }
+
+  // --------------------------------------------------------------------------
+  // Responsive expand modifiers
+  // --------------------------------------------------------------------------
+
+  .navbar-expand {
+    @include _navbar-expanded;
+  }
+
+  @each $bp in map.keys(cfg.$resolved-breakpoints) {
+    @if $bp != 'xs' {
+      .navbar-expand-#{$bp} {
+        @include mx.media-up($bp) {
+          @include _navbar-expanded;
+        }
+      }
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Color roles (orthogonal to `.navbar-subtle`; prefixed with `color-` to
+  // avoid colliding with `.navbar-brand` or other structural subcomponents)
+  // --------------------------------------------------------------------------
+
+  .navbar-color-surface {
+    #{$_solid-bg}: fn.css-var($_p, 'bg');
+    #{$_solid-color}: fn.css-var($_p, 'text');
+    #{$_solid-border}: fn.css-var($_p, 'border-color');
+    #{$_solid-hover-bg}: fn.css-var($_p, 'bg-subtle');
+    #{$_solid-active-bg}: fn.css-var($_p, 'bg-muted');
+    #{$_subtle-bg}: fn.css-var($_p, 'bg-subtle');
+    #{$_subtle-color}: fn.css-var($_p, 'text');
+    #{$_subtle-border}: fn.css-var($_p, 'border-color');
+  }
+
+  .navbar-color-inverse {
+    #{$_solid-bg}: fn.css-var($_p, 'text');
+    #{$_solid-color}: fn.css-var($_p, 'bg');
+    #{$_solid-border}: fn.css-var($_p, 'surface-700');
+    #{$_solid-hover-bg}: rgb(255 255 255 / 0.1);
+    #{$_solid-active-bg}: rgb(255 255 255 / 0.18);
+    #{$_subtle-bg}: fn.css-var($_p, 'bg-muted');
+    #{$_subtle-color}: fn.css-var($_p, 'text');
+    #{$_subtle-border}: fn.css-var($_p, 'border-color-strong');
+    #{$_focus-color}: currentColor;
+
+    @supports (color: color-mix(in srgb, currentColor 12%, transparent)) {
+      #{$_solid-border}: color-mix(in srgb, currentColor 22%, transparent);
+      #{$_solid-hover-bg}: color-mix(in srgb, currentColor 10%, transparent);
+      #{$_solid-active-bg}: color-mix(in srgb, currentColor 18%, transparent);
+    }
+  }
+
+  @each $role, $_ in cfg.$resolved-colors {
+    .navbar-color-#{$role} {
+      #{$_solid-bg}: fn.css-var($_p, $role);
+      #{$_solid-color}: fn.css-var($_p, '#{$role}-on');
+      #{$_solid-border}: fn.css-var($_p, '#{$role}-700');
+      #{$_solid-hover-bg}: rgb(255 255 255 / 0.12);
+      #{$_solid-active-bg}: rgb(255 255 255 / 0.22);
+      #{$_subtle-bg}: fn.css-var($_p, '#{$role}-subtle');
+      #{$_subtle-color}: fn.css-var($_p, '#{$role}-text');
+      #{$_subtle-border}: fn.css-var($_p, '#{$role}-border');
+      #{$_subtle-hover-bg}: fn.css-var($_p, '#{$role}-border');
+      #{$_focus-color}: currentColor;
+
+      @supports (color: color-mix(in srgb, currentColor 12%, transparent)) {
+        #{$_solid-border}: color-mix(in srgb, currentColor 22%, transparent);
+        #{$_solid-hover-bg}: color-mix(in srgb, currentColor 12%, transparent);
+        #{$_solid-active-bg}: color-mix(in srgb, currentColor 22%, transparent);
+        #{$_subtle-hover-bg}: color-mix(in srgb, currentColor 10%, transparent);
+      }
+    }
+  }
+
+  // Restore theme focus color when semantic color uses subtle (light-ground) variant
+  .navbar-subtle {
+    #{$_focus-color}: fn.css-var($_p, 'link');
+  }
+}

@@ -748,3 +748,36 @@ $_default-list-groups: (
 );
 $list-groups: () !default;
 $resolved-list-groups: fn.resolve-map($_default-list-groups, $list-groups);
+
+/// Navbar component defaults (`Navbar` and its compound subcomponents).
+/// `$navbars` emits static `:root` custom properties — use it for non-theme-dependent
+/// values (heights, padding, spacing, radii, typography). For theme-adaptive color
+/// overrides (so nested `[data-theme]` subtrees continue to cascade), override
+/// `--s-navbar-bg`, `--s-navbar-color`, or `--s-navbar-border-color` on `.navbar` or
+/// `[data-theme]` instead.
+$_default-navbars: (
+  'border-width': fn.css-var($prefix, 'border-width'),
+  'brand-font-size-lg': 1.25rem,
+  'brand-font-size-md': fn.css-var($prefix, 'font-size-lg'),
+  'brand-font-size-sm': fn.css-var($prefix, 'font-size-base'),
+  'brand-font-weight': fn.css-var($prefix, 'font-weight-semibold'),
+  'brand-gap': fn.css-var($prefix, 'spacer-2'),
+  'collapse-padding-y': fn.css-var($prefix, 'spacer-2'),
+  'gap': fn.css-var($prefix, 'spacer-3'),
+  'link-font-size': fn.css-var($prefix, 'font-size-sm'),
+  'link-font-weight': fn.css-var($prefix, 'font-weight-medium'),
+  'link-padding-x': fn.css-var($prefix, 'spacer-3'),
+  'link-padding-y': fn.css-var($prefix, 'spacer-2'),
+  'link-radius': fn.css-var($prefix, 'radius-md'),
+  'min-height-lg': 68px,
+  'min-height-md': 56px,
+  'min-height-sm': 44px,
+  'nav-gap': fn.css-var($prefix, 'spacer-1'),
+  'padding-x': fn.css-var($prefix, 'spacer-4'),
+  'padding-y-lg': fn.css-var($prefix, 'spacer-3'),
+  'padding-y-md': fn.css-var($prefix, 'spacer-2'),
+  'padding-y-sm': fn.css-var($prefix, 'spacer-1'),
+  'toggler-radius': fn.css-var($prefix, 'radius-md')
+);
+$navbars: () !default;
+$resolved-navbars: fn.resolve-map($_default-navbars, $navbars);

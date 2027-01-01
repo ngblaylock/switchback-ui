@@ -1,7 +1,16 @@
 <script lang="ts">
   import { asset } from '$app/paths';
   import { page } from '$app/state';
-  import { Button, DevMqHelper, DevToolbar, Icon, ThemeSwitcher } from 'switchback-ui';
+  import {
+    Badge,
+    Button,
+    DevMqHelper,
+    DevToolbar,
+    Icon,
+    Navbar,
+    Spacer,
+    ThemeSwitcher
+  } from 'switchback-ui';
   import '#lib/scss/index.scss';
   import type { LayoutProps } from './$types';
   import BrandLogo from './BrandLogo.svelte';
@@ -91,59 +100,66 @@
 
 <DevMqHelper position="bottom-end" />
 
-<header class="site-header">
-  <div class="site-header-inner">
-    <div class="header-left">
-      <a
-        href="/"
-        class="brand-link"
-      >
-        <BrandLogo
-          class="brand-logo"
-          aria-hidden="true"
-        />
-        <span>Switchback UI</span>
-      </a>
-      <span class="version-pill">v0.0.1 outline</span>
+<Navbar
+  variant="subtle"
+  expand="md"
+  label="Primary"
+  elevation={1}
+  placement="sticky"
+  publishOffset
+>
+  <Navbar.Brand href="/">
+    <BrandLogo
+      class="brand-logo"
+      aria-hidden="true"
+    />
+    <span>Switchback UI</span>
+    <Badge
+      size="sm"
+      variant="outline"
+    >
+      v0.0.1 outline
+    </Badge>
+  </Navbar.Brand>
 
-      <nav
-        class="top-nav"
-        aria-label="Primary"
-      >
-        <a
-          href="/docs/philosophy"
-          aria-current={isDocsRoute && !page.url.pathname.startsWith('/docs/components')
-            ? 'page'
-            : undefined}
-        >
-          Docs
-        </a>
-        <a
-          href="/docs/components"
-          aria-current={page.url.pathname.startsWith('/docs/components') ? 'page' : undefined}
-        >
-          Components
-        </a>
-        <a
-          href="/docs/theming"
-          aria-current={page.url.pathname === '/docs/theming' ? 'page' : undefined}
-        >
-          Theming
-        </a>
-        <a
-          href="/docs/changelog"
-          aria-current={page.url.pathname === '/docs/changelog' ? 'page' : undefined}
-        >
-          Changelog
-        </a>
-      </nav>
-    </div>
+  <Navbar.Toggler />
 
-    <div class="header-right">
-      <ThemeSwitcher size="sm" />
-    </div>
-  </div>
-</header>
+  <Navbar.Collapse>
+    <Navbar.Nav>
+      <Navbar.Link
+        href="/docs/philosophy"
+        active={isDocsRoute &&
+          !page.url.pathname.startsWith('/docs/components') &&
+          page.url.pathname !== '/docs/theming' &&
+          page.url.pathname !== '/docs/changelog'}
+      >
+        Docs
+      </Navbar.Link>
+      <Navbar.Link
+        href="/docs/components"
+        active={page.url.pathname.startsWith('/docs/components')}
+      >
+        Components
+      </Navbar.Link>
+      <Navbar.Link
+        href="/docs/theming"
+        active={page.url.pathname === '/docs/theming'}
+      >
+        Theming
+      </Navbar.Link>
+      <Navbar.Link
+        href="/docs/changelog"
+        active={page.url.pathname === '/docs/changelog'}
+      >
+        Changelog
+      </Navbar.Link>
+    </Navbar.Nav>
+
+    <Spacer />
+
+    <ThemeSwitcher size="sm" />
+  </Navbar.Collapse>
+</Navbar>
 
 {@render children()}
 

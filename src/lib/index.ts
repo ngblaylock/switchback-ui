@@ -12,6 +12,7 @@ export { default as Hstack } from './components/layout/Hstack.svelte';
 export { default as Icon } from './components/media/Icon.svelte';
 export { default as IconButton } from './components/actions/IconButton.svelte';
 export { ListGroup } from './components/data/list-group/index.js';
+export { Navbar } from './components/navigation/navbar/index.js';
 export { default as Row } from './components/layout/Row.svelte';
 export { default as Spacer } from './components/layout/Spacer.svelte';
 export { default as ThemeSwitcher } from './components/actions/ThemeSwitcher.svelte';
@@ -123,6 +124,28 @@ export type {
   ListGroupSize,
   ListGroupVariant
 } from './types/list-group.js';
+
+export type {
+  DefaultNavbarColor,
+  NavbarBrandAsAnchorProps,
+  NavbarBrandAsElementProps,
+  NavbarBrandProps,
+  NavbarCollapseProps,
+  NavbarColor,
+  NavbarElementTag,
+  NavbarElevation,
+  NavbarExpand,
+  NavbarLinkAsAnchorProps,
+  NavbarLinkAsButtonProps,
+  NavbarLinkProps,
+  NavbarNavProps,
+  NavbarPlacement,
+  NavbarProps,
+  NavbarSize,
+  NavbarTextProps,
+  NavbarTogglerProps,
+  NavbarVariant
+} from './types/navbar.js';
 
 export type {
   ThemePreference,
