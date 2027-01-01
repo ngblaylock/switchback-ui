@@ -37,8 +37,7 @@ export const topDocGroups: NavGroup[] = [
     items: [
       { label: 'Philosophy', href: '/docs/philosophy' },
       { label: 'Installation', href: '/docs/installation' },
-      { label: 'Configuration', href: '/docs/configuration' },
-      { label: 'Migrating from Bootstrap', href: '/docs/migrating-from-bootstrap' }
+      { label: 'Configuration', href: '/docs/configuration' }
     ]
   },
   {

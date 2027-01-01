@@ -119,6 +119,7 @@ By default, the surface scale is generated in **OKLCH** using the hue of `brand`
 - **`--s-surface-hue`** (`$surface-hue` in Sass) — automatically extracted from `brand`'s OKLCH hue, or set to any `0`–`360` angle to decouple surfaces from `brand`.
 - **`--s-surface-tint`** (`$surface-tint` in Sass) — tint multiplier controlling saturation (`0` = pure neutral grayscale, `1` = subtle default tint, higher values = richer tint). Automatically defaults to `0` if `brand` is grayscale.
 - **Custom map (`$surface`)** — override individual `light`/`dark` stops directly in Sass or override `--s-surface*` directly in CSS.
+- **Locking a single element across themes** — add `data-theme="light"` (or `data-theme="dark"`) directly to the element so its surface and foreground stay fixed regardless of the page theme. See [Locking an Element to a Surface](#locking-an-element-to-a-surface).
 
 ## Extended Data-Viz Palette
 
@@ -189,6 +190,25 @@ Themes are never locked to only `light`, `dark`, and `system`. Any element can s
     </div>
 
 </div>
+
+### Locking an Element to a Surface
+
+When an element needs to keep the same surface color no matter which theme the user selects (for example, a print-style preview, document card, or hero section), set `data-theme="light"` (or `data-theme="dark"`) directly on that element.
+
+Because Switchback UI scopes the entire surface scale, text, borders, elevations, subtle mixes, and native `color-scheme` under `[data-theme]`, child elements automatically stay readable with proper WCAG contrast:
+
+```svelte
+<!-- Always renders on a light surface with dark text, even in dark mode -->
+<div
+  data-theme="light"
+  class="bg-surface-100 border rounded-md p-4"
+>
+  <h3 class="h5 mb-1">Receipt Preview</h3>
+  <p class="fg-muted text-sm mb-0">Stays light regardless of the page theme.</p>
+</div>
+```
+
+> **Tip:** Prefer `data-theme="light"` / `data-theme="dark"` over referencing a token like `var(--s-surface-800)` directly in a rule, since `--s-surface-*` values invert when the root theme changes.
 
 ## Color Utility Classes
 
