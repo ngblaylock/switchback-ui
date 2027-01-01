@@ -1,3 +1,5 @@
+export { default as Avatar } from './components/media/Avatar.svelte';
+export { default as AvatarGroup } from './components/media/AvatarGroup.svelte';
 export { default as Badge } from './components/data/Badge.svelte';
 export { default as Button } from './components/actions/Button.svelte';
 export { Card } from './components/data/card/index.js';
@@ -36,6 +38,17 @@ export {
   registerIcons,
   resolveIcon
 } from './icons/registry.svelte.js';
+
+export type {
+  AvatarColor,
+  AvatarElementTag,
+  AvatarGroupProps,
+  AvatarProps,
+  AvatarShape,
+  AvatarSize,
+  AvatarVariant,
+  DefaultAvatarColor
+} from './types/avatar.js';
 
 export type {
   BadgeColor,

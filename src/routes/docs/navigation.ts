@@ -415,17 +415,12 @@ export const componentGroups: ComponentGroup[] = [
         summary: 'Responsive container preserving media aspect ratios without layout shift.'
       },
       {
-        name: 'Avatar',
+        name: 'Avatar & AvatarGroup',
         slug: 'avatar',
         group: 'Media',
+        aliases: ['Avatar', 'AvatarGroup', 'Avatar Group', 'Profile Picture', 'Initials'],
         summary:
-          'User avatar supporting images, initials fallback, sizes, and semantic/surface tones.'
-      },
-      {
-        name: 'AvatarGroup',
-        slug: 'avatar-group',
-        group: 'Media',
-        summary: 'Stacked overlapping avatar cluster with accessible overflow count.'
+          'User avatars supporting images with fallback, initials, icons, sizes, shapes, orthogonal colors/variants, and overlapping avatar groups.'
       },
       {
         name: 'Icon',

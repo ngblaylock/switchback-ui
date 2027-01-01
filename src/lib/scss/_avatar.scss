@@ -1,0 +1,244 @@
+@use 'config' as cfg;
+@use 'functions' as fn;
+
+// ==========================================================================
+// Switchback UI — Avatar & AvatarGroup Components
+// Orthogonal class architecture:
+//   .avatar                         -> default solid surface circle (md)
+//   .avatar-{surface|inverse|role}  -> color role
+//   .avatar-{subtle|outline}        -> visual treatment
+//   .avatar-{xs|sm|lg|xl}           -> size tiers
+//   .avatar-square                  -> rounded-square shape
+//   .avatar-group                   -> overlapping stacked avatar cluster
+//   .avatar-group-{xs|sm|lg|xl}     -> shared group size & overlap scaling
+// ==========================================================================
+
+$_p: cfg.$prefix;
+
+// Internal role-level custom properties (set by color classes, consumed by variants)
+$_solid-bg: fn.var-name($_p, 'avatar-solid-bg');
+$_solid-color: fn.var-name($_p, 'avatar-solid-color');
+$_solid-border: fn.var-name($_p, 'avatar-solid-border');
+$_subtle-bg: fn.var-name($_p, 'avatar-subtle-bg');
+$_subtle-color: fn.var-name($_p, 'avatar-subtle-color');
+$_subtle-border: fn.var-name($_p, 'avatar-subtle-border');
+$_outline-color: fn.var-name($_p, 'avatar-outline-color');
+$_outline-border: fn.var-name($_p, 'avatar-outline-border');
+
+// Active custom properties (overridable directly by consumers)
+$_bg: fn.var-name($_p, 'avatar-bg');
+$_color: fn.var-name($_p, 'avatar-color');
+$_border-color: fn.var-name($_p, 'avatar-border-color');
+$_radius: fn.var-name($_p, 'avatar-radius');
+
+// Sizing custom properties
+$_size: fn.var-name($_p, 'avatar-size');
+$_font-size: fn.var-name($_p, 'avatar-font-size');
+$_icon-size: fn.var-name($_p, 'avatar-icon-size');
+$_lib-icon-size: fn.var-name($_p, 'icon-size');
+
+// Group custom properties
+$_group-overlap: fn.var-name($_p, 'avatar-group-overlap');
+$_group-ring-width: fn.var-name($_p, 'avatar-group-ring-width');
+$_group-ring-color: fn.var-name($_p, 'avatar-group-ring-color');
+
+@layer switchback.components {
+  .avatar {
+    // Default role: surface
+    #{$_solid-bg}: fn.css-var($_p, 'surface-200');
+    #{$_solid-color}: fn.css-var($_p, 'text');
+    #{$_solid-border}: fn.css-var($_p, 'surface-200');
+    #{$_subtle-bg}: fn.css-var($_p, 'bg-subtle');
+    #{$_subtle-color}: fn.css-var($_p, 'text-muted');
+    #{$_subtle-border}: fn.css-var($_p, 'border-color');
+    #{$_outline-color}: fn.css-var($_p, 'text');
+    #{$_outline-border}: fn.css-var($_p, 'border-color-strong');
+
+    // Default variant: solid
+    #{$_bg}: var(#{$_solid-bg});
+    #{$_color}: var(#{$_solid-color});
+    #{$_border-color}: var(#{$_solid-border});
+
+    // Default shape: circle
+    #{$_radius}: fn.css-var($_p, 'avatar-radius-circle');
+
+    // Default size: md
+    #{$_size}: fn.css-var($_p, 'avatar-size-md');
+    #{$_font-size}: fn.css-var($_p, 'avatar-font-size-md');
+    #{$_icon-size}: fn.css-var($_p, 'avatar-icon-size-md');
+    #{$_lib-icon-size}: var(#{$_icon-size});
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    inline-size: var(#{$_size});
+    block-size: var(#{$_size});
+    overflow: hidden;
+    font-family: fn.css-var($_p, 'font-sans');
+    font-size: var(#{$_font-size});
+    font-weight: fn.css-var($_p, 'avatar-font-weight');
+    line-height: 1;
+    vertical-align: middle;
+    user-select: none;
+    color: var(#{$_color});
+    background-color: var(#{$_bg});
+    border: fn.css-var($_p, 'avatar-border-width') fn.css-var($_p, 'border-style')
+      var(#{$_border-color});
+    border-radius: var(#{$_radius});
+  }
+
+  .avatar-image {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  // Image avatars drop the border tint mismatch while keeping outline/ring clean
+  .avatar:has(> .avatar-image) {
+    border-color: transparent;
+  }
+
+  .avatar-label {
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  // Generic CSS user silhouette when no image, children, or label is provided
+  .avatar:empty::before,
+  .avatar:empty::after,
+  .avatar-placeholder::before,
+  .avatar-placeholder::after {
+    content: '';
+    position: absolute;
+    background-color: currentColor;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .avatar:empty::before,
+  .avatar-placeholder::before {
+    inline-size: 38%;
+    block-size: 38%;
+    inset-block-start: 20%;
+    border-radius: 50%;
+  }
+
+  .avatar:empty::after,
+  .avatar-placeholder::after {
+    inline-size: 72%;
+    block-size: 44%;
+    inset-block-end: -10%;
+    border-radius: 50% 50% 0 0;
+  }
+
+  // --------------------------------------------------------------------------
+  // Variants (orthogonal to color, size, and shape)
+  // --------------------------------------------------------------------------
+
+  .avatar-subtle {
+    #{$_bg}: var(#{$_subtle-bg});
+    #{$_color}: var(#{$_subtle-color});
+    #{$_border-color}: var(#{$_subtle-border});
+  }
+
+  .avatar-outline {
+    #{$_bg}: transparent;
+    #{$_color}: var(#{$_outline-color});
+    #{$_border-color}: var(#{$_outline-border});
+  }
+
+  // --------------------------------------------------------------------------
+  // Shapes
+  // --------------------------------------------------------------------------
+
+  .avatar-square {
+    #{$_radius}: fn.css-var($_p, 'avatar-radius-square');
+  }
+
+  // --------------------------------------------------------------------------
+  // AvatarGroup (declared before .avatar-{size} so per-avatar sizes override)
+  // --------------------------------------------------------------------------
+
+  .avatar-group {
+    #{$_group-overlap}: fn.css-var($_p, 'avatar-group-overlap-md');
+    #{$_group-ring-color}: fn.css-var($_p, 'surface');
+
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .avatar-group > .avatar {
+    box-shadow: 0 0 0 var(#{$_group-ring-width}) var(#{$_group-ring-color});
+  }
+
+  .avatar-group > .avatar + .avatar {
+    margin-inline-start: var(#{$_group-overlap});
+  }
+
+  @each $size in ('xs', 'sm', 'lg', 'xl') {
+    .avatar-group-#{$size} {
+      #{$_group-overlap}: fn.css-var($_p, 'avatar-group-overlap-#{$size}');
+    }
+
+    .avatar-group-#{$size} > :where(.avatar) {
+      #{$_size}: fn.css-var($_p, 'avatar-size-#{$size}');
+      #{$_font-size}: fn.css-var($_p, 'avatar-font-size-#{$size}');
+      #{$_icon-size}: fn.css-var($_p, 'avatar-icon-size-#{$size}');
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Sizes
+  // --------------------------------------------------------------------------
+
+  @each $size in ('xs', 'sm', 'md', 'lg', 'xl') {
+    .avatar-#{$size} {
+      #{$_size}: fn.css-var($_p, 'avatar-size-#{$size}');
+      #{$_font-size}: fn.css-var($_p, 'avatar-font-size-#{$size}');
+      #{$_icon-size}: fn.css-var($_p, 'avatar-icon-size-#{$size}');
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Color roles (orthogonal to .avatar-subtle, .avatar-outline, and sizes)
+  // --------------------------------------------------------------------------
+
+  .avatar-surface {
+    #{$_solid-bg}: fn.css-var($_p, 'surface-200');
+    #{$_solid-color}: fn.css-var($_p, 'text');
+    #{$_solid-border}: fn.css-var($_p, 'surface-200');
+    #{$_subtle-bg}: fn.css-var($_p, 'bg-subtle');
+    #{$_subtle-color}: fn.css-var($_p, 'text-muted');
+    #{$_subtle-border}: fn.css-var($_p, 'border-color');
+    #{$_outline-color}: fn.css-var($_p, 'text');
+    #{$_outline-border}: fn.css-var($_p, 'border-color-strong');
+  }
+
+  .avatar-inverse {
+    #{$_solid-bg}: fn.css-var($_p, 'surface-900');
+    #{$_solid-color}: fn.css-var($_p, 'surface');
+    #{$_solid-border}: fn.css-var($_p, 'surface-900');
+    #{$_subtle-bg}: fn.css-var($_p, 'surface-800');
+    #{$_subtle-color}: fn.css-var($_p, 'surface');
+    #{$_subtle-border}: fn.css-var($_p, 'surface-700');
+    #{$_outline-color}: fn.css-var($_p, 'text');
+    #{$_outline-border}: fn.css-var($_p, 'surface-900');
+  }
+
+  @each $role, $_ in cfg.$resolved-colors {
+    .avatar-#{$role} {
+      #{$_solid-bg}: fn.css-var($_p, $role);
+      #{$_solid-color}: fn.css-var($_p, '#{$role}-on');
+      #{$_solid-border}: fn.css-var($_p, $role);
+      #{$_subtle-bg}: fn.css-var($_p, '#{$role}-subtle');
+      #{$_subtle-color}: fn.css-var($_p, '#{$role}-text');
+      #{$_subtle-border}: fn.css-var($_p, '#{$role}-border');
+      #{$_outline-color}: fn.css-var($_p, '#{$role}-text');
+      #{$_outline-border}: fn.css-var($_p, '#{$role}-text');
+    }
+  }
+}
