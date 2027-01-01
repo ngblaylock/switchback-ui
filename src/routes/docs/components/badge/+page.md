@@ -17,7 +17,7 @@ A compact, read-only status, label, or count indicator. Choose between `solid` (
 import { Badge } from 'switchback-ui';
 ```
 
-> **Badge vs. Chip:** Use **`Badge`** for passive, non-interactive metadata (counts, statuses, version tags, `TODO` markers). When users need to click, toggle, navigate, or dismiss a pill, reach for **`Chip`** (planned).
+> **Badge vs. Chip:** Use **`Badge`** for passive, non-interactive metadata (counts, statuses, version tags, `TODO` markers). When users need to click, toggle, navigate, or dismiss a pill, reach for **[`Chip`](/docs/components/chip)**.
 
 ## Interactive Playground
 

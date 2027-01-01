@@ -133,7 +133,9 @@ export const componentGroups: ComponentGroup[] = [
         name: 'Chip',
         slug: 'chip',
         group: 'Data Display',
-        summary: 'Interactive and dismissible tag component.'
+        aliases: ['Tag', 'Pill', 'Filter Chip'],
+        summary:
+          'Interactive, selectable, linkable, and dismissible pill tag across solid, subtle, and outline variants with orthogonal colors and WCAG-safe sibling action/dismiss controls.'
       },
       {
         name: 'DataTable',

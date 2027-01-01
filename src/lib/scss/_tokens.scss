@@ -301,6 +301,7 @@ $_shade-stops: (
     @include mx.emit-vars(cfg.$resolved-avatars, 'avatar');
     @include mx.emit-vars(cfg.$resolved-badges, 'badge');
     @include mx.emit-vars(cfg.$resolved-cards, 'card');
+    @include mx.emit-vars(cfg.$resolved-chips, 'chip');
     @include mx.emit-vars(cfg.$resolved-list-groups, 'list-group');
     @include mx.emit-vars(cfg.$resolved-navbars, 'navbar');
 

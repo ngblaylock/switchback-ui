@@ -4,6 +4,7 @@ export { default as AvatarGroup } from './components/media/AvatarGroup.svelte';
 export { default as Badge } from './components/data/Badge.svelte';
 export { default as Button } from './components/actions/Button.svelte';
 export { Card } from './components/data/card/index.js';
+export { default as Chip } from './components/data/Chip.svelte';
 export { default as Col } from './components/layout/Col.svelte';
 export { default as Container } from './components/layout/Container.svelte';
 export { default as Debug } from './components/dev/Debug.svelte';
@@ -103,6 +104,15 @@ export type {
   CardVariant,
   DefaultCardColor
 } from './types/card.js';
+
+export type {
+  ChipColor,
+  ChipElementTag,
+  ChipProps,
+  ChipSize,
+  ChipVariant,
+  DefaultChipColor
+} from './types/chip.js';
 
 export type {
   ColorRole,

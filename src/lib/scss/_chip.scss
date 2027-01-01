@@ -1,0 +1,372 @@
+@use 'config' as cfg;
+@use 'functions' as fn;
+@use 'mixins' as mx;
+
+// ==========================================================================
+// Switchback UI — Chip Component
+// Orthogonal class architecture:
+//   .chip                         -> default solid surface pill (md)
+//   .chip-{surface|inverse|role}  -> color role
+//   .chip-{subtle|outline}        -> visual treatment
+//   .chip-{sm|lg}                 -> compact interactive sizes
+//   .chip-selected                -> selected/active visual state (paired with aria-pressed="true")
+//   .chip-action                  -> inner action button/link when dismissible
+//   .chip-close                   -> trailing dismiss button
+// ==========================================================================
+
+$_p: cfg.$prefix;
+
+// Internal role-level custom properties (set by color classes, consumed by variants & states)
+$_solid-bg: fn.var-name($_p, 'chip-solid-bg');
+$_solid-color: fn.var-name($_p, 'chip-solid-color');
+$_solid-border: fn.var-name($_p, 'chip-solid-border');
+$_solid-hover-bg: fn.var-name($_p, 'chip-solid-hover-bg');
+$_solid-hover-border: fn.var-name($_p, 'chip-solid-hover-border');
+$_solid-active-bg: fn.var-name($_p, 'chip-solid-active-bg');
+$_solid-active-color: fn.var-name($_p, 'chip-solid-active-color');
+$_solid-active-border: fn.var-name($_p, 'chip-solid-active-border');
+
+$_subtle-bg: fn.var-name($_p, 'chip-subtle-bg');
+$_subtle-color: fn.var-name($_p, 'chip-subtle-color');
+$_subtle-border: fn.var-name($_p, 'chip-subtle-border');
+$_subtle-hover-bg: fn.var-name($_p, 'chip-subtle-hover-bg');
+$_subtle-hover-border: fn.var-name($_p, 'chip-subtle-hover-border');
+
+$_outline-color: fn.var-name($_p, 'chip-outline-color');
+$_outline-border: fn.var-name($_p, 'chip-outline-border');
+$_outline-hover-bg: fn.var-name($_p, 'chip-outline-hover-bg');
+$_outline-hover-border: fn.var-name($_p, 'chip-outline-hover-border');
+
+// Active state custom properties (overridable directly by consumers)
+$_bg: fn.var-name($_p, 'chip-bg');
+$_color: fn.var-name($_p, 'chip-color');
+$_border-color: fn.var-name($_p, 'chip-border-color');
+$_hover-bg: fn.var-name($_p, 'chip-hover-bg');
+$_hover-color: fn.var-name($_p, 'chip-hover-color');
+$_hover-border-color: fn.var-name($_p, 'chip-hover-border-color');
+
+// Sizing & layout custom properties
+$_height: fn.var-name($_p, 'chip-height');
+$_font-size: fn.var-name($_p, 'chip-font-size');
+$_padding-x: fn.var-name($_p, 'chip-padding-x');
+$_padding-y: fn.var-name($_p, 'chip-padding-y');
+$_gap: fn.var-name($_p, 'chip-gap');
+$_icon-size: fn.var-name($_p, 'chip-icon-size');
+$_close-size: fn.var-name($_p, 'chip-close-size');
+$_close-hover-bg: fn.var-name($_p, 'chip-close-hover-bg');
+$_lib-icon-size: fn.var-name($_p, 'icon-size');
+
+@layer switchback.components {
+  .chip {
+    // Default role: surface
+    #{$_solid-bg}: fn.css-var($_p, 'surface-200');
+    #{$_solid-color}: fn.css-var($_p, 'text');
+    #{$_solid-border}: fn.css-var($_p, 'border-color');
+    #{$_solid-hover-bg}: fn.css-var($_p, 'surface-300');
+    #{$_solid-hover-border}: fn.css-var($_p, 'border-color-strong');
+    #{$_solid-active-bg}: fn.css-var($_p, 'surface-900');
+    #{$_solid-active-color}: fn.css-var($_p, 'surface');
+    #{$_solid-active-border}: fn.css-var($_p, 'surface-900');
+
+    #{$_subtle-bg}: fn.css-var($_p, 'bg-subtle');
+    #{$_subtle-color}: fn.css-var($_p, 'text');
+    #{$_subtle-border}: fn.css-var($_p, 'border-color');
+    #{$_subtle-hover-bg}: fn.css-var($_p, 'surface-200');
+    #{$_subtle-hover-border}: fn.css-var($_p, 'border-color-strong');
+
+    #{$_outline-color}: fn.css-var($_p, 'text');
+    #{$_outline-border}: fn.css-var($_p, 'border-color-strong');
+    #{$_outline-hover-bg}: fn.css-var($_p, 'surface-100');
+    #{$_outline-hover-border}: fn.css-var($_p, 'border-color-strong');
+
+    #{$_close-hover-bg}: fn.css-var($_p, 'surface-300');
+
+    // Default variant: solid
+    #{$_bg}: var(#{$_solid-bg});
+    #{$_color}: var(#{$_solid-color});
+    #{$_border-color}: var(#{$_solid-border});
+    #{$_hover-bg}: var(#{$_solid-hover-bg});
+    #{$_hover-color}: var(#{$_solid-color});
+    #{$_hover-border-color}: var(#{$_solid-hover-border});
+
+    // Default size: md
+    #{$_height}: fn.css-var($_p, 'chip-height-md');
+    #{$_font-size}: fn.css-var($_p, 'chip-font-size-md');
+    #{$_padding-x}: fn.css-var($_p, 'chip-padding-x-md');
+    #{$_padding-y}: fn.css-var($_p, 'chip-padding-y-md');
+    #{$_gap}: fn.css-var($_p, 'chip-gap-md');
+    #{$_icon-size}: fn.css-var($_p, 'chip-icon-size-md');
+    #{$_close-size}: fn.css-var($_p, 'chip-close-size-md');
+    #{$_lib-icon-size}: var(#{$_icon-size});
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(#{$_gap});
+    min-block-size: var(#{$_height});
+    padding-block: var(#{$_padding-y});
+    padding-inline: var(#{$_padding-x});
+    font-family: fn.css-var($_p, 'font-sans');
+    font-size: var(#{$_font-size});
+    font-weight: fn.css-var($_p, 'chip-font-weight');
+    line-height: fn.css-var($_p, 'line-height-tight');
+    text-decoration: none;
+    white-space: nowrap;
+    vertical-align: middle;
+    color: var(#{$_color});
+    background-color: var(#{$_bg});
+    border: fn.css-var($_p, 'chip-border-width') fn.css-var($_p, 'border-style')
+      var(#{$_border-color});
+    border-radius: fn.css-var($_p, 'chip-radius');
+    transition:
+      color fn.css-var($_p, 'duration-base') fn.css-var($_p, 'ease-standard'),
+      background-color fn.css-var($_p, 'duration-base') fn.css-var($_p, 'ease-standard'),
+      border-color fn.css-var($_p, 'duration-base') fn.css-var($_p, 'ease-standard'),
+      opacity fn.css-var($_p, 'duration-base') fn.css-var($_p, 'ease-standard');
+
+    // Interactive root elements (button or anchor)
+    &:is(button, a) {
+      cursor: pointer;
+      user-select: none;
+
+      &:hover:not(:disabled):not([aria-disabled='true']) {
+        color: var(#{$_hover-color});
+        background-color: var(#{$_hover-bg});
+        border-color: var(#{$_hover-border-color});
+        text-decoration: none;
+      }
+
+      &:focus-visible {
+        @include mx.focus-ring;
+      }
+    }
+
+    // Selected state (via native aria-pressed or .chip-selected)
+    &[aria-pressed='true'],
+    &.chip-selected {
+      #{$_bg}: var(#{$_solid-active-bg});
+      #{$_color}: var(#{$_solid-active-color});
+      #{$_border-color}: var(#{$_solid-active-border});
+      #{$_hover-bg}: var(#{$_solid-active-bg});
+      #{$_hover-color}: var(#{$_solid-active-color});
+      #{$_hover-border-color}: var(#{$_solid-active-border});
+    }
+
+    &:disabled,
+    &[aria-disabled='true'] {
+      opacity: fn.css-var($_p, 'disabled-opacity');
+      cursor: not-allowed;
+    }
+
+    // Tighter inline-end padding when a trailing dismiss button is present
+    &.chip-dismissible {
+      padding-inline-end: calc(var(#{$_padding-x}) * 0.45);
+    }
+
+    // Remove outer padding when an inner .chip-action handles click/focus area
+    &.chip-has-action {
+      padding-block: 0;
+      padding-inline: 0;
+      gap: 0;
+    }
+
+    .icon {
+      vertical-align: middle;
+    }
+  }
+
+  // Inner primary action (used when a chip is both interactive and dismissible
+  // so we never nest <button> inside <button>/<a>)
+  .chip-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(#{$_gap});
+    min-block-size: calc(var(#{$_height}) - (fn.css-var($_p, 'chip-border-width') * 2));
+    padding-block: var(#{$_padding-y});
+    padding-inline-start: var(#{$_padding-x});
+    padding-inline-end: calc(var(#{$_padding-x}) * 0.55);
+    font: inherit;
+    color: inherit;
+    text-decoration: none;
+    background-color: transparent;
+    border: 0;
+    border-start-start-radius: inherit;
+    border-end-start-radius: inherit;
+    cursor: pointer;
+    user-select: none;
+
+    &:focus-visible {
+      @include mx.focus-ring;
+    }
+
+    &:disabled,
+    &[aria-disabled='true'] {
+      cursor: not-allowed;
+    }
+  }
+
+  // Trailing dismiss button
+  .chip-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(#{$_close-size});
+    block-size: var(#{$_close-size});
+    padding: 0;
+    color: inherit;
+    background-color: transparent;
+    border: 0;
+    border-radius: fn.css-var($_p, 'radius-pill');
+    cursor: pointer;
+    flex-shrink: 0;
+    opacity: 0.8;
+    transition:
+      background-color fn.css-var($_p, 'duration-fast') fn.css-var($_p, 'ease-standard'),
+      opacity fn.css-var($_p, 'duration-fast') fn.css-var($_p, 'ease-standard');
+
+    .chip-has-action & {
+      margin-inline-end: calc(var(#{$_padding-x}) * 0.45);
+    }
+
+    .icon {
+      #{fn.var-name($_p, 'icon-size')}: calc(var(#{$_icon-size}) * 0.9);
+    }
+
+    &:hover:not(:disabled) {
+      opacity: 1;
+      background-color: var(#{$_close-hover-bg});
+    }
+
+    &:focus-visible {
+      @include mx.focus-ring;
+      opacity: 1;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Variants (orthogonal to color & size)
+  // --------------------------------------------------------------------------
+
+  .chip-subtle {
+    #{$_bg}: var(#{$_subtle-bg});
+    #{$_color}: var(#{$_subtle-color});
+    #{$_border-color}: var(#{$_subtle-border});
+    #{$_hover-bg}: var(#{$_subtle-hover-bg});
+    #{$_hover-color}: var(#{$_subtle-color});
+    #{$_hover-border-color}: var(#{$_subtle-hover-border});
+  }
+
+  .chip-outline {
+    #{$_bg}: transparent;
+    #{$_color}: var(#{$_outline-color});
+    #{$_border-color}: var(#{$_outline-border});
+    #{$_hover-bg}: var(#{$_outline-hover-bg});
+    #{$_hover-color}: var(#{$_outline-color});
+    #{$_hover-border-color}: var(#{$_outline-hover-border});
+  }
+
+  // --------------------------------------------------------------------------
+  // Sizes
+  // --------------------------------------------------------------------------
+
+  .chip-sm {
+    #{$_height}: fn.css-var($_p, 'chip-height-sm');
+    #{$_font-size}: fn.css-var($_p, 'chip-font-size-sm');
+    #{$_padding-x}: fn.css-var($_p, 'chip-padding-x-sm');
+    #{$_padding-y}: fn.css-var($_p, 'chip-padding-y-sm');
+    #{$_gap}: fn.css-var($_p, 'chip-gap-sm');
+    #{$_icon-size}: fn.css-var($_p, 'chip-icon-size-sm');
+    #{$_close-size}: fn.css-var($_p, 'chip-close-size-sm');
+  }
+
+  .chip-lg {
+    #{$_height}: fn.css-var($_p, 'chip-height-lg');
+    #{$_font-size}: fn.css-var($_p, 'chip-font-size-lg');
+    #{$_padding-x}: fn.css-var($_p, 'chip-padding-x-lg');
+    #{$_padding-y}: fn.css-var($_p, 'chip-padding-y-lg');
+    #{$_gap}: fn.css-var($_p, 'chip-gap-lg');
+    #{$_icon-size}: fn.css-var($_p, 'chip-icon-size-lg');
+    #{$_close-size}: fn.css-var($_p, 'chip-close-size-lg');
+  }
+
+  // --------------------------------------------------------------------------
+  // Color roles (orthogonal to .chip-subtle, .chip-outline, and sizes)
+  // --------------------------------------------------------------------------
+
+  .chip-surface {
+    #{$_solid-bg}: fn.css-var($_p, 'surface-200');
+    #{$_solid-color}: fn.css-var($_p, 'text');
+    #{$_solid-border}: fn.css-var($_p, 'border-color');
+    #{$_solid-hover-bg}: fn.css-var($_p, 'surface-300');
+    #{$_solid-hover-border}: fn.css-var($_p, 'border-color-strong');
+    #{$_solid-active-bg}: fn.css-var($_p, 'surface-900');
+    #{$_solid-active-color}: fn.css-var($_p, 'surface');
+    #{$_solid-active-border}: fn.css-var($_p, 'surface-900');
+    #{$_subtle-bg}: fn.css-var($_p, 'bg-subtle');
+    #{$_subtle-color}: fn.css-var($_p, 'text');
+    #{$_subtle-border}: fn.css-var($_p, 'border-color');
+    #{$_subtle-hover-bg}: fn.css-var($_p, 'surface-200');
+    #{$_subtle-hover-border}: fn.css-var($_p, 'border-color-strong');
+    #{$_outline-color}: fn.css-var($_p, 'text');
+    #{$_outline-border}: fn.css-var($_p, 'border-color-strong');
+    #{$_outline-hover-bg}: fn.css-var($_p, 'surface-100');
+    #{$_outline-hover-border}: fn.css-var($_p, 'border-color-strong');
+    #{$_close-hover-bg}: fn.css-var($_p, 'surface-300');
+  }
+
+  .chip-inverse {
+    #{$_solid-bg}: fn.css-var($_p, 'surface-900');
+    #{$_solid-color}: fn.css-var($_p, 'surface');
+    #{$_solid-border}: fn.css-var($_p, 'surface-900');
+    #{$_solid-hover-bg}: fn.css-var($_p, 'surface-800');
+    #{$_solid-hover-border}: fn.css-var($_p, 'surface-800');
+    #{$_solid-active-bg}: fn.css-var($_p, 'surface-800');
+    #{$_solid-active-color}: fn.css-var($_p, 'surface');
+    #{$_solid-active-border}: fn.css-var($_p, 'surface-800');
+    #{$_subtle-bg}: fn.css-var($_p, 'surface-800');
+    #{$_subtle-color}: fn.css-var($_p, 'surface');
+    #{$_subtle-border}: fn.css-var($_p, 'surface-700');
+    #{$_subtle-hover-bg}: fn.css-var($_p, 'surface-700');
+    #{$_subtle-hover-border}: fn.css-var($_p, 'surface-600');
+    #{$_outline-color}: fn.css-var($_p, 'text');
+    #{$_outline-border}: fn.css-var($_p, 'surface-900');
+    #{$_outline-hover-bg}: fn.css-var($_p, 'surface-100');
+    #{$_outline-hover-border}: fn.css-var($_p, 'surface-900');
+    #{$_close-hover-bg}: fn.css-var($_p, 'surface-700');
+  }
+
+  @each $role, $_ in cfg.$resolved-colors {
+    .chip-#{$role} {
+      #{$_solid-bg}: fn.css-var($_p, $role);
+      #{$_solid-color}: fn.css-var($_p, '#{$role}-on');
+      #{$_solid-border}: fn.css-var($_p, $role);
+      #{$_solid-hover-bg}: fn.css-var($_p, '#{$role}-700');
+      #{$_solid-hover-border}: fn.css-var($_p, '#{$role}-700');
+      #{$_solid-active-bg}: fn.css-var($_p, '#{$role}');
+      #{$_solid-active-color}: fn.css-var($_p, '#{$role}-on');
+      #{$_solid-active-border}: fn.css-var($_p, '#{$role}');
+      #{$_subtle-bg}: fn.css-var($_p, '#{$role}-subtle');
+      #{$_subtle-color}: fn.css-var($_p, '#{$role}-text');
+      #{$_subtle-border}: fn.css-var($_p, '#{$role}-border');
+      #{$_subtle-hover-bg}: fn.css-var($_p, '#{$role}-border');
+      #{$_subtle-hover-border}: fn.css-var($_p, '#{$role}-text');
+      #{$_outline-color}: fn.css-var($_p, '#{$role}-text');
+      #{$_outline-border}: fn.css-var($_p, '#{$role}-text');
+      #{$_outline-hover-bg}: fn.css-var($_p, '#{$role}-subtle');
+      #{$_outline-hover-border}: fn.css-var($_p, $role);
+      #{$_close-hover-bg}: fn.css-var($_p, '#{$role}-border');
+    }
+  }
+
+  @supports (color: color-mix(in oklab, red, white)) {
+    .chip-close:hover:not(:disabled) {
+      background-color: color-mix(in oklab, currentColor 18%, transparent);
+    }
+  }
+}
