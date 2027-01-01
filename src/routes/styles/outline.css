@@ -93,9 +93,6 @@
   margin-block-start: var(--s-spacer-6);
   padding-block-start: var(--s-spacer-4);
   border-block-start: var(--s-border-width) var(--s-border-style) var(--s-border-color);
-  display: flex;
-  justify-content: space-between;
-  gap: var(--s-spacer-4);
 }
 
 .site-footer {

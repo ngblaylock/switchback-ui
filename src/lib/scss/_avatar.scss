@@ -175,6 +175,10 @@ $_group-ring-color: fn.var-name($_p, 'avatar-group-ring-color');
     box-shadow: 0 0 0 var(#{$_group-ring-width}) var(#{$_group-ring-color});
   }
 
+  .avatar-group > .avatar-outline {
+    #{$_bg}: var(#{$_group-ring-color});
+  }
+
   .avatar-group > .avatar + .avatar {
     margin-inline-start: var(#{$_group-overlap});
   }

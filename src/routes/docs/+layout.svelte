@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { Badge, Col, Container, ListGroup, Row, Spacer } from 'switchback-ui';
+  import { Badge, Card, Col, Container, Hstack, Icon, ListGroup, Row, Spacer } from 'switchback-ui';
   import type { LayoutProps } from './$types';
   import { bottomDocGroups, componentGroups, getPager, topDocGroups } from './navigation';
   import { createTocContext } from './toc.svelte';
@@ -162,14 +162,57 @@
               class="page-pager"
               aria-label="Pagination"
             >
-              {#if pager.prev}
-                <a href={pager.prev.href}>&larr; {pager.prev.label}</a>
-              {:else}
-                <span></span>
-              {/if}
-              {#if pager.next}
-                <a href={pager.next.href}>{pager.next.label} &rarr;</a>
-              {/if}
+              <Row gap={4}>
+                <Col span={{ md: 5 }}>
+                  {#if pager.prev}
+                    <Card
+                      href={pager.prev.href}
+                      variant="subtle"
+                      class="pager-card h-100"
+                    >
+                      <Card.Body class="py-3 px-4">
+                        <Hstack
+                          gap={1}
+                          class="text-xs text-muted text-uppercase fw-semibold mb-1"
+                        >
+                          <Icon
+                            name="arrow-left"
+                            size="xs"
+                          />
+                          <span>Previous</span>
+                        </Hstack>
+                        <div class="fw-semibold">{pager.prev.label}</div>
+                      </Card.Body>
+                    </Card>
+                  {/if}
+                </Col>
+                <Col
+                  span={{ md: 5 }}
+                  offset={{ md: 2 }}
+                >
+                  {#if pager.next}
+                    <Card
+                      href={pager.next.href}
+                      variant="subtle"
+                      class="pager-card h-100 text-end"
+                    >
+                      <Card.Body class="py-3 px-4">
+                        <Hstack
+                          gap={1}
+                          class="justify-content-end text-xs text-muted text-uppercase fw-semibold mb-1"
+                        >
+                          <span>Next</span>
+                          <Icon
+                            name="arrow-right"
+                            size="xs"
+                          />
+                        </Hstack>
+                        <div class="fw-semibold">{pager.next.label}</div>
+                      </Card.Body>
+                    </Card>
+                  {/if}
+                </Col>
+              </Row>
             </nav>
           {/if}
         </Col>

@@ -5,6 +5,8 @@ status: In Progress
 ---
 
 <script lang="ts">
+	import { Card, Table } from 'switchback-ui';
+
 	const typographyTokens = [
 		{
 			token: '--s-font-sans',
@@ -132,21 +134,23 @@ Inline code uses `--s-font-mono` with theme-adaptive `--s-code-color`, and keybo
 
 ## CSS Custom Properties
 
-<table>
-	<thead>
-		<tr>
-			<th class="pe-4 pb-2">Token</th>
-			<th class="pe-4 pb-2">Default</th>
-			<th class="pb-2">Used by</th>
-		</tr>
-	</thead>
-	<tbody>
-		{#each typographyTokens as row}
+<Card>
+	<Table hover>
+		<thead>
 			<tr>
-				<td class="pe-4 py-1"><code>{row.token}</code></td>
-				<td class="pe-4 py-1">{row.defaultVal}</td>
-				<td class="py-1">{row.usage}</td>
+				<th scope="col">Token</th>
+				<th scope="col">Default</th>
+				<th scope="col">Used by</th>
 			</tr>
-		{/each}
-	</tbody>
-</table>
+		</thead>
+		<tbody>
+			{#each typographyTokens as row (row.token)}
+				<tr>
+					<td><code>{row.token}</code></td>
+					<td>{row.defaultVal}</td>
+					<td>{row.usage}</td>
+				</tr>
+			{/each}
+		</tbody>
+	</Table>
+</Card>

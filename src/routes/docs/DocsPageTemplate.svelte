@@ -22,6 +22,8 @@
 
   let { title, group, status, plugin_data, children }: Props = $props();
 
+  let articleEl = $state<HTMLElement | null>(null);
+
   const resolvedTitle = $derived(title ?? plugin_data?.page?.title ?? 'Docs');
   const tocItems = $derived(
     (plugin_data?.toc?.headings ?? []).map((h) => ({
@@ -35,6 +37,26 @@
 
   $effect(() => {
     setTocItems(tocItems);
+  });
+
+  // Automatically enhance raw mdsvex Markdown tables with Switchback's .card + .table-responsive + .table
+  $effect(() => {
+    void children;
+    if (!articleEl) return;
+    const rawTables = articleEl.querySelectorAll<HTMLTableElement>(':scope > table:not(.table)');
+    for (const table of rawTables) {
+      table.classList.add('table', 'table-hover');
+      const card = document.createElement('div');
+      card.className = 'card mb-5';
+      const wrapper = document.createElement('div');
+      wrapper.className = 'table-responsive';
+      wrapper.setAttribute('role', 'region');
+      wrapper.setAttribute('tabindex', '0');
+      wrapper.setAttribute('aria-label', 'Scrollable reference table');
+      table.parentNode?.insertBefore(card, table);
+      wrapper.appendChild(table);
+      card.appendChild(wrapper);
+    }
   });
 </script>
 
@@ -55,6 +77,35 @@
   {/if}
 </div>
 
-<article class="docs-article">
+<article
+  bind:this={articleEl}
+  class="docs-article"
+>
   {@render children()}
 </article>
+
+<style>
+  /* SSR styling match before hydration wraps raw mdsvex tables in .card > .table-responsive */
+  :global(.docs-article > table) {
+    inline-size: 100%;
+    margin-block-end: var(--s-spacer-5);
+    border-collapse: collapse;
+    font-size: var(--s-table-font-size-md);
+    border: var(--s-card-border-width) var(--s-border-style) var(--s-border-color);
+  }
+
+  :global(.docs-article > table > thead > tr > th),
+  :global(.docs-article > table > tbody > tr > td) {
+    box-sizing: border-box;
+    block-size: var(--s-table-row-height-md);
+    padding-block: var(--s-table-padding-y);
+    padding-inline: var(--s-table-padding-x-md);
+    border-block-end: var(--s-table-border-width) var(--s-border-style) var(--s-border-color);
+  }
+
+  :global(.docs-article > table > thead > tr > th) {
+    font-weight: var(--s-table-header-font-weight);
+    background-color: var(--s-bg-subtle);
+    border-block-end-color: var(--s-border-color-strong);
+  }
+</style>
