@@ -111,6 +111,13 @@ export interface IconConfig {
    * Defaults to `false` (zero runtime API requests in production).
    */
   runtimeFallback?: boolean;
+  /**
+   * Optional sanitizer applied to runtime-fetched SVG `IconData.body` markup
+   * when `runtimeFallback: true` fetches icons from `apiUrl`.
+   * Lets apps wire `sanitizeSvg` from `switchback-ui/extensions/safe-html` (or
+   * another SVG sanitizer) without adding a sanitizer dependency to core Switchback UI.
+   */
+  sanitizeSvg?: (body: string) => string;
   /** Per-slot overrides mapping built-in Switchback UI slots to Iconify names or inline `IconData`. */
   slots?: Partial<Record<IconSlotName, string | IconData>>;
   /**

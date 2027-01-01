@@ -8,6 +8,7 @@ interface InternalIconConfig {
   defaultSet?: string;
   devEndpoint: boolean;
   runtimeFallback: boolean;
+  sanitizeSvg?: (body: string) => string;
   slots: Partial<Record<IconSlotName, string | IconData>>;
   usePresetSlots: boolean;
 }
@@ -50,6 +51,9 @@ export function configureIcons(options: IconConfig & { devEndpoint?: boolean }):
   }
   if ('runtimeFallback' in options && typeof options.runtimeFallback === 'boolean') {
     config.runtimeFallback = options.runtimeFallback;
+  }
+  if ('sanitizeSvg' in options) {
+    config.sanitizeSvg = options.sanitizeSvg;
   }
   if ('usePresetSlots' in options && typeof options.usePresetSlots === 'boolean') {
     config.usePresetSlots = options.usePresetSlots;
@@ -247,8 +251,8 @@ export function requestFallbackIcon(rawName: string): void {
     return;
   }
 
-  // Opt-in runtime Iconify API fallback for unknown dynamic icons
-  // TODO(#63): Sanitize untrusted/runtime-fetched SVG bodies with SafeHtml's SVG allowlist sanitizer once SafeHtml lands.
+  // Opt-in runtime Iconify API fallback for unknown dynamic icons.
+  // Consumers can pass `sanitizeSvg` to `configureIcons()` (e.g. from `switchback-ui/extensions/safe-html`, #63).
   const prefix = qualified.slice(0, colonIndex);
   const iconName = qualified.slice(colonIndex + 1);
   const url = `${config.apiUrl}/${encodeURIComponent(prefix)}.json?icons=${encodeURIComponent(iconName)}`;
@@ -261,7 +265,10 @@ export function requestFallbackIcon(rawName: string): void {
     .then((json) => {
       const data = json ? extractIconFromCollection(json, iconName) : null;
       if (data) {
-        registerIcons({ [qualified]: data });
+        const sanitized = config.sanitizeSvg
+          ? { ...data, body: config.sanitizeSvg(data.body) }
+          : data;
+        registerIcons({ [qualified]: sanitized });
       } else {
         failedFetches.add(qualified);
       }

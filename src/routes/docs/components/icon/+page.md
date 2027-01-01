@@ -14,12 +14,14 @@ status: Ready
 
 Inline SVG icon component with zero layout shift, powered by [Iconify](https://icon-sets.iconify.design/) icon sets, build-time Vite preloading, one-off `prefix:name` overrides, and built-in fallback glyphs for Switchback UI's own components.
 
-<DevNote title="Security TODO (#63)">
+<DevNote title="Sanitizing Runtime Icons (#63)">
   <p>
-    <code>&lt;Icon&gt;</code> currently renders <code>resolved.body</code> with <code>&#123;@html&#125;</code>. Once
-    <a href="/docs/components/safe-html"><code>SafeHtml</code></a> (GitHub issue
-    <a href="https://github.com/ngblaylock/switchback-ui/issues/63">#63</a>) lands, use its SVG allowlist sanitizer
-    for runtime-fetched (<code>runtimeFallback: true</code>) and untrusted <code>IconData.body</code> payloads.
+    When <code>runtimeFallback: true</code> is enabled, pass a <code>sanitizeSvg</code> callback to
+    <code>configureIcons()</code> to sanitize runtime-fetched SVG bodies before rendering. Once the
+    <a href="/docs/components/safe-html"><code>SafeHtml</code></a> extension
+    (<code>switchback-ui/extensions/safe-html</code>,
+    <a href="https://github.com/ngblaylock/switchback-ui/issues/63">#63</a>) lands, you can pass its
+    <code>sanitizeSvg</code> helper directly.
   </p>
 </DevNote>
 
