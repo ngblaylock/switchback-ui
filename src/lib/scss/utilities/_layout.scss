@@ -1,0 +1,202 @@
+@use '../config' as cfg;
+@use '../functions' as fn;
+@use '../mixins' as mx;
+
+// Layout utilities: display, float, flex, alignment, text-align, and visibility.
+// Responsive `{bp}:` variants are controlled per group by `$utilities`.
+$_display-values: (
+  'block',
+  'contents',
+  'flex',
+  'flow-root',
+  'grid',
+  'inline',
+  'inline-block',
+  'inline-flex',
+  'inline-grid',
+  'none',
+  'table',
+  'table-cell',
+  'table-row'
+);
+
+$_print-display-values: ('block', 'flex', 'grid', 'inline', 'inline-block', 'none');
+
+@layer switchback.utilities {
+  // Display
+  @include mx.utility-group('display') using ($p) {
+    @each $value in $_display-values {
+      .#{$p}d-#{$value} {
+        display: #{$value};
+      }
+    }
+  }
+
+  @if mx.utility-enabled('display') {
+    @media print {
+      @each $value in $_print-display-values {
+        .d-print-#{$value} {
+          display: #{$value};
+        }
+      }
+    }
+  }
+
+  // Float
+  @include mx.utility-group('float') using ($p) {
+    .#{$p}float-end {
+      float: inline-end;
+    }
+    .#{$p}float-none {
+      float: none;
+    }
+    .#{$p}float-start {
+      float: inline-start;
+    }
+  }
+
+  @if mx.utility-enabled('float') {
+    .clearfix::after {
+      content: '';
+      display: block;
+      clear: both;
+    }
+  }
+
+  // Flex
+  @include mx.utility-group('flex') using ($p) {
+    .#{$p}flex-column {
+      flex-direction: column;
+    }
+    .#{$p}flex-column-reverse {
+      flex-direction: column-reverse;
+    }
+    .#{$p}flex-fill {
+      flex: 1 1 auto;
+    }
+    .#{$p}flex-grow-0 {
+      flex-grow: 0;
+    }
+    .#{$p}flex-grow-1 {
+      flex-grow: 1;
+    }
+    .#{$p}flex-nowrap {
+      flex-wrap: nowrap;
+    }
+    .#{$p}flex-row {
+      flex-direction: row;
+    }
+    .#{$p}flex-row-reverse {
+      flex-direction: row-reverse;
+    }
+    .#{$p}flex-shrink-0 {
+      flex-shrink: 0;
+    }
+    .#{$p}flex-shrink-1 {
+      flex-shrink: 1;
+    }
+    .#{$p}flex-wrap {
+      flex-wrap: wrap;
+    }
+    .#{$p}flex-wrap-reverse {
+      flex-wrap: wrap-reverse;
+    }
+  }
+
+  // Alignment (flex and grid)
+  @include mx.utility-group('alignment') using ($p) {
+    $justify-content: (
+      'start': flex-start,
+      'end': flex-end,
+      'center': center,
+      'between': space-between,
+      'around': space-around,
+      'evenly': space-evenly
+    );
+    $align: (
+      'start': flex-start,
+      'end': flex-end,
+      'center': center,
+      'baseline': baseline,
+      'stretch': stretch
+    );
+    $align-content: (
+      'start': flex-start,
+      'end': flex-end,
+      'center': center,
+      'between': space-between,
+      'around': space-around,
+      'stretch': stretch
+    );
+    $align-self: (
+      'auto': auto,
+      'start': flex-start,
+      'end': flex-end,
+      'center': center,
+      'baseline': baseline,
+      'stretch': stretch
+    );
+    $justify-self: (
+      'auto': auto,
+      'start': start,
+      'end': end,
+      'center': center,
+      'stretch': stretch
+    );
+
+    @each $name, $value in $align-content {
+      .#{$p}align-content-#{$name} {
+        align-content: $value;
+      }
+    }
+    @each $name, $value in $align {
+      .#{$p}align-items-#{$name} {
+        align-items: $value;
+      }
+    }
+    @each $name, $value in $align-self {
+      .#{$p}align-self-#{$name} {
+        align-self: $value;
+      }
+    }
+    @each $name, $value in $justify-content {
+      .#{$p}justify-content-#{$name} {
+        justify-content: $value;
+      }
+    }
+    @each $name, $value in $justify-self {
+      .#{$p}justify-items-#{$name} {
+        justify-items: $value;
+      }
+      .#{$p}justify-self-#{$name} {
+        justify-self: $value;
+      }
+    }
+  }
+
+  // Text alignment
+  @include mx.utility-group('text-align') using ($p) {
+    .#{$p}text-center {
+      text-align: center;
+    }
+    .#{$p}text-end {
+      text-align: end;
+    }
+    .#{$p}text-justify {
+      text-align: justify;
+    }
+    .#{$p}text-start {
+      text-align: start;
+    }
+  }
+
+  // Visibility (removes the element visually; `invisible` also hides it from assistive tech)
+  @include mx.utility-group('visibility') using ($p) {
+    .#{$p}invisible {
+      visibility: hidden;
+    }
+    .#{$p}visible {
+      visibility: visible;
+    }
+  }
+}

@@ -1,0 +1,137 @@
+@use '../config' as cfg;
+@use '../functions' as fn;
+@use '../mixins' as mx;
+
+// Border sides, widths, styles, and per-side / per-corner radius (logical properties only).
+// Emitted before the color utilities so `border-brand` etc. override the default `.border` color.
+$_border-width: fn.css-var(cfg.$prefix, 'border-width');
+$_border-style: fn.css-var(cfg.$prefix, 'border-style');
+$_border-color: fn.css-var(cfg.$prefix, 'border-color');
+$_border-shorthand: $_border-width $_border-style $_border-color;
+
+$_border-sides: (
+  'top': 'block-start',
+  'end': 'inline-end',
+  'bottom': 'block-end',
+  'start': 'inline-start'
+);
+
+$_corners: (
+  'top-start': 'start-start',
+  'top-end': 'start-end',
+  'bottom-start': 'end-start',
+  'bottom-end': 'end-end'
+);
+
+$_radius-sides: (
+  'top': (
+    'start-start',
+    'start-end'
+  ),
+  'end': (
+    'start-end',
+    'end-end'
+  ),
+  'bottom': (
+    'end-start',
+    'end-end'
+  ),
+  'start': (
+    'start-start',
+    'end-start'
+  )
+);
+
+@layer switchback.utilities {
+  @include mx.utility-group('borders') using ($p) {
+    .#{$p}border {
+      border: $_border-shorthand;
+    }
+    .#{$p}border-0 {
+      border: 0;
+    }
+    .#{$p}border-x {
+      border-inline: $_border-shorthand;
+    }
+    .#{$p}border-y {
+      border-block: $_border-shorthand;
+    }
+    .#{$p}border-x-0 {
+      border-inline: 0;
+    }
+    .#{$p}border-y-0 {
+      border-block: 0;
+    }
+
+    @each $side, $logical in $_border-sides {
+      .#{$p}border-#{$side} {
+        border-#{$logical}: $_border-shorthand;
+      }
+      .#{$p}border-#{$side}-0 {
+        border-#{$logical}: 0;
+      }
+    }
+
+    @each $name, $value in cfg.$resolved-border-widths {
+      .#{$p}border-#{$name} {
+        border-style: $_border-style;
+        border-width: $value;
+      }
+    }
+
+    @each $style in ('dashed', 'dotted', 'none', 'solid') {
+      .#{$p}border-#{$style} {
+        border-style: #{$style};
+      }
+    }
+
+    // Radius (uniform sizes first so per-side / per-corner overrides below win)
+    .#{$p}rounded-0 {
+      border-radius: 0;
+    }
+    @each $name, $_ in cfg.$resolved-radii {
+      .#{$p}rounded-#{$name} {
+        border-radius: fn.css-var(cfg.$prefix, 'radius-#{$name}');
+      }
+    }
+
+    // Radius per side and per corner (`rounded-top-lg`, `rounded-bottom-end-0`)
+    .#{$p}rounded {
+      border-radius: fn.css-var(cfg.$prefix, 'radius-md');
+    }
+    .#{$p}rounded-circle {
+      border-radius: 50%;
+    }
+
+    @each $side, $corners in $_radius-sides {
+      .#{$p}rounded-#{$side} {
+        @each $corner in $corners {
+          border-#{$corner}-radius: fn.css-var(cfg.$prefix, 'radius-md');
+        }
+      }
+      .#{$p}rounded-#{$side}-0 {
+        @each $corner in $corners {
+          border-#{$corner}-radius: 0;
+        }
+      }
+      @each $name, $_ in cfg.$resolved-radii {
+        .#{$p}rounded-#{$side}-#{$name} {
+          @each $corner in $corners {
+            border-#{$corner}-radius: fn.css-var(cfg.$prefix, 'radius-#{$name}');
+          }
+        }
+      }
+    }
+
+    @each $corner, $logical in $_corners {
+      .#{$p}rounded-#{$corner}-0 {
+        border-#{$logical}-radius: 0;
+      }
+      @each $name, $_ in cfg.$resolved-radii {
+        .#{$p}rounded-#{$corner}-#{$name} {
+          border-#{$logical}-radius: fn.css-var(cfg.$prefix, 'radius-#{$name}');
+        }
+      }
+    }
+  }
+}

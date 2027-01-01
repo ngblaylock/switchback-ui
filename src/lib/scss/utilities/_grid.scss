@@ -1,0 +1,64 @@
+@use 'sass:map';
+@use '../config' as cfg;
+@use '../mixins' as mx;
+
+// CSS Grid utilities for `d-grid` containers: track templates, spans, and auto-flow.
+// These are separate from the flexbox `.row` / `.col-*` grid. Track counts follow `$grid: ('columns': 12)`.
+$_grid-columns: map.get(cfg.$resolved-grid, 'columns');
+$_grid-rows: 6;
+
+@layer switchback.utilities {
+  @include mx.utility-group('grid') using ($p) {
+    // Column tracks
+    @for $i from 1 through $_grid-columns {
+      .#{$p}grid-cols-#{$i} {
+        grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
+      }
+    }
+    .#{$p}grid-cols-none {
+      grid-template-columns: none;
+    }
+    .#{$p}grid-cols-subgrid {
+      grid-template-columns: subgrid;
+    }
+
+    // Row tracks
+    @for $i from 1 through $_grid-rows {
+      .#{$p}grid-rows-#{$i} {
+        grid-template-rows: repeat(#{$i}, minmax(0, 1fr));
+      }
+    }
+    .#{$p}grid-rows-none {
+      grid-template-rows: none;
+    }
+    .#{$p}grid-rows-subgrid {
+      grid-template-rows: subgrid;
+    }
+
+    // Item spans
+    @for $i from 1 through $_grid-columns {
+      .#{$p}col-span-#{$i} {
+        grid-column: span #{$i} / span #{$i};
+      }
+    }
+    .#{$p}col-span-full {
+      grid-column: 1 / -1;
+    }
+
+    @for $i from 1 through $_grid-rows {
+      .#{$p}row-span-#{$i} {
+        grid-row: span #{$i} / span #{$i};
+      }
+    }
+    .#{$p}row-span-full {
+      grid-row: 1 / -1;
+    }
+
+    // Auto placement
+    @each $value in ('column', 'dense', 'row', 'row-dense') {
+      .#{$p}grid-auto-flow-#{$value} {
+        grid-auto-flow: #{$value};
+      }
+    }
+  }
+}

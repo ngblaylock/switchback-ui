@@ -1,0 +1,101 @@
+@use '../config' as cfg;
+@use '../functions' as fn;
+@use '../mixins' as mx;
+
+// Typography utilities that complement the core `h1`–`h6`, `text-*`, `fw-*`, and `text-align` classes.
+// Values come from the `$typography` tokens where one exists.
+@layer switchback.utilities {
+  @include mx.utility-group('typography') using ($p) {
+    // Style & weight
+    .#{$p}fst-italic {
+      font-style: italic;
+    }
+    .#{$p}fst-normal {
+      font-style: normal;
+    }
+    .#{$p}fw-bolder {
+      font-weight: bolder;
+    }
+    .#{$p}fw-light {
+      font-weight: 300;
+    }
+    .#{$p}fw-lighter {
+      font-weight: lighter;
+    }
+
+    // Line height
+    .#{$p}lh-1 {
+      line-height: 1;
+    }
+    @each $name in ('tight', 'heading', 'base', 'relaxed') {
+      .#{$p}lh-#{$name} {
+        line-height: fn.css-var(cfg.$prefix, 'line-height-#{$name}');
+      }
+    }
+
+    // Letter spacing
+    .#{$p}letter-spacing-normal {
+      letter-spacing: normal;
+    }
+    @each $name in ('tight', 'wide') {
+      .#{$p}letter-spacing-#{$name} {
+        letter-spacing: fn.css-var(cfg.$prefix, 'letter-spacing-#{$name}');
+      }
+    }
+
+    // Decoration
+    .#{$p}text-decoration-line-through {
+      text-decoration-line: line-through;
+    }
+    .#{$p}text-decoration-none {
+      text-decoration-line: none;
+    }
+    .#{$p}text-decoration-underline {
+      text-decoration-line: underline;
+    }
+    .#{$p}underline-offset-auto {
+      text-underline-offset: auto;
+    }
+    @for $step from 1 through 3 {
+      .#{$p}underline-offset-#{$step} {
+        text-underline-offset: #{$step * 0.125}em;
+      }
+    }
+
+    // Wrapping & color reset
+    .#{$p}text-break {
+      overflow-wrap: anywhere;
+    }
+    .#{$p}text-pretty {
+      text-wrap: pretty;
+    }
+    .#{$p}text-reset {
+      color: inherit;
+    }
+    .#{$p}text-wrap {
+      text-wrap: wrap;
+    }
+
+    // Numbers
+    .#{$p}tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    // Vertical alignment (inline, inline-block, and table-cell content)
+    @each $name,
+      $value
+        in (
+          'baseline': baseline,
+          'bottom': bottom,
+          'middle': middle,
+          'text-bottom': text-bottom,
+          'text-top': text-top,
+          'top': top
+        )
+    {
+      .#{$p}align-#{$name} {
+        vertical-align: $value;
+      }
+    }
+  }
+}

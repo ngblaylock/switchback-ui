@@ -2,6 +2,27 @@
 @use 'config' as cfg;
 @use 'functions' as fn;
 @use 'mixins' as mx;
+@use 'utilities/backgrounds';
+@use 'utilities/borders';
+@use 'utilities/spacing';
+@use 'utilities/grid';
+@use 'utilities/interactions';
+@use 'utilities/layout';
+@use 'utilities/position';
+@use 'utilities/sizing';
+@use 'utilities/typography';
+
+/// Wraps a color so `{bg,fg,border}-opacity-*` can adjust its alpha via `--s-{kind}-opacity`.
+@function _alpha($color, $kind) {
+  @if not mx.utility-enabled('opacity') {
+    @return $color;
+  }
+  @return color-mix(
+    in srgb,
+    #{$color} #{fn.css-var(cfg.$prefix, '#{$kind}-opacity', 100%)},
+    transparent
+  );
+}
 
 $_surface-steps: (100, 200, 300, 400, 500, 600, 700, 800, 900);
 
@@ -10,132 +31,57 @@ $_surface-steps: (100, 200, 300, 400, 500, 600, 700, 800, 900);
     // Semantic color utilities (Bootstrap 6-style fg-* / bg-* / fg-contrast-* split)
     @each $role, $_ in cfg.$resolved-colors {
       .bg-#{$role} {
-        background-color: fn.css-var(cfg.$prefix, $role);
+        background-color: _alpha(fn.css-var(cfg.$prefix, $role), 'bg');
       }
 
       .bg-#{$role}-subtle {
-        background-color: fn.css-var(cfg.$prefix, '#{$role}-subtle');
+        background-color: _alpha(fn.css-var(cfg.$prefix, '#{$role}-subtle'), 'bg');
       }
 
       .fg-#{$role} {
-        color: fn.css-var(cfg.$prefix, '#{$role}-text');
+        color: _alpha(fn.css-var(cfg.$prefix, '#{$role}-text'), 'fg');
       }
 
       .fg-contrast-#{$role} {
-        color: fn.css-var(cfg.$prefix, '#{$role}-on');
+        color: _alpha(fn.css-var(cfg.$prefix, '#{$role}-on'), 'fg');
       }
 
       .border-#{$role} {
-        border-color: fn.css-var(cfg.$prefix, $role);
+        border-color: _alpha(fn.css-var(cfg.$prefix, $role), 'border');
       }
 
       .border-#{$role}-subtle {
-        border-color: fn.css-var(cfg.$prefix, '#{$role}-border');
+        border-color: _alpha(fn.css-var(cfg.$prefix, '#{$role}-border'), 'border');
       }
     }
 
     // Surface scale utilities
     .bg-surface {
-      background-color: fn.css-var(cfg.$prefix, 'surface');
+      background-color: _alpha(fn.css-var(cfg.$prefix, 'surface'), 'bg');
     }
 
     .fg-surface {
-      color: fn.css-var(cfg.$prefix, 'surface');
+      color: _alpha(fn.css-var(cfg.$prefix, 'surface'), 'fg');
     }
 
     @each $step in $_surface-steps {
       .bg-surface-#{$step} {
-        background-color: fn.css-var(cfg.$prefix, 'surface-#{$step}');
+        background-color: _alpha(fn.css-var(cfg.$prefix, 'surface-#{$step}'), 'bg');
       }
 
       .fg-surface-#{$step} {
-        color: fn.css-var(cfg.$prefix, 'surface-#{$step}');
+        color: _alpha(fn.css-var(cfg.$prefix, 'surface-#{$step}'), 'fg');
       }
     }
 
     .fg-muted {
-      color: fn.css-var(cfg.$prefix, 'text-muted');
+      color: _alpha(fn.css-var(cfg.$prefix, 'text-muted'), 'fg');
     }
 
     // Elevation utilities (0-4)
     @for $level from 0 through 4 {
       .elevation-#{$level} {
         box-shadow: fn.css-var(cfg.$prefix, 'elevation-#{$level}');
-      }
-    }
-
-    // Logical spacing utilities (0-8)
-    @each $step, $_ in cfg.$resolved-spacers {
-      $val: fn.css-var(cfg.$prefix, 'spacer-#{$step}');
-
-      .p-#{$step} {
-        padding: $val;
-      }
-      .px-#{$step} {
-        padding-inline: $val;
-      }
-      .py-#{$step} {
-        padding-block: $val;
-      }
-      .pt-#{$step} {
-        padding-block-start: $val;
-      }
-      .pb-#{$step} {
-        padding-block-end: $val;
-      }
-      .ps-#{$step} {
-        padding-inline-start: $val;
-      }
-      .pe-#{$step} {
-        padding-inline-end: $val;
-      }
-
-      .m-#{$step} {
-        margin: $val;
-      }
-      .mx-#{$step} {
-        margin-inline: $val;
-      }
-      .my-#{$step} {
-        margin-block: $val;
-      }
-      .mt-#{$step} {
-        margin-block-start: $val;
-      }
-      .mb-#{$step} {
-        margin-block-end: $val;
-      }
-      .ms-#{$step} {
-        margin-inline-start: $val;
-      }
-      .me-#{$step} {
-        margin-inline-end: $val;
-      }
-
-      @if $step != 0 {
-        $neg: calc(#{$val} * -1);
-
-        .m-n#{$step} {
-          margin: $neg;
-        }
-        .mx-n#{$step} {
-          margin-inline: $neg;
-        }
-        .my-n#{$step} {
-          margin-block: $neg;
-        }
-        .mt-n#{$step} {
-          margin-block-start: $neg;
-        }
-        .mb-n#{$step} {
-          margin-block-end: $neg;
-        }
-        .ms-n#{$step} {
-          margin-inline-start: $neg;
-        }
-        .me-n#{$step} {
-          margin-inline-end: $neg;
-        }
       }
     }
 
@@ -179,17 +125,6 @@ $_surface-steps: (100, 200, 300, 400, 500, 600, 700, 800, 900);
       }
     }
 
-    // Border-radius utilities
-    .rounded-0 {
-      border-radius: 0;
-    }
-
-    @each $name, $_ in cfg.$resolved-radii {
-      .rounded-#{$name} {
-        border-radius: fn.css-var(cfg.$prefix, 'radius-#{$name}');
-      }
-    }
-
     // Typography utilities (strictly typography/alignment; colors use fg-*)
     @for $level from 1 through 6 {
       .h#{$level} {
@@ -218,18 +153,6 @@ $_surface-steps: (100, 200, 300, 400, 500, 600, 700, 800, 900);
 
     .font-mono {
       font-family: fn.css-var(cfg.$prefix, 'font-mono');
-    }
-
-    .text-start {
-      text-align: start;
-    }
-
-    .text-center {
-      text-align: center;
-    }
-
-    .text-end {
-      text-align: end;
     }
 
     .text-uppercase {

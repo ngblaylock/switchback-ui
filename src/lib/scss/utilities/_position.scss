@@ -1,0 +1,118 @@
+@use '../config' as cfg;
+@use '../functions' as fn;
+@use '../mixins' as mx;
+
+// Position, inset, translate, overflow, and z-index utilities (logical properties only).
+$_inset-values: (
+  '0': 0,
+  '50': 50%,
+  '100': 100%
+);
+
+@layer switchback.utilities {
+  @include mx.utility-group('position') using ($p) {
+    @each $value in ('absolute', 'fixed', 'relative', 'static', 'sticky') {
+      .#{$p}position-#{$value} {
+        position: #{$value};
+      }
+    }
+
+    .#{$p}fixed-bottom {
+      position: fixed;
+      inset-block-end: 0;
+      inset-inline: 0;
+      z-index: fn.css-var(cfg.$prefix, 'z-sticky');
+    }
+    .#{$p}fixed-top {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline: 0;
+      z-index: fn.css-var(cfg.$prefix, 'z-sticky');
+    }
+    .#{$p}sticky-bottom {
+      position: sticky;
+      inset-block-end: 0;
+      z-index: fn.css-var(cfg.$prefix, 'z-sticky');
+    }
+    .#{$p}sticky-top {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: fn.css-var(cfg.$prefix, 'z-sticky');
+    }
+
+    .#{$p}inset-0 {
+      inset: 0;
+    }
+    .#{$p}inset-x-0 {
+      inset-inline: 0;
+    }
+    .#{$p}inset-y-0 {
+      inset-block: 0;
+    }
+
+    @each $name, $value in $_inset-values {
+      .#{$p}top-#{$name} {
+        inset-block-start: $value;
+      }
+      .#{$p}bottom-#{$name} {
+        inset-block-end: $value;
+      }
+      .#{$p}start-#{$name} {
+        inset-inline-start: $value;
+      }
+      .#{$p}end-#{$name} {
+        inset-inline-end: $value;
+      }
+    }
+
+    .#{$p}translate-middle {
+      translate: -50% -50%;
+    }
+    .#{$p}translate-middle-x {
+      translate: -50% 0;
+    }
+    .#{$p}translate-middle-y {
+      translate: 0 -50%;
+    }
+
+    // Horizontal centering flips in right-to-left documents.
+    [dir='rtl'] .#{$p}translate-middle {
+      translate: 50% -50%;
+    }
+    [dir='rtl'] .#{$p}translate-middle-x {
+      translate: 50% 0;
+    }
+  }
+
+  @include mx.utility-group('overflow') using ($p) {
+    @each $value in ('auto', 'hidden', 'scroll', 'visible') {
+      .#{$p}overflow-#{$value} {
+        overflow: #{$value};
+      }
+      .#{$p}overflow-x-#{$value} {
+        overflow-x: #{$value};
+      }
+      .#{$p}overflow-y-#{$value} {
+        overflow-y: #{$value};
+      }
+    }
+  }
+
+  @include mx.utility-group('z-index') using ($p) {
+    .#{$p}z-n1 {
+      z-index: -1;
+    }
+
+    @for $level from 0 through 3 {
+      .#{$p}z-#{$level} {
+        z-index: $level;
+      }
+    }
+
+    @each $name, $_ in cfg.$resolved-z-index {
+      .#{$p}z-#{$name} {
+        z-index: fn.css-var(cfg.$prefix, 'z-#{$name}');
+      }
+    }
+  }
+}

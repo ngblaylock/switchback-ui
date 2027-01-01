@@ -1,0 +1,104 @@
+@use '../config' as cfg;
+@use '../functions' as fn;
+@use '../mixins' as mx;
+
+// Logical spacing utilities (0-8, negative margins, auto margins) with responsive `{bp}:` variants.
+@layer switchback.utilities {
+  @include mx.utility-group('spacing') using ($p) {
+    @each $step, $_ in cfg.$resolved-spacers {
+      $val: fn.css-var(cfg.$prefix, 'spacer-#{$step}');
+
+      .#{$p}p-#{$step} {
+        padding: $val;
+      }
+      .#{$p}px-#{$step} {
+        padding-inline: $val;
+      }
+      .#{$p}py-#{$step} {
+        padding-block: $val;
+      }
+      .#{$p}pt-#{$step} {
+        padding-block-start: $val;
+      }
+      .#{$p}pb-#{$step} {
+        padding-block-end: $val;
+      }
+      .#{$p}ps-#{$step} {
+        padding-inline-start: $val;
+      }
+      .#{$p}pe-#{$step} {
+        padding-inline-end: $val;
+      }
+
+      .#{$p}m-#{$step} {
+        margin: $val;
+      }
+      .#{$p}mx-#{$step} {
+        margin-inline: $val;
+      }
+      .#{$p}my-#{$step} {
+        margin-block: $val;
+      }
+      .#{$p}mt-#{$step} {
+        margin-block-start: $val;
+      }
+      .#{$p}mb-#{$step} {
+        margin-block-end: $val;
+      }
+      .#{$p}ms-#{$step} {
+        margin-inline-start: $val;
+      }
+      .#{$p}me-#{$step} {
+        margin-inline-end: $val;
+      }
+
+      @if $step != 0 {
+        $neg: calc(#{$val} * -1);
+
+        .#{$p}m-n#{$step} {
+          margin: $neg;
+        }
+        .#{$p}mx-n#{$step} {
+          margin-inline: $neg;
+        }
+        .#{$p}my-n#{$step} {
+          margin-block: $neg;
+        }
+        .#{$p}mt-n#{$step} {
+          margin-block-start: $neg;
+        }
+        .#{$p}mb-n#{$step} {
+          margin-block-end: $neg;
+        }
+        .#{$p}ms-n#{$step} {
+          margin-inline-start: $neg;
+        }
+        .#{$p}me-n#{$step} {
+          margin-inline-end: $neg;
+        }
+      }
+    }
+
+    .#{$p}m-auto {
+      margin: auto;
+    }
+    .#{$p}mx-auto {
+      margin-inline: auto;
+    }
+    .#{$p}my-auto {
+      margin-block: auto;
+    }
+    .#{$p}mt-auto {
+      margin-block-start: auto;
+    }
+    .#{$p}mb-auto {
+      margin-block-end: auto;
+    }
+    .#{$p}ms-auto {
+      margin-inline-start: auto;
+    }
+    .#{$p}me-auto {
+      margin-inline-end: auto;
+    }
+  }
+}

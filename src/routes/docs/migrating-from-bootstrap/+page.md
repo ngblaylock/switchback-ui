@@ -31,3 +31,21 @@ Key naming, styling, and component differences when moving from Bootstrap 5/6 to
 - `Offcanvas` → `Drawer`.
 - Input groups → Form adornments (in-input icons, labels, and actions).
 - Floating labels → intentionally excluded in favor of permanent external labels (backed by [NN/g's "Placeholders in Form Fields Are Harmful"](https://www.nngroup.com/articles/form-design-placeholders/)).
+
+## Utility class mapping
+
+Most Bootstrap utilities keep the same name. Responsive variants use the colon prefix (`md:d-none`, not `d-md-none`). Everything uses logical properties.
+
+| Bootstrap                               | Switchback UI                                                 |
+| --------------------------------------- | ------------------------------------------------------------- |
+| `d-md-none`                             | `md:d-none`                                                   |
+| `text-primary`, `text-bg-*`             | `fg-brand`, `bg-*` + `fg-contrast-*`                          |
+| `shadow-*`                              | `elevation-0`–`elevation-4`                                   |
+| `g-*`, `gx-*`, `gy-*`                   | `gap-*`, `gap-x-*`, `gap-y-*`                                 |
+| `pe-none`, `pe-auto`                    | `pointer-none`, `pointer-auto` (`pe-*` is padding-inline-end) |
+| `text-truncate`                         | `truncate`                                                    |
+| `font-monospace`                        | `font-mono`                                                   |
+| `.ratio .ratio-16x9`                    | `aspect-16x9`                                                 |
+| `top-0`, `start-50`, `translate-middle` | same (logical `inset-*`)                                      |
+| `link-*`, `bg-gradient`, `bg-body*`     | not included; use `fg-*`, `bg-surface-*`, or component styles |
+| `text-opacity-*`                        | `fg-opacity-*`                                                |

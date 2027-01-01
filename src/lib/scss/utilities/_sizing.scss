@@ -1,0 +1,71 @@
+@use 'sass:map';
+@use 'sass:math';
+@use '../config' as cfg;
+@use '../mixins' as mx;
+
+// Sizing (logical `inline-size` / `block-size`), aspect ratio, and object-fit utilities.
+@layer switchback.utilities {
+  @include mx.utility-group('sizing') using ($p) {
+    @each $name, $value in cfg.$resolved-sizes {
+      .#{$p}h-#{$name} {
+        block-size: $value;
+      }
+      .#{$p}size-#{$name} {
+        block-size: $value;
+        inline-size: $value;
+      }
+      .#{$p}w-#{$name} {
+        inline-size: $value;
+      }
+    }
+
+    .#{$p}dvh-100 {
+      block-size: 100dvh;
+    }
+    .#{$p}mh-100 {
+      max-block-size: 100%;
+    }
+    .#{$p}min-dvh-100 {
+      min-block-size: 100dvh;
+    }
+    .#{$p}min-vh-100 {
+      min-block-size: 100vh;
+    }
+    .#{$p}min-vw-100 {
+      min-inline-size: 100vw;
+    }
+    .#{$p}mw-100 {
+      max-inline-size: 100%;
+    }
+    .#{$p}vh-100 {
+      block-size: 100vh;
+    }
+    .#{$p}vw-100 {
+      inline-size: 100vw;
+    }
+  }
+
+  @include mx.utility-group('aspect') using ($p) {
+    .#{$p}aspect-auto {
+      aspect-ratio: auto;
+    }
+
+    @each $name, $ratio in cfg.$resolved-aspect-ratios {
+      .#{$p}aspect-#{$name} {
+        aspect-ratio: #{$ratio};
+      }
+    }
+
+    @each $fit in ('contain', 'cover', 'fill', 'none', 'scale-down') {
+      .#{$p}object-fit-#{$fit} {
+        object-fit: #{$fit};
+      }
+    }
+
+    @each $position in ('bottom', 'center', 'top') {
+      .#{$p}object-position-#{$position} {
+        object-position: #{$position};
+      }
+    }
+  }
+}

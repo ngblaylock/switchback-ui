@@ -47,8 +47,22 @@ export const topDocGroups: NavGroup[] = [
       { label: 'Accessibility (WCAG 2.2)', href: '/docs/accessibility' },
       { label: 'Colors & Themes', href: '/docs/theming' },
       { label: 'Layout & Grid', href: '/docs/layout' },
-      { label: 'Typography', href: '/docs/typography' },
-      { label: 'Utilities', href: '/docs/utilities' }
+      { label: 'Typography', href: '/docs/typography' }
+    ]
+  },
+  {
+    title: 'Utilities',
+    items: [
+      { label: 'Overview', href: '/docs/utilities' },
+      { label: 'Borders & Opacity', href: '/docs/utilities/borders' },
+      { label: 'Colors & Surface', href: '/docs/utilities/colors' },
+      { label: 'Grid', href: '/docs/utilities/grid' },
+      { label: 'Helpers', href: '/docs/utilities/helpers' },
+      { label: 'Interaction & Motion', href: '/docs/utilities/interactions' },
+      { label: 'Layout & Flex', href: '/docs/utilities/layout' },
+      { label: 'Sizing & Position', href: '/docs/utilities/sizing-position' },
+      { label: 'Spacing & Effects', href: '/docs/utilities/spacing' },
+      { label: 'Typography', href: '/docs/utilities/typography' }
     ]
   }
 ];

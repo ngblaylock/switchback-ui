@@ -60,3 +60,26 @@
   white-space: nowrap;
   border: 0;
 }
+
+/// Whether a utility group (see `$utilities` in `_config.scss`) is emitted.
+@function utility-enabled($group) {
+  @return cfg.$enable-utilities and map.has-key(cfg.$resolved-utilities, $group);
+}
+
+/// Emits a utility group once per breakpoint (when the group is `'responsive'`) or once (when it is not).
+/// Yields the class-name prefix (`''` for base, `'md\\:'` for `md`) so selectors read `.#{$p}d-flex`.
+///   @include mx.utility-group('display') using ($p) { .#{$p}d-none { display: none; } }
+@mixin utility-group($group) {
+  @if utility-enabled($group) {
+    $mode: map.get(cfg.$resolved-utilities, $group);
+    @if $mode == 'responsive' or $mode == true {
+      @each $breakpoint in map.keys(cfg.$resolved-breakpoints) {
+        @include media-up($breakpoint) {
+          @content (fn.breakpoint-prefix($breakpoint, cfg.$resolved-breakpoints));
+        }
+      }
+    } @else {
+      @content ('');
+    }
+  }
+}

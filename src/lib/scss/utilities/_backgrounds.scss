@@ -1,0 +1,55 @@
+@use 'sass:math';
+@use '../config' as cfg;
+@use '../functions' as fn;
+@use '../mixins' as mx;
+
+// Opacity and background-image helpers. Color opacity (`bg-opacity-*`, `fg-opacity-*`,
+// `border-opacity-*`) works with `bg-*`, `fg-*`, and `border-*` via `color-mix()`.
+@layer switchback.utilities {
+  @include mx.utility-group('opacity') using ($p) {
+    @each $name, $value in cfg.$resolved-opacities {
+      .#{$p}opacity-#{$name} {
+        opacity: math.div($value, 100%);
+      }
+      .#{$p}bg-opacity-#{$name} {
+        #{fn.var-name(cfg.$prefix, 'bg-opacity')}: #{$value};
+      }
+      .#{$p}fg-opacity-#{$name} {
+        #{fn.var-name(cfg.$prefix, 'fg-opacity')}: #{$value};
+      }
+      .#{$p}border-opacity-#{$name} {
+        #{fn.var-name(cfg.$prefix, 'border-opacity')}: #{$value};
+      }
+    }
+  }
+
+  @include mx.utility-group('background') using ($p) {
+    .#{$p}bg-bottom {
+      background-position: bottom;
+    }
+    .#{$p}bg-center {
+      background-position: center;
+    }
+    .#{$p}bg-contain {
+      background-size: contain;
+    }
+    .#{$p}bg-cover {
+      background-size: cover;
+    }
+    .#{$p}bg-inherit {
+      background-color: inherit;
+    }
+    .#{$p}bg-no-repeat {
+      background-repeat: no-repeat;
+    }
+    .#{$p}bg-repeat {
+      background-repeat: repeat;
+    }
+    .#{$p}bg-top {
+      background-position: top;
+    }
+    .#{$p}bg-transparent {
+      background-color: transparent;
+    }
+  }
+}

@@ -1,0 +1,143 @@
+@use '../config' as cfg;
+@use '../functions' as fn;
+@use '../mixins' as mx;
+
+// Interaction, scrolling, focus, and motion utilities.
+// `duration-*` and `ease-*` read the `$motion` tokens, which collapse under `prefers-reduced-motion`.
+@layer switchback.utilities {
+  @include mx.utility-group('interactions') using ($p) {
+    // Pointer & selection. `pointer-none` is not a substitute for `disabled` (keyboard users can still reach the element).
+    .#{$p}pointer-auto {
+      pointer-events: auto;
+    }
+    .#{$p}pointer-none {
+      pointer-events: none;
+    }
+    @each $value in ('all', 'auto', 'none') {
+      .#{$p}user-select-#{$value} {
+        user-select: #{$value};
+      }
+    }
+
+    @each $value in ('default', 'grab', 'not-allowed', 'pointer', 'text', 'wait') {
+      .#{$p}cursor-#{$value} {
+        cursor: #{$value};
+      }
+    }
+
+    // Form-ish helpers
+    .#{$p}appearance-none {
+      appearance: none;
+    }
+    .#{$p}resize-both {
+      resize: both;
+    }
+    .#{$p}resize-none {
+      resize: none;
+    }
+    .#{$p}resize-x {
+      resize: horizontal;
+    }
+    .#{$p}resize-y {
+      resize: vertical;
+    }
+
+    // Touch
+    .#{$p}touch-manipulation {
+      touch-action: manipulation;
+    }
+    .#{$p}touch-none {
+      touch-action: none;
+    }
+    .#{$p}touch-pan-x {
+      touch-action: pan-x;
+    }
+    .#{$p}touch-pan-y {
+      touch-action: pan-y;
+    }
+
+    // Scroll snapping (`snap-x snap-mandatory`, child `snap-start`)
+    $_strictness: fn.var-name(cfg.$prefix, 'snap-strictness');
+
+    .#{$p}snap-none {
+      scroll-snap-type: none;
+    }
+    .#{$p}snap-x {
+      scroll-snap-type: x var(#{$_strictness}, mandatory);
+    }
+    .#{$p}snap-y {
+      scroll-snap-type: y var(#{$_strictness}, mandatory);
+    }
+    .#{$p}snap-mandatory {
+      #{$_strictness}: mandatory;
+    }
+    .#{$p}snap-proximity {
+      #{$_strictness}: proximity;
+    }
+    @each $value in ('center', 'end', 'start') {
+      .#{$p}snap-#{$value} {
+        scroll-snap-align: #{$value};
+      }
+    }
+    .#{$p}snap-stop-always {
+      scroll-snap-stop: always;
+    }
+
+    // Focus ring for custom interactive elements (same tokens as built-in controls)
+    .#{$p}focus-ring:focus-visible {
+      @include mx.focus-ring;
+    }
+  }
+
+  // Smooth scrolling only when the user has not asked for reduced motion
+  @if mx.utility-enabled('interactions') {
+    @media (prefers-reduced-motion: no-preference) {
+      .scroll-smooth {
+        scroll-behavior: smooth;
+      }
+    }
+  }
+
+  @include mx.utility-group('transition') using ($p) {
+    $_duration: fn.css-var(cfg.$prefix, 'duration-base');
+    $_ease: fn.css-var(cfg.$prefix, 'ease-standard');
+
+    .#{$p}transition {
+      transition-property:
+        color, background-color, border-color, text-decoration-color, fill, stroke, opacity,
+        box-shadow, translate, scale, rotate;
+      transition-duration: $_duration;
+      transition-timing-function: $_ease;
+    }
+    .#{$p}transition-colors {
+      transition-property:
+        color, background-color, border-color, text-decoration-color, fill, stroke;
+      transition-duration: $_duration;
+      transition-timing-function: $_ease;
+    }
+    .#{$p}transition-none {
+      transition-property: none;
+    }
+    .#{$p}transition-opacity {
+      transition-property: opacity;
+      transition-duration: $_duration;
+      transition-timing-function: $_ease;
+    }
+    .#{$p}transition-transform {
+      transition-property: translate, scale, rotate, transform;
+      transition-duration: $_duration;
+      transition-timing-function: $_ease;
+    }
+
+    @each $name in ('fast', 'base', 'slow') {
+      .#{$p}duration-#{$name} {
+        transition-duration: fn.css-var(cfg.$prefix, 'duration-#{$name}');
+      }
+    }
+    @each $name in ('in', 'out', 'standard') {
+      .#{$p}ease-#{$name} {
+        transition-timing-function: fn.css-var(cfg.$prefix, 'ease-#{$name}');
+      }
+    }
+  }
+}

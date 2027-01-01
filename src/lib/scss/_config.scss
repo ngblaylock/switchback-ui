@@ -534,6 +534,78 @@ $enable-palette-shades: true !default;
 /// Whether utility classes (`src/lib/scss/_utilities.scss`) are emitted.
 $enable-utilities: true !default;
 
+/// Utility groups emitted by `_utilities.scss`.
+/// - `'responsive'`: base classes plus `{bp}:` variants (for example `md:d-none`).
+/// - `'base'`: base classes only (no `{bp}:` variants).
+/// - `null`: the group is removed to trim CSS size.
+/// `true` and `false` are accepted as aliases for `'responsive'` and `'base'`.
+$_default-utilities: (
+  'alignment': 'responsive',
+  'aspect': 'base',
+  'background': 'base',
+  'borders': 'base',
+  'display': 'responsive',
+  'flex': 'responsive',
+  'float': 'responsive',
+  'grid': 'responsive',
+  'interactions': 'base',
+  'opacity': 'base',
+  'overflow': 'base',
+  'position': 'responsive',
+  'sizing': 'base',
+  'spacing': 'responsive',
+  'text-align': 'responsive',
+  'transition': 'base',
+  'typography': 'base',
+  'visibility': 'base',
+  'z-index': 'base'
+);
+$utilities: () !default;
+$resolved-utilities: fn.resolve-map($_default-utilities, $utilities);
+
+/// Percentage sizes for `w-*`, `h-*`, `mw-*`, `mh-*`, and `size-*` utilities.
+$_default-sizes: (
+  '25': 25%,
+  '50': 50%,
+  '75': 75%,
+  '100': 100%,
+  'auto': auto
+);
+$sizes: () !default;
+$resolved-sizes: fn.resolve-map($_default-sizes, $sizes);
+
+/// Opacity steps for `opacity-*`, `bg-opacity-*`, `fg-opacity-*`, and `border-opacity-*`.
+$_default-opacities: (
+  '0': 0%,
+  '25': 25%,
+  '50': 50%,
+  '75': 75%,
+  '100': 100%
+);
+$opacities: () !default;
+$resolved-opacities: fn.resolve-map($_default-opacities, $opacities);
+
+/// Border widths for `border-1`–`border-5` utilities.
+$_default-border-widths: (
+  '1': fn.css-var($prefix, 'border-width'),
+  '2': fn.css-var($prefix, 'border-width-thick'),
+  '3': 3px,
+  '4': 4px,
+  '5': 5px
+);
+$border-widths: () !default;
+$resolved-border-widths: fn.resolve-map($_default-border-widths, $border-widths);
+
+/// Aspect ratios for `aspect-*` utilities (`aspect-16x9` -> `aspect-ratio: 16 / 9`).
+$_default-aspect-ratios: (
+  '1x1': '1 / 1',
+  '4x3': '4 / 3',
+  '16x9': '16 / 9',
+  '21x9': '21 / 9'
+);
+$aspect-ratios: () !default;
+$resolved-aspect-ratios: fn.resolve-map($_default-aspect-ratios, $aspect-ratios);
+
 /// Developer tools tokens (`DevToolbar`, `DevMqHelper`, `DevNote`, `Debug`).
 $_default-dev: (
   'color': fn.css-var($prefix, 'palette-pink', #a60c4c),

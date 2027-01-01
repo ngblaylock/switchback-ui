@@ -1,6 +1,6 @@
 ---
 title: Utilities
-group: Foundations
+group: Utilities
 status: In Progress
 ---
 
@@ -8,21 +8,62 @@ status: In Progress
 
 Single-purpose utility classes inside `@layer switchback.utilities` — overriding components cleanly without `!important` while letting unlayered consumer CSS win effortlessly.
 
-## Color & surface utilities
+## Groups
 
-- `bg-*`, `bg-*-subtle`, `fg-*` (theme-adaptive `--s-*-text`), `fg-contrast-*`, `border-*`, and `border-*-subtle` across all semantic roles.
-- `bg-surface`, `bg-surface-100`–`bg-surface-900`, `fg-surface`, and `fg-surface-100`–`fg-surface-900` plus `.fg-muted`.
+- [Borders & Opacity](/docs/utilities/borders): borders, per-side and per-corner radius, opacity, backgrounds.
+- [Colors & Surface](/docs/utilities/colors): `bg-*`, `fg-*`, `border-*`, surface scale.
+- [Spacing & Effects](/docs/utilities/spacing): margin, padding, gap, border radius, elevation.
+- [Interaction & Motion](/docs/utilities/interactions): pointer events, cursor, selection, scroll snap, focus ring, transitions.
+- [Layout & Flex](/docs/utilities/layout): display, float, flex, alignment, text alignment, visibility.
+- [Sizing & Position](/docs/utilities/sizing-position): width/height, aspect ratio, position, inset, overflow, z-index.
+- [Typography](/docs/utilities/typography): italic, line height, decoration, wrapping, vertical align.
+- [Grid](/docs/utilities/grid): `grid-cols-*`, `grid-rows-*`, `col-span-*`, `row-span-*`, auto-flow.
+- [Helpers](/docs/utilities/helpers): visually hidden, stretched link, truncation, line clamp.
 
-## Spacing, radii & elevation
+## Responsive variants
 
-- Logical spacing (`0`–`8` = `0`, `4px`, `8px`, `12px`, `16px`, `24px`, `32px`, `48px`, `64px` via `--s-spacer-0`–`--s-spacer-8`): `p-*`, `px-*`, `py-*`, `pt-*`, `pb-*`, `ps-*`, `pe-*`, `m-*`, `mx-*`, `my-*`, `mt-*`, `mb-*`, `ms-*`, `me-*`, and negative margins (`m-n1`–`m-n8`, `mx-n*`, `my-n*`, `mt-n*`, `mb-n*`, `ms-n*`, `me-n*`).
-- Unified responsive gaps (`0`–`8` across `xs`–`xxl`): `gap-*`, `gap-x-*`, `gap-y-*`, and responsive `{bp}:gap-*`, `{bp}:gap-x-*`, `{bp}:gap-y-*` (works identically on `.row`, flex containers, and CSS grids — `.gap-*` and `.gap-x-*` also sync `--s-gap-x` for `.row` column sizing).
-- Border radius: `rounded-0`, `rounded-sm` (`4px`), `rounded-md` (`8px`), `rounded-lg` (`12px`), `rounded-pill`.
-- Elevation: `elevation-0` through `elevation-4` (light shadow depth + subtle dark-mode lift).
+Responsive classes use the Bootstrap 6 colon prefix with the same breakpoints as the grid: `sm:`, `md:`, `lg:`, `xl:`, and `xxl:` (for example `md:d-none` or `lg:mx-auto`). Classes without a prefix apply at every width.
 
-## Helpers
+## Configuring utility groups
 
-- `.visually-hidden` & `.visually-hidden-focusable`
-- `.stretched-link`
-- `.vr` (vertical rule)
-- `.truncate` and `.line-clamp-2`–`.line-clamp-4`
+The `$utilities` Sass map sets a mode for each group:
+
+- `'responsive'`: base classes plus `{bp}:` variants (for example `md:d-none`).
+- `'base'`: base classes only, no breakpoint variants.
+- `null`: removes the group to trim CSS size.
+
+`true` and `false` also work as aliases for `'responsive'` and `'base'`.
+
+| Group          | Default        |
+| -------------- | -------------- |
+| `alignment`    | `'responsive'` |
+| `aspect`       | `'base'`       |
+| `background`   | `'base'`       |
+| `borders`      | `'base'`       |
+| `display`      | `'responsive'` |
+| `flex`         | `'responsive'` |
+| `float`        | `'responsive'` |
+| `grid`         | `'responsive'` |
+| `interactions` | `'base'`       |
+| `opacity`      | `'base'`       |
+| `overflow`     | `'base'`       |
+| `position`     | `'responsive'` |
+| `sizing`       | `'base'`       |
+| `spacing`      | `'responsive'` |
+| `text-align`   | `'responsive'` |
+| `transition`   | `'base'`       |
+| `typography`   | `'base'`       |
+| `visibility`   | `'base'`       |
+| `z-index`      | `'base'`       |
+
+```scss
+@use 'switchback-ui/scss' with (
+  $utilities: (
+    'float': null,
+    'sizing': 'responsive',
+    'spacing': 'base'
+  )
+);
+```
+
+The `$sizes`, `$opacities`, `$border-widths`, and `$aspect-ratios` maps customize `w-*`/`h-*` steps, opacity steps, `border-1`–`border-5`, and `aspect-*` ratios.
