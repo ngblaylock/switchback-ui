@@ -20,6 +20,7 @@ export { ListGroup } from './components/data/list-group/index.js';
 export { Navbar } from './components/navigation/navbar/index.js';
 export { default as Row } from './components/layout/Row.svelte';
 export { default as Spacer } from './components/layout/Spacer.svelte';
+export { default as Table } from './components/data/Table.svelte';
 export { default as ThemeSwitcher } from './components/actions/ThemeSwitcher.svelte';
 export { default as Vstack } from './components/layout/Vstack.svelte';
 
@@ -192,6 +193,17 @@ export type {
   NavbarTogglerProps,
   NavbarVariant
 } from './types/navbar.js';
+
+export type {
+  DefaultTableColor,
+  TableBorders,
+  TableCaptionSide,
+  TableColor,
+  TableProps,
+  TableSize,
+  TableStriped,
+  TableVariant
+} from './types/table.js';
 
 export type {
   ThemePreference,

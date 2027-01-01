@@ -1,0 +1,362 @@
+@use 'sass:map';
+@use 'config' as cfg;
+@use 'functions' as fn;
+@use 'mixins' as mx;
+
+// ==========================================================================
+// Switchback UI — Table Component (`.table`, `.table-responsive`)
+// Shared CSS foundation for both `<Table>` and future `<DataTable>`.
+// Flush by default (compose inside `<Card>` for an outer border/radius):
+//   .table                   -> horizontal row dividers, clean header
+//   .table-{sm|lg}           -> compact / comfortable density
+//   .table-borders-all       -> full cell grid borders
+//   .table-borders-none      -> no row or cell borders
+//   .table-solid             -> solid fill header (default: subtle)
+//   .table-{color}           -> orthogonal color role (inverse or semantic)
+//   .table-striped           -> zebra-striped tbody rows
+//   .table-striped-columns   -> zebra-striped columns
+//   .table-hover             -> row hover highlight on tbody tr
+//   .table-fixed             -> table-layout: fixed
+//   .table-sticky-header     -> sticky thead with opaque background
+//   .table-caption-bottom    -> caption below table
+//   .table-responsive[-{bp}] -> keyboard-scrollable horizontal wrapper
+// ==========================================================================
+
+$_p: cfg.$prefix;
+
+// Internal role-level custom properties (set by color roles, consumed by variants & row tints)
+$_role-subtle-header-bg: fn.var-name($_p, 'table-role-subtle-header-bg');
+$_role-subtle-header-color: fn.var-name($_p, 'table-role-subtle-header-color');
+$_role-solid-header-bg: fn.var-name($_p, 'table-role-solid-header-bg');
+$_role-solid-header-color: fn.var-name($_p, 'table-role-solid-header-color');
+$_role-row-bg: fn.var-name($_p, 'table-role-row-bg');
+$_role-row-color: fn.var-name($_p, 'table-role-row-color');
+
+// Active custom properties (overridable directly by consumers and DataTable)
+$_bg: fn.var-name($_p, 'table-bg');
+$_color: fn.var-name($_p, 'table-color');
+$_border-color: fn.var-name($_p, 'table-border-color');
+$_border-width: fn.var-name($_p, 'table-border-width');
+$_header-bg: fn.var-name($_p, 'table-header-bg');
+$_header-color: fn.var-name($_p, 'table-header-color');
+$_header-border-color: fn.var-name($_p, 'table-header-border-color');
+$_striped-bg: fn.var-name($_p, 'table-striped-bg');
+$_hover-bg: fn.var-name($_p, 'table-hover-bg');
+$_active-bg: fn.var-name($_p, 'table-active-bg');
+$_active-color: fn.var-name($_p, 'table-active-color');
+$_caption-color: fn.var-name($_p, 'table-caption-color');
+$_padding-x: fn.var-name($_p, 'table-padding-x');
+$_padding-y: fn.var-name($_p, 'table-padding-y');
+$_row-height: fn.var-name($_p, 'table-row-height');
+$_header-height: fn.var-name($_p, 'table-header-height');
+$_font-size: fn.var-name($_p, 'table-font-size');
+
+@layer switchback.components {
+  // --------------------------------------------------------------------------
+  // Responsive scroll wrapper (enabled by default in `<Table>`)
+  // --------------------------------------------------------------------------
+
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    &:focus-visible {
+      @include mx.focus-ring;
+    }
+
+    @media print {
+      overflow: visible;
+    }
+  }
+
+  @each $bp, $width in cfg.$resolved-breakpoints {
+    @if fn.breakpoint-min($bp, cfg.$resolved-breakpoints) != null {
+      .table-responsive-#{$bp} {
+        @include mx.media-down($bp) {
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+
+          &:focus-visible {
+            @include mx.focus-ring;
+          }
+        }
+
+        @media print {
+          overflow: visible;
+        }
+      }
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Base Table
+  // --------------------------------------------------------------------------
+
+  .table {
+    // Default role: surface
+    #{$_role-subtle-header-bg}: fn.css-var($_p, 'bg-subtle');
+    #{$_role-subtle-header-color}: fn.css-var($_p, 'text');
+    #{$_role-solid-header-bg}: fn.css-var($_p, 'surface-900');
+    #{$_role-solid-header-color}: fn.css-var($_p, 'surface');
+    #{$_role-row-bg}: fn.css-var($_p, 'bg-subtle');
+    #{$_role-row-color}: fn.css-var($_p, 'text');
+
+    // Default tokens (overridable on .table or any ancestor)
+    #{$_bg}: transparent;
+    #{$_color}: fn.css-var($_p, 'text');
+    #{$_border-color}: fn.css-var($_p, 'border-color');
+    #{$_header-bg}: var(#{$_role-subtle-header-bg});
+    #{$_header-color}: var(#{$_role-subtle-header-color});
+    #{$_header-border-color}: fn.css-var($_p, 'border-color-strong');
+    #{$_striped-bg}: fn.css-var($_p, 'surface-100');
+    #{$_hover-bg}: fn.css-var($_p, 'surface-200');
+    #{$_active-bg}: fn.css-var($_p, 'brand-subtle');
+    #{$_active-color}: fn.css-var($_p, 'text');
+    #{$_caption-color}: fn.css-var($_p, 'text-muted');
+    #{$_padding-x}: fn.css-var($_p, 'table-padding-x-md');
+    #{$_row-height}: fn.css-var($_p, 'table-row-height-md');
+    #{$_font-size}: fn.css-var($_p, 'table-font-size-md');
+
+    inline-size: 100%;
+    margin-block: 0;
+    border-collapse: collapse;
+    border-spacing: 0;
+    caption-side: top;
+    font-family: fn.css-var($_p, 'font-sans');
+    font-size: var(#{$_font-size});
+    line-height: fn.css-var($_p, 'line-height-base');
+    color: var(#{$_color});
+    background-color: var(#{$_bg});
+
+    > caption {
+      padding-block: fn.css-var($_p, 'table-caption-padding-y');
+      padding-inline: var(#{$_padding-x});
+      font-size: fn.css-var($_p, 'table-caption-font-size');
+      text-align: start;
+      color: var(#{$_caption-color});
+    }
+
+    > :not(caption) > * > * {
+      box-sizing: border-box;
+      block-size: var(#{$_row-height});
+      padding-block: var(#{$_padding-y});
+      padding-inline: var(#{$_padding-x});
+      text-align: start;
+      vertical-align: middle;
+      border-block-end: var(#{$_border-width}) fn.css-var($_p, 'border-style')
+        var(#{$_border-color});
+    }
+
+    > thead {
+      vertical-align: middle;
+
+      > tr > th,
+      > tr > td {
+        block-size: var(#{$_header-height}, var(#{$_row-height}));
+        font-weight: fn.css-var($_p, 'table-header-font-weight');
+        color: var(#{$_header-color});
+        background-color: var(#{$_header-bg});
+        border-block-end-color: var(#{$_header-border-color});
+      }
+    }
+
+    > tbody {
+      vertical-align: inherit;
+
+      > tr > th {
+        font-weight: fn.css-var($_p, 'table-header-font-weight');
+      }
+    }
+
+    > tfoot {
+      font-weight: fn.css-var($_p, 'table-header-font-weight');
+
+      > tr > th,
+      > tr > td {
+        border-block-start: var(#{$_border-width}) fn.css-var($_p, 'border-style')
+          var(#{$_header-border-color});
+        border-block-end: 0;
+      }
+    }
+
+    // Active / selected row hook (shared with future DataTable)
+    > tbody > tr[data-active] > *,
+    > tbody > tr[aria-selected='true'] > * {
+      background-color: var(#{$_active-bg});
+      color: var(#{$_active-color});
+    }
+  }
+
+  // Suppress outer bottom border when composed flush inside a Card
+  .card > .table:last-child > tbody:last-child > tr:last-child > *,
+  .card > .table-responsive:last-child > .table > tbody:last-child > tr:last-child > * {
+    border-block-end: 0;
+  }
+
+  // --------------------------------------------------------------------------
+  // Density modifiers
+  // --------------------------------------------------------------------------
+
+  .table-sm {
+    #{$_padding-x}: fn.css-var($_p, 'table-padding-x-sm');
+    #{$_row-height}: fn.css-var($_p, 'table-row-height-sm');
+    #{$_font-size}: fn.css-var($_p, 'table-font-size-sm');
+  }
+
+  .table-lg {
+    #{$_padding-x}: fn.css-var($_p, 'table-padding-x-lg');
+    #{$_row-height}: fn.css-var($_p, 'table-row-height-lg');
+    #{$_font-size}: fn.css-var($_p, 'table-font-size-lg');
+  }
+
+  // --------------------------------------------------------------------------
+  // Internal border modes (outer border always comes from `<Card>`)
+  // --------------------------------------------------------------------------
+
+  .table-borders-all {
+    > :not(caption) > * > * {
+      border-inline-end: var(#{$_border-width}) fn.css-var($_p, 'border-style')
+        var(#{$_border-color});
+
+      &:last-child {
+        border-inline-end: 0;
+      }
+    }
+  }
+
+  .table-borders-none {
+    > :not(caption) > * > * {
+      border-block-end: 0;
+    }
+
+    > tfoot > tr > th,
+    > tfoot > tr > td {
+      border-block-start: 0;
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Striping & hover
+  // --------------------------------------------------------------------------
+
+  .table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: var(#{$_striped-bg});
+  }
+
+  .table-striped-columns > tbody > tr > :nth-child(even) {
+    background-color: var(#{$_striped-bg});
+  }
+
+  // Layer hover tint on top of existing cell backgrounds so row/column striping
+  // and semantic row colors remain distinct instead of flattening to one color.
+  .table-hover > tbody > tr:hover > * {
+    box-shadow: inset 0 0 0 9999px var(#{$_hover-bg});
+  }
+
+  // Keep active / selected rows visually distinct above stripe/hover
+  .table-striped > tbody > tr[data-active] > *,
+  .table-striped > tbody > tr[aria-selected='true'] > *,
+  .table-hover > tbody > tr[data-active]:hover > *,
+  .table-hover > tbody > tr[aria-selected='true']:hover > * {
+    background-color: var(#{$_active-bg});
+    color: var(#{$_active-color});
+    box-shadow: none;
+  }
+
+  // --------------------------------------------------------------------------
+  // Layout & caption helpers (reusable by DataTable)
+  // --------------------------------------------------------------------------
+
+  .table-fixed {
+    table-layout: fixed;
+  }
+
+  .table-sticky-header {
+    > thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+    }
+
+    > thead > tr > th,
+    > thead > tr > td {
+      background-color: fn.css-var($_p, 'table-sticky-header-bg', var(#{$_header-bg}));
+      border-block-end: 0;
+      // Inset shadow travels with sticky header cells (unlike collapsed borders)
+      box-shadow: inset 0 calc(-1 * var(#{$_border-width})) 0 var(#{$_header-border-color});
+    }
+
+    &.table-borders-none > thead > tr > th,
+    &.table-borders-none > thead > tr > td {
+      box-shadow: none;
+    }
+  }
+
+  .table-caption-bottom {
+    caption-side: bottom;
+  }
+
+  // --------------------------------------------------------------------------
+  // Orthogonal header variant & color roles
+  // --------------------------------------------------------------------------
+
+  .table-solid {
+    #{$_header-bg}: var(#{$_role-solid-header-bg});
+    #{$_header-color}: var(#{$_role-solid-header-color});
+    #{$_header-border-color}: var(#{$_role-solid-header-bg});
+  }
+
+  .table-inverse {
+    #{$_role-subtle-header-bg}: fn.css-var($_p, 'surface-800');
+    #{$_role-subtle-header-color}: fn.css-var($_p, 'surface');
+    #{$_role-solid-header-bg}: fn.css-var($_p, 'surface-900');
+    #{$_role-solid-header-color}: fn.css-var($_p, 'surface');
+    #{$_header-border-color}: fn.css-var($_p, 'surface-700');
+  }
+
+  @each $role, $_ in cfg.$resolved-colors {
+    .table-#{$role} {
+      #{$_role-subtle-header-bg}: fn.css-var($_p, '#{$role}-subtle');
+      #{$_role-subtle-header-color}: fn.css-var($_p, '#{$role}-text');
+      #{$_role-solid-header-bg}: fn.css-var($_p, $role);
+      #{$_role-solid-header-color}: fn.css-var($_p, '#{$role}-on');
+      #{$_header-border-color}: fn.css-var($_p, '#{$role}-border');
+      #{$_role-row-bg}: fn.css-var($_p, '#{$role}-subtle');
+      #{$_role-row-color}: fn.css-var($_p, '#{$role}-text');
+    }
+
+    // Per-row or per-cell semantic tint (e.g. `<tr class="table-danger">`)
+    .table > tbody > tr.table-#{$role} > *,
+    .table > tbody > tr > .table-#{$role} {
+      background-color: var(#{$_role-row-bg});
+      color: var(#{$_role-row-color});
+    }
+  }
+
+  .table > tbody > tr.table-inverse > *,
+  .table > tbody > tr > .table-inverse {
+    background-color: fn.css-var($_p, 'surface-900');
+    color: fn.css-var($_p, 'surface');
+  }
+
+  // Progressive upgrade: subtle translucent stripe/hover tints
+  @supports (color: color-mix(in oklab, red, white)) {
+    .table {
+      #{$_striped-bg}: color-mix(in oklab, #{fn.css-var($_p, 'surface-900')} 4%, transparent);
+      #{$_hover-bg}: color-mix(in oklab, #{fn.css-var($_p, 'surface-900')} 9%, transparent);
+      #{$_active-bg}: color-mix(in oklab, #{fn.css-var($_p, 'brand')} 12%, transparent);
+    }
+
+    .table-sticky-header {
+      > thead > tr > th,
+      > thead > tr > td {
+        // Keep sticky header opaque so scrolled body rows never bleed through
+        background-color: fn.css-var(
+          $_p,
+          'table-sticky-header-bg',
+          var(#{$_header-bg}, #{fn.css-var($_p, 'bg')})
+        );
+      }
+    }
+  }
+}

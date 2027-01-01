@@ -305,6 +305,7 @@ $_shade-stops: (
     @include mx.emit-vars(cfg.$resolved-chips, 'chip');
     @include mx.emit-vars(cfg.$resolved-list-groups, 'list-group');
     @include mx.emit-vars(cfg.$resolved-navbars, 'navbar');
+    @include mx.emit-vars(cfg.$resolved-tables, 'table');
 
     #{fn.var-name(cfg.$prefix, 'grid-columns')}: #{map.get(cfg.$resolved-grid, 'columns')};
     #{fn.var-name(cfg.$prefix, 'grid-gap-x')}: #{fn.calc-length(

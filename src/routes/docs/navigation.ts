@@ -170,8 +170,9 @@ export const componentGroups: ComponentGroup[] = [
         name: 'Table',
         slug: 'table',
         group: 'Data Display',
+        aliases: ['HTML Table', 'Static Table', 'Responsive Table'],
         summary:
-          'Lightweight styled HTML table for unstructured/static data without data-grid overhead.'
+          'Lightweight, responsive-by-default styled HTML table with density tiers, striping, hover, sticky headers, orthogonal colors, and Card composition — ready as the foundation for DataTable.'
       },
       {
         name: 'TreeView',

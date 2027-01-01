@@ -903,3 +903,28 @@ $_default-navbars: (
 );
 $navbars: () !default;
 $resolved-navbars: fn.resolve-map($_default-navbars, $navbars);
+
+/// Table component defaults (`Table` and future `DataTable`).
+/// `$tables` emits static `:root` custom properties — use it for non-theme-dependent
+/// values (padding, font sizes, header font weight, border width, caption spacing).
+/// For theme-adaptive color overrides (so nested `[data-theme]` subtrees continue to
+/// cascade), override `--s-table-bg`, `--s-table-color`, `--s-table-border-color`,
+/// `--s-table-header-bg`, or `--s-table-hover-bg` on `.table` or `[data-theme]` instead.
+$_default-tables: (
+  'border-width': fn.css-var($prefix, 'border-width'),
+  'caption-font-size': fn.css-var($prefix, 'font-size-sm'),
+  'caption-padding-y': fn.css-var($prefix, 'spacer-2'),
+  'font-size-lg': fn.css-var($prefix, 'font-size-base'),
+  'font-size-md': fn.css-var($prefix, 'font-size-sm'),
+  'font-size-sm': fn.css-var($prefix, 'font-size-xs'),
+  'header-font-weight': fn.css-var($prefix, 'font-weight-semibold'),
+  'padding-x-lg': fn.css-var($prefix, 'spacer-5'),
+  'padding-x-md': fn.css-var($prefix, 'spacer-4'),
+  'padding-x-sm': fn.css-var($prefix, 'spacer-2'),
+  'padding-y': fn.css-var($prefix, 'spacer-1'),
+  'row-height-lg': 56px,
+  'row-height-md': 48px,
+  'row-height-sm': 40px
+);
+$tables: () !default;
+$resolved-tables: fn.resolve-map($_default-tables, $tables);
