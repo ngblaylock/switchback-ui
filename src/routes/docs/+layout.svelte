@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { Col, Container, Row } from 'switchback-ui';
+  import { Badge, Col, Container, Row } from 'switchback-ui';
   import type { LayoutProps } from './$types';
   import { bottomDocGroups, componentGroups, getPager, topDocGroups } from './navigation';
   import { createTocContext } from './toc.svelte';
@@ -9,6 +9,40 @@
 
   const toc = createTocContext();
   const pager = $derived(getPager(page.url.pathname));
+
+  const docMarkdown = import.meta.glob('/src/routes/docs/**/+page.md', {
+    query: '?raw',
+    import: 'default',
+    eager: true
+  }) as Record<string, string>;
+
+  const pageStatusByHref: Record<string, string> = {};
+  for (const [filePath, source] of Object.entries(docMarkdown)) {
+    const href = filePath.replace(/^\/src\/routes/, '').replace(/\/\+page\.md$/, '');
+    const frontmatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    const statusMatch = frontmatter?.[1].match(/^status:\s*(.+)$/m);
+    if (statusMatch) {
+      pageStatusByHref[href] = statusMatch[1].trim();
+    }
+  }
+
+  function getNavBadge(href: string): {
+    label: string;
+    color: 'info' | 'surface' | 'warning';
+    variant: 'outline' | 'subtle';
+  } | null {
+    const status = pageStatusByHref[href];
+    if (!status) {
+      return { label: 'TODO', color: 'warning', variant: 'subtle' };
+    }
+    if (status === 'Outline') {
+      return { label: 'Outline', color: 'surface', variant: 'outline' };
+    }
+    if (status === 'In Progress') {
+      return { label: 'WIP', color: 'info', variant: 'subtle' };
+    }
+    return null;
+  }
 </script>
 
 <div class="docs-shell">
@@ -22,13 +56,22 @@
         <h2 class="h6 text-uppercase mb-2">{group.title}</h2>
         <ul class="sidebar-list mb-0">
           {#each group.items as item}
-            <li>
+            <li class="sidebar-nav-item">
               <a
                 href={item.href}
                 aria-current={page.url.pathname === item.href ? 'page' : undefined}
               >
                 {item.label}
               </a>
+              {#if getNavBadge(item.href)}
+                <Badge
+                  color={getNavBadge(item.href)!.color}
+                  variant={getNavBadge(item.href)!.variant}
+                  size="sm"
+                >
+                  {getNavBadge(item.href)!.label}
+                </Badge>
+              {/if}
             </li>
           {/each}
         </ul>
@@ -50,7 +93,7 @@
         <h3 class="text-sm fw-semibold mb-1">{group.title}</h3>
         <ul class="sidebar-component-list">
           {#each group.items as comp}
-            <li>
+            <li class="sidebar-nav-item">
               <a
                 href={`/docs/components/${comp.slug}`}
                 aria-current={page.url.pathname === `/docs/components/${comp.slug}`
@@ -59,6 +102,15 @@
               >
                 {comp.name}
               </a>
+              {#if getNavBadge(`/docs/components/${comp.slug}`)}
+                <Badge
+                  color={getNavBadge(`/docs/components/${comp.slug}`)!.color}
+                  variant={getNavBadge(`/docs/components/${comp.slug}`)!.variant}
+                  size="sm"
+                >
+                  {getNavBadge(`/docs/components/${comp.slug}`)!.label}
+                </Badge>
+              {/if}
             </li>
           {/each}
         </ul>
@@ -70,13 +122,22 @@
         <h2 class="h6 text-uppercase mb-2">{group.title}</h2>
         <ul class="sidebar-list mb-0">
           {#each group.items as item}
-            <li>
+            <li class="sidebar-nav-item">
               <a
                 href={item.href}
                 aria-current={page.url.pathname === item.href ? 'page' : undefined}
               >
                 {item.label}
               </a>
+              {#if getNavBadge(item.href)}
+                <Badge
+                  color={getNavBadge(item.href)!.color}
+                  variant={getNavBadge(item.href)!.variant}
+                  size="sm"
+                >
+                  {getNavBadge(item.href)!.label}
+                </Badge>
+              {/if}
             </li>
           {/each}
         </ul>
@@ -138,6 +199,14 @@
 </div>
 
 <style>
+  .sidebar-nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-spacer-2);
+    margin-block-end: var(--s-spacer-1);
+  }
+
   .docs-content :global(main :is(h1, h2, h3, h4, h5, h6) > a[href^='#']) {
     color: inherit;
     text-decoration: none;

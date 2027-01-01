@@ -117,7 +117,8 @@ export const componentGroups: ComponentGroup[] = [
         name: 'Badge',
         slug: 'badge',
         group: 'Data Display',
-        summary: 'Compact status and count indicator across semantic and surface variants.'
+        summary:
+          'Compact read-only status, label, count, and dot indicator across solid, subtle, and outline variants.'
       },
       {
         name: 'Card',

@@ -1,3 +1,4 @@
+export { default as Badge } from './components/data/Badge.svelte';
 export { default as Button } from './components/actions/Button.svelte';
 export { Card } from './components/data/card/index.js';
 export { default as Col } from './components/layout/Col.svelte';
@@ -33,6 +34,15 @@ export {
   registerIcons,
   resolveIcon
 } from './icons/registry.svelte.js';
+
+export type {
+  BadgeColor,
+  BadgeElementTag,
+  BadgeProps,
+  BadgeSize,
+  BadgeVariant,
+  DefaultBadgeColor
+} from './types/badge.js';
 
 export type {
   ButtonAsAnchorProps,
