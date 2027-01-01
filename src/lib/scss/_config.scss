@@ -47,7 +47,7 @@ $resolved-palette: fn.resolve-map($_default-palette, $palette);
 /// Core semantic color roles (derived from `$palette` where hues overlap;
 /// all defaults pass WCAG AA >= 4.5:1 against #ffffff).
 $_default-colors: (
-  'brand': #42395f,
+  'brand': #382454,
   'accent': _palette-color('orange'),
   'success': _palette-color('green'),
   'info': _palette-color('blue'),

@@ -23,7 +23,7 @@ export interface ComponentGroup {
 }
 
 export const semanticColors = [
-  { role: 'brand', token: '--s-brand', hex: '#42395f', contrast: '10.59:1' },
+  { role: 'brand', token: '--s-brand', hex: '#382454', contrast: '13.56:1' },
   { role: 'accent', token: '--s-accent', hex: '#da3c10', contrast: '4.53:1' },
   { role: 'success', token: '--s-success', hex: '#237c13', contrast: '5.30:1' },
   { role: 'info', token: '--s-info', hex: '#0e66aa', contrast: '6.00:1' },

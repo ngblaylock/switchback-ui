@@ -53,7 +53,7 @@ Sass (single `!default` configuration surface; partial maps deep-merge, `null` r
 
 - 5-layer cascade: `@layer switchback.reset, switchback.tokens, switchback.base, switchback.components, switchback.utilities` (zero `!important`).
 - Breakpoints (BS6 widths): `xs: 0`, `sm: 576px`, `md: 768px`, `lg: 1024px`, `xl: 1280px`, `xxl: 1536px` with colon-prefixed responsive classes (`.md:col-6`, `.lg:row-cols-3`, `.md:gap-4`).
-- Color roles (WCAG AA >= 4.5:1 on `#ffffff`): `brand` (`#42395f`), `accent` (`#da3c10`), `success` (`#237c13`), `info` (`#0e66aa`), `warning` (`#a3630a`), `danger` (`#ac0c1c`).
+- Color roles (WCAG AA >= 4.5:1 on `#ffffff`): `brand` (`#382454`), `accent` (`#da3c10`), `success` (`#237c13`), `info` (`#0e66aa`), `warning` (`#a3630a`), `danger` (`#ac0c1c`).
 - Surface tokens: `surface` (canvas) through `surface-900` (primary text), flipping between light and dark themes.
 - Control heights: `--s-control-height-sm` (`28px`), `--s-control-height-md` (`36px`), `--s-control-height-lg` (`44px`).
 

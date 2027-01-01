@@ -8,7 +8,7 @@ status: In Progress
 	import { Hstack, Vstack } from 'switchback-ui';
 
 	const semanticRoles = [
-		{ role: 'brand', hex: '#42395f', contrast: '10.59:1' },
+		{ role: 'brand', hex: '#382454', contrast: '13.56:1' },
 		{ role: 'accent', hex: '#da3c10', contrast: '4.53:1' },
 		{ role: 'success', hex: '#237c13', contrast: '5.30:1' },
 		{ role: 'info', hex: '#0e66aa', contrast: '6.00:1' },
@@ -241,7 +241,7 @@ Passing these exact values into `@use 'switchback-ui/scss' with (...)` produces 
 
   // Core semantic color roles (WCAG AA >= 4.5:1 against #ffffff)
   $colors: (
-    'brand': #42395f,
+    'brand': #382454,
     'accent': #da3c10,
     'success': #237c13,
     'info': #0e66aa,
@@ -267,7 +267,7 @@ Passing these exact values into `@use 'switchback-ui/scss' with (...)` produces 
   ),
 
   // OKLCH surface tint controls
-  // Angle 0-360 (defaults to `null`, auto-extracted from `$brand-role` -> 293.9 for #42395f)
+  // Angle 0-360 (defaults to `null`, auto-extracted from `$brand-role` -> 300.8 for #382454)
   $surface-hue: 293.9,
   // 0 = pure neutral grayscale, 1 = subtle tint, > 1 = richer tint
   // (defaults to `null`, resolving to 1, or 0 if `$brand-role` is grayscale/removed)
@@ -426,7 +426,7 @@ Because `100`–`900` shades and subtle/border tokens use `color-mix(in oklch, .
 :root,
 [data-theme='light'] {
   color-scheme: light;
-  --s-brand: #42395f;
+  --s-brand: #382454;
   --s-brand-on: #ffffff;
   --s-accent: #da3c10;
   --s-accent-on: #ffffff;
