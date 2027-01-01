@@ -145,7 +145,9 @@ export const componentGroups: ComponentGroup[] = [
         name: 'ListGroup',
         slug: 'list-group',
         group: 'Data Display',
-        summary: 'Structured vertical list for static items, links, and interactive actions.'
+        aliases: ['List', 'ListBox', 'Menu List'],
+        summary:
+          'Compound list container (ListGroup, ListGroup.Item, ListGroup.Header, ListGroup.Divider) for static items, links, actions, descriptions, and embedded menus.'
       },
       {
         name: 'SafeHtml',

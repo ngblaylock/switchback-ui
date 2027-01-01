@@ -1,0 +1,347 @@
+@use 'config' as cfg;
+@use 'functions' as fn;
+@use 'mixins' as mx;
+
+// ==========================================================================
+// Switchback UI — ListGroup Component
+// Borderless, rounded-row list with ghost-button hover & subtle/solid active:
+//   .list-group                  -> flex-column stack (gap: 0 for seamless hover)
+//   .list-group-numbered         -> CSS counter numbers
+//   .list-group-{sm|lg}          -> compact/comfortable density
+//   .list-group-item             -> rounded row with leading, description, trailing
+//   .list-group-item-action      -> translucent ghost-button hover & matching active
+//   .list-group-item-solid       -> solid fill when active (default: subtle tint)
+//   .list-group-item-{color}     -> orthogonal color role
+//   .list-group-header           -> non-interactive section heading
+//   .list-group-divider          -> thin horizontal separator
+// ==========================================================================
+
+$_p: cfg.$prefix;
+
+// Internal role-level custom properties (set by color roles, consumed by variants)
+$_accent: fn.var-name($_p, 'list-group-role-accent');
+$_ghost-hover-bg: fn.var-name($_p, 'list-group-role-ghost-hover-bg');
+$_subtle-active-bg: fn.var-name($_p, 'list-group-role-subtle-active-bg');
+$_subtle-active-color: fn.var-name($_p, 'list-group-role-subtle-active-color');
+$_solid-active-bg: fn.var-name($_p, 'list-group-role-solid-active-bg');
+$_solid-active-color: fn.var-name($_p, 'list-group-role-solid-active-color');
+
+// Active custom properties (overridable directly by consumers)
+$_bg: fn.var-name($_p, 'list-group-bg');
+$_color: fn.var-name($_p, 'list-group-color');
+$_gap: fn.var-name($_p, 'list-group-gap');
+$_border-color: fn.var-name($_p, 'list-group-border-color');
+$_border-width: fn.var-name($_p, 'list-group-border-width');
+
+$_item-bg: fn.var-name($_p, 'list-group-item-bg');
+$_item-color: fn.var-name($_p, 'list-group-item-color');
+$_item-radius: fn.var-name($_p, 'list-group-item-radius');
+$_item-desc-color: fn.var-name($_p, 'list-group-item-description-color');
+$_item-hover-bg: fn.var-name($_p, 'list-group-item-hover-bg');
+$_item-hover-color: fn.var-name($_p, 'list-group-item-hover-color');
+$_item-active-bg: fn.var-name($_p, 'list-group-item-active-bg');
+$_item-active-color: fn.var-name($_p, 'list-group-item-active-color');
+$_item-padding-x: fn.var-name($_p, 'list-group-item-padding-x');
+$_item-padding-y: fn.var-name($_p, 'list-group-item-padding-y');
+$_item-gap: fn.var-name($_p, 'list-group-item-gap');
+$_item-font-size: fn.var-name($_p, 'list-group-item-font-size');
+$_item-icon-size: fn.var-name($_p, 'list-group-item-icon-size');
+$_lib-icon-size: fn.var-name($_p, 'icon-size');
+
+@layer switchback.components {
+  .list-group {
+    #{$_bg}: transparent;
+    #{$_color}: fn.css-var($_p, 'text');
+    #{$_border-color}: fn.css-var($_p, 'border-color');
+    #{$_item-padding-x}: fn.css-var($_p, 'list-group-padding-x-md');
+    #{$_item-padding-y}: fn.css-var($_p, 'list-group-padding-y-md');
+    #{$_item-gap}: fn.css-var($_p, 'list-group-item-gap-md');
+    #{$_item-font-size}: fn.css-var($_p, 'list-group-font-size-md');
+    #{$_item-icon-size}: fn.css-var($_p, 'list-group-icon-size-md');
+
+    display: flex;
+    flex-direction: column;
+    gap: var(#{$_gap});
+    padding-inline-start: 0;
+    margin-block: 0;
+    list-style: none;
+    background-color: var(#{$_bg});
+    color: var(#{$_color});
+
+    // Nested list groups (e.g., TreeView / sub-navigation)
+    & .list-group {
+      #{$_item-padding-x}: calc(
+        #{fn.css-var($_p, 'list-group-padding-x-md')} + #{fn.css-var($_p, 'list-group-indent')}
+      );
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Density modifiers
+  // --------------------------------------------------------------------------
+
+  .list-group-sm {
+    #{$_item-padding-x}: fn.css-var($_p, 'list-group-padding-x-sm');
+    #{$_item-padding-y}: fn.css-var($_p, 'list-group-padding-y-sm');
+    #{$_item-gap}: fn.css-var($_p, 'list-group-item-gap-sm');
+    #{$_item-font-size}: fn.css-var($_p, 'list-group-font-size-sm');
+    #{$_item-icon-size}: fn.css-var($_p, 'list-group-icon-size-sm');
+  }
+
+  .list-group-lg {
+    #{$_item-padding-x}: fn.css-var($_p, 'list-group-padding-x-lg');
+    #{$_item-padding-y}: fn.css-var($_p, 'list-group-padding-y-lg');
+    #{$_item-gap}: fn.css-var($_p, 'list-group-item-gap-lg');
+    #{$_item-font-size}: fn.css-var($_p, 'list-group-font-size-lg');
+    #{$_item-icon-size}: fn.css-var($_p, 'list-group-icon-size-lg');
+  }
+
+  .list-group-numbered {
+    counter-reset: switchback-list-group;
+
+    > .list-group-item::before,
+    > .list-group-item-wrapper > .list-group-item::before {
+      content: counters(switchback-list-group, '.') '.';
+      counter-increment: switchback-list-group;
+      flex-shrink: 0;
+      font-weight: fn.css-var($_p, 'font-weight-semibold');
+      color: fn.css-var($_p, 'text-muted');
+      min-inline-size: 1.25em;
+    }
+
+    > .list-group-item[aria-current='true']::before,
+    > .list-group-item[aria-current='page']::before,
+    > .list-group-item[aria-selected='true']::before,
+    > .list-group-item[data-active]::before,
+    > .list-group-item-wrapper > .list-group-item[aria-current='true']::before,
+    > .list-group-item-wrapper > .list-group-item[aria-current='page']::before,
+    > .list-group-item-wrapper > .list-group-item[aria-selected='true']::before,
+    > .list-group-item-wrapper > .list-group-item[data-active]::before {
+      color: inherit;
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Wrapper when interactive items sit inside semantic <ul> / <ol>
+  // --------------------------------------------------------------------------
+
+  .list-group-item-wrapper {
+    display: block;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // --------------------------------------------------------------------------
+  // List item (ghost-button hover rhythm + subtle/solid active states)
+  // --------------------------------------------------------------------------
+
+  .list-group-item {
+    // Default role: surface
+    #{$_accent}: var(#{$_color});
+    #{$_ghost-hover-bg}: fn.css-var($_p, 'surface-200');
+    #{$_subtle-active-bg}: fn.css-var($_p, 'surface-200');
+    #{$_subtle-active-color}: fn.css-var($_p, 'text');
+    #{$_solid-active-bg}: fn.css-var($_p, 'surface-900');
+    #{$_solid-active-color}: fn.css-var($_p, 'surface');
+
+    // Default variant: subtle (ghost resting, translucent hover, soft active)
+    #{$_item-bg}: transparent;
+    #{$_item-color}: var(#{$_accent});
+    #{$_item-desc-color}: fn.css-var($_p, 'text-muted');
+    #{$_item-hover-bg}: var(#{$_ghost-hover-bg});
+    #{$_item-hover-color}: var(#{$_accent});
+    #{$_item-active-bg}: var(#{$_subtle-active-bg});
+    #{$_item-active-color}: var(#{$_subtle-active-color});
+    #{$_lib-icon-size}: var(#{$_item-icon-size});
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(#{$_item-gap});
+    inline-size: 100%;
+    padding-block: var(#{$_item-padding-y});
+    padding-inline: var(#{$_item-padding-x});
+    font-family: fn.css-var($_p, 'font-sans');
+    font-size: var(#{$_item-font-size});
+    line-height: fn.css-var($_p, 'line-height-normal');
+    text-align: start;
+    text-decoration: none;
+    color: var(#{$_item-color});
+    background-color: var(#{$_item-bg});
+    border: 0;
+    border-radius: var(#{$_item-radius});
+
+    &:focus-visible {
+      @include mx.focus-ring;
+    }
+  }
+
+  .list-group-item-leading,
+  .list-group-item-trailing {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .list-group-item-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .list-group-item-label {
+    display: flex;
+    align-items: center;
+    gap: var(#{$_item-gap});
+    min-inline-size: 0;
+  }
+
+  .list-group-item-description {
+    font-size: fn.css-var($_p, 'list-group-description-font-size');
+    line-height: fn.css-var($_p, 'line-height-normal');
+    color: var(#{$_item-desc-color});
+    margin-block-start: 0.125rem;
+  }
+
+  // Interactive items (<a>, <button>, or action) — matches ghost Button hover;
+  // pressing (:active) previews the exact active/selected colors.
+  .list-group-item-action {
+    cursor: pointer;
+
+    &:hover:not(:disabled):not([aria-disabled='true']),
+    &[data-highlighted]:not(:disabled):not([aria-disabled='true']) {
+      background-color: var(#{$_item-hover-bg});
+      color: var(#{$_item-hover-color});
+      text-decoration: none;
+    }
+
+    &:active:not(:disabled):not([aria-disabled='true']) {
+      background-color: var(#{$_item-active-bg});
+      color: var(#{$_item-active-color});
+    }
+  }
+
+  // Active / selected state (works with prop, aria-current, aria-selected)
+  .list-group-item[data-active],
+  .list-group-item[aria-current='page'],
+  .list-group-item[aria-current='true'],
+  .list-group-item[aria-selected='true'] {
+    background-color: var(#{$_item-active-bg});
+    color: var(#{$_item-active-color});
+    #{$_item-desc-color}: currentColor;
+
+    .list-group-item-description {
+      opacity: 0.85;
+    }
+
+    &.list-group-item-action:hover:not(:disabled):not([aria-disabled='true']),
+    &.list-group-item-action[data-highlighted]:not(:disabled):not([aria-disabled='true']) {
+      background-color: var(#{$_item-active-bg});
+      color: var(#{$_item-active-color});
+    }
+  }
+
+  // Disabled state
+  .list-group-item:disabled,
+  .list-group-item[aria-disabled='true'] {
+    opacity: fn.css-var($_p, 'disabled-opacity');
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  // --------------------------------------------------------------------------
+  // Variants & Color Roles (orthogonal)
+  // --------------------------------------------------------------------------
+
+  // Solid variant: same ghost hover, bold solid fill when active
+  .list-group-item-solid {
+    #{$_item-active-bg}: var(#{$_solid-active-bg});
+    #{$_item-active-color}: var(#{$_solid-active-color});
+  }
+
+  .list-group-item-inverse {
+    #{$_accent}: fn.css-var($_p, 'text');
+    #{$_ghost-hover-bg}: fn.css-var($_p, 'surface-200');
+    #{$_subtle-active-bg}: fn.css-var($_p, 'surface-300');
+    #{$_subtle-active-color}: fn.css-var($_p, 'text');
+    #{$_solid-active-bg}: fn.css-var($_p, 'surface-900');
+    #{$_solid-active-color}: fn.css-var($_p, 'surface');
+  }
+
+  @each $role, $_ in cfg.$resolved-colors {
+    .list-group-item-#{$role} {
+      #{$_accent}: fn.css-var($_p, '#{$role}-text');
+      #{$_ghost-hover-bg}: fn.css-var($_p, '#{$role}-subtle');
+      #{$_subtle-active-bg}: fn.css-var($_p, '#{$role}-subtle');
+      #{$_subtle-active-color}: fn.css-var($_p, '#{$role}-text');
+      #{$_solid-active-bg}: fn.css-var($_p, $role);
+      #{$_solid-active-color}: fn.css-var($_p, '#{$role}-on');
+    }
+  }
+
+  // Progressive upgrade: translucent ghost-button hover & subtle active tints
+  @supports (color: color-mix(in oklab, red, white)) {
+    .list-group-item,
+    .list-group-item-surface {
+      #{$_ghost-hover-bg}: color-mix(in oklab, #{fn.css-var($_p, 'surface-900')} 8%, transparent);
+      #{$_subtle-active-bg}: color-mix(
+        in oklab,
+        #{fn.css-var($_p, 'surface-900')} 16%,
+        transparent
+      );
+    }
+
+    .list-group-item-inverse {
+      #{$_ghost-hover-bg}: color-mix(in oklab, #{fn.css-var($_p, 'surface-900')} 10%, transparent);
+      #{$_subtle-active-bg}: color-mix(
+        in oklab,
+        #{fn.css-var($_p, 'surface-900')} 18%,
+        transparent
+      );
+    }
+
+    @each $role, $_ in cfg.$resolved-colors {
+      .list-group-item-#{$role} {
+        #{$_ghost-hover-bg}: color-mix(
+          in oklab,
+          #{fn.css-var($_p, '#{$role}-text')} 12%,
+          transparent
+        );
+        #{$_subtle-active-bg}: color-mix(
+          in oklab,
+          #{fn.css-var($_p, '#{$role}-text')} 20%,
+          transparent
+        );
+      }
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Header & Divider
+  // --------------------------------------------------------------------------
+
+  .list-group-header {
+    padding-block-start: calc(var(#{$_item-padding-y}) + #{fn.css-var($_p, 'spacer-1')});
+    padding-block-end: fn.css-var($_p, 'spacer-1');
+    padding-inline: var(#{$_item-padding-x});
+    font-size: fn.css-var($_p, 'font-size-xs');
+    font-weight: fn.css-var($_p, 'font-weight-semibold');
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: fn.css-var($_p, 'text-muted');
+    list-style: none;
+    user-select: none;
+  }
+
+  .list-group-divider {
+    block-size: 0;
+    margin-block: fn.css-var($_p, 'spacer-1');
+    margin-inline: 0;
+    border: 0;
+    border-block-start: var(#{$_border-width}) fn.css-var($_p, 'border-style')
+      var(#{$_border-color});
+    list-style: none;
+  }
+}

@@ -11,6 +11,7 @@ export { default as Divider } from './components/layout/Divider.svelte';
 export { default as Hstack } from './components/layout/Hstack.svelte';
 export { default as Icon } from './components/media/Icon.svelte';
 export { default as IconButton } from './components/actions/IconButton.svelte';
+export { ListGroup } from './components/data/list-group/index.js';
 export { default as Row } from './components/layout/Row.svelte';
 export { default as Spacer } from './components/layout/Spacer.svelte';
 export { default as ThemeSwitcher } from './components/actions/ThemeSwitcher.svelte';
@@ -107,6 +108,21 @@ export type {
   IconSlotName,
   IconSource
 } from './types/icon.js';
+
+export type {
+  DefaultListGroupColor,
+  ListGroupColor,
+  ListGroupDividerProps,
+  ListGroupElementTag,
+  ListGroupHeaderProps,
+  ListGroupItemAsAnchorProps,
+  ListGroupItemAsButtonProps,
+  ListGroupItemAsElementProps,
+  ListGroupItemProps,
+  ListGroupProps,
+  ListGroupSize,
+  ListGroupVariant
+} from './types/list-group.js';
 
 export type {
   ThemePreference,

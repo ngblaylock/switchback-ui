@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { Badge, Col, Container, Row } from 'switchback-ui';
+  import { Badge, Col, Container, ListGroup, Row, Spacer } from 'switchback-ui';
   import type { LayoutProps } from './$types';
   import { bottomDocGroups, componentGroups, getPager, topDocGroups } from './navigation';
   import { createTocContext } from './toc.svelte';
@@ -52,96 +52,95 @@
     aria-label="Documentation navigation"
   >
     {#each topDocGroups as group}
-      <section class="mb-4">
-        <h2 class="h6 text-uppercase mb-2">{group.title}</h2>
-        <ul class="sidebar-list mb-0">
-          {#each group.items as item}
-            <li class="sidebar-nav-item">
-              <a
-                href={item.href}
-                aria-current={page.url.pathname === item.href ? 'page' : undefined}
+      <ListGroup
+        as="div"
+        size="sm"
+        class="mb-4"
+      >
+        <ListGroup.Header>{group.title}</ListGroup.Header>
+        {#each group.items as item}
+          <ListGroup.Item
+            href={item.href}
+            active={page.url.pathname === item.href}
+          >
+            {item.label}
+            {#if getNavBadge(item.href)}
+              <Spacer />
+              <Badge
+                color={getNavBadge(item.href)!.color}
+                variant={getNavBadge(item.href)!.variant}
+                size="sm"
               >
-                {item.label}
-              </a>
-              {#if getNavBadge(item.href)}
-                <Badge
-                  color={getNavBadge(item.href)!.color}
-                  variant={getNavBadge(item.href)!.variant}
-                  size="sm"
-                >
-                  {getNavBadge(item.href)!.label}
-                </Badge>
-              {/if}
-            </li>
-          {/each}
-        </ul>
-      </section>
+                {getNavBadge(item.href)!.label}
+              </Badge>
+            {/if}
+          </ListGroup.Item>
+        {/each}
+      </ListGroup>
     {/each}
 
-    <section class="mb-4">
-      <h2 class="h6 text-uppercase mb-2">Components</h2>
-      <p class="mb-2">
-        <a
-          href="/docs/components"
-          aria-current={page.url.pathname === '/docs/components' ? 'page' : undefined}
-        >
-          All Components
-        </a>
-      </p>
+    <ListGroup
+      as="div"
+      size="sm"
+      class="mb-4"
+    >
+      <ListGroup.Header>Components</ListGroup.Header>
+      <ListGroup.Item
+        href="/docs/components"
+        active={page.url.pathname === '/docs/components'}
+      >
+        All Components
+      </ListGroup.Item>
 
       {#each componentGroups as group}
-        <h3 class="text-sm fw-semibold mb-1">{group.title}</h3>
-        <ul class="sidebar-component-list">
-          {#each group.items as comp}
-            <li class="sidebar-nav-item">
-              <a
-                href={`/docs/components/${comp.slug}`}
-                aria-current={page.url.pathname === `/docs/components/${comp.slug}`
-                  ? 'page'
-                  : undefined}
+        <ListGroup.Header>{group.title}</ListGroup.Header>
+        {#each group.items as comp}
+          <ListGroup.Item
+            href={`/docs/components/${comp.slug}`}
+            active={page.url.pathname === `/docs/components/${comp.slug}`}
+          >
+            {comp.name}
+            {#if getNavBadge(`/docs/components/${comp.slug}`)}
+              <Spacer />
+              <Badge
+                color={getNavBadge(`/docs/components/${comp.slug}`)!.color}
+                variant={getNavBadge(`/docs/components/${comp.slug}`)!.variant}
+                size="sm"
               >
-                {comp.name}
-              </a>
-              {#if getNavBadge(`/docs/components/${comp.slug}`)}
-                <Badge
-                  color={getNavBadge(`/docs/components/${comp.slug}`)!.color}
-                  variant={getNavBadge(`/docs/components/${comp.slug}`)!.variant}
-                  size="sm"
-                >
-                  {getNavBadge(`/docs/components/${comp.slug}`)!.label}
-                </Badge>
-              {/if}
-            </li>
-          {/each}
-        </ul>
+                {getNavBadge(`/docs/components/${comp.slug}`)!.label}
+              </Badge>
+            {/if}
+          </ListGroup.Item>
+        {/each}
       {/each}
-    </section>
+    </ListGroup>
 
     {#each bottomDocGroups as group}
-      <section class="mb-4">
-        <h2 class="h6 text-uppercase mb-2">{group.title}</h2>
-        <ul class="sidebar-list mb-0">
-          {#each group.items as item}
-            <li class="sidebar-nav-item">
-              <a
-                href={item.href}
-                aria-current={page.url.pathname === item.href ? 'page' : undefined}
+      <ListGroup
+        as="div"
+        size="sm"
+        class="mb-4"
+      >
+        <ListGroup.Header>{group.title}</ListGroup.Header>
+        {#each group.items as item}
+          <ListGroup.Item
+            href={item.href}
+            active={page.url.pathname === item.href}
+          >
+            {item.label}
+            {#if getNavBadge(item.href)}
+              <Spacer />
+              <Badge
+                color={getNavBadge(item.href)!.color}
+                variant={getNavBadge(item.href)!.variant}
+                size="sm"
               >
-                {item.label}
-              </a>
-              {#if getNavBadge(item.href)}
-                <Badge
-                  color={getNavBadge(item.href)!.color}
-                  variant={getNavBadge(item.href)!.variant}
-                  size="sm"
-                >
-                  {getNavBadge(item.href)!.label}
-                </Badge>
-              {/if}
-            </li>
-          {/each}
-        </ul>
-      </section>
+                {getNavBadge(item.href)!.label}
+              </Badge>
+            {/if}
+          </ListGroup.Item>
+        {/each}
+      </ListGroup>
     {/each}
   </aside>
 
@@ -199,14 +198,6 @@
 </div>
 
 <style>
-  .sidebar-nav-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-spacer-2);
-    margin-block-end: var(--s-spacer-1);
-  }
-
   .docs-content :global(main :is(h1, h2, h3, h4, h5, h6) > a[href^='#']) {
     color: inherit;
     text-decoration: none;

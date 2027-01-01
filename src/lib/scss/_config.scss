@@ -722,3 +722,29 @@ $_default-badges: (
 );
 $badges: () !default;
 $resolved-badges: fn.resolve-map($_default-badges, $badges);
+
+/// ListGroup component defaults (`ListGroup`, `ListGroup.Item`, `ListGroup.Header`, `ListGroup.Divider`).
+$_default-list-groups: (
+  'item-radius': fn.css-var($prefix, 'radius-md'),
+  'gap': 2px,
+  'border-width': fn.css-var($prefix, 'border-width'),
+  'padding-x-sm': fn.css-var($prefix, 'spacer-2'),
+  'padding-y-sm': 0.375rem,
+  'padding-x-md': fn.css-var($prefix, 'spacer-3'),
+  'padding-y-md': fn.css-var($prefix, 'spacer-2'),
+  'padding-x-lg': fn.css-var($prefix, 'spacer-4'),
+  'padding-y-lg': fn.css-var($prefix, 'spacer-3'),
+  'item-gap-sm': fn.css-var($prefix, 'spacer-2'),
+  'item-gap-md': fn.css-var($prefix, 'spacer-2'),
+  'item-gap-lg': fn.css-var($prefix, 'spacer-3'),
+  'font-size-sm': fn.css-var($prefix, 'font-size-sm'),
+  'font-size-md': fn.css-var($prefix, 'font-size-sm'),
+  'font-size-lg': fn.css-var($prefix, 'font-size-base'),
+  'description-font-size': fn.css-var($prefix, 'font-size-xs'),
+  'icon-size-sm': fn.css-var($prefix, 'icon-size-xs'),
+  'icon-size-md': fn.css-var($prefix, 'icon-size-sm'),
+  'icon-size-lg': fn.css-var($prefix, 'icon-size-md'),
+  'indent': fn.css-var($prefix, 'spacer-4')
+);
+$list-groups: () !default;
+$resolved-list-groups: fn.resolve-map($_default-list-groups, $list-groups);

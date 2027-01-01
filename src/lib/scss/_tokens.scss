@@ -299,6 +299,7 @@ $_shade-stops: (
     @include mx.emit-vars(cfg.$resolved-dividers, 'divider');
     @include mx.emit-vars(cfg.$resolved-badges, 'badge');
     @include mx.emit-vars(cfg.$resolved-cards, 'card');
+    @include mx.emit-vars(cfg.$resolved-list-groups, 'list-group');
 
     #{fn.var-name(cfg.$prefix, 'grid-columns')}: #{map.get(cfg.$resolved-grid, 'columns')};
     #{fn.var-name(cfg.$prefix, 'grid-gap-x')}: #{fn.calc-length(
