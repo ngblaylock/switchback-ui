@@ -509,14 +509,6 @@ export const componentGroups: ComponentGroup[] = [
           'Responsive compound top bar (Navbar, Brand, Toggler, Collapse, Nav, Link, Text) with inline mobile collapse, orthogonal colors, sticky/fixed placement, and --s-navbar-offset coordination.'
       },
       {
-        name: 'Navs',
-        slug: 'nav',
-        group: 'Navigation & Shells',
-        aliases: ['Nav'],
-        summary:
-          'Flexible navigation list primitive for horizontal bars, pills, and vertical menus.'
-      },
-      {
         name: 'Side Nav',
         slug: 'side-nav',
         group: 'Navigation & Shells',
