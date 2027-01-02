@@ -8,7 +8,7 @@
 >
   <Card.Media>
     <img
-      src="/images/example-800.jpg"
+      src="/images/example-1-800.jpg"
       alt="Snow-capped alpine peaks rising above a sea of clouds at sunset"
       width="800"
       height="533"

@@ -1,0 +1,57 @@
+@use 'config' as cfg;
+@use 'functions' as fn;
+
+// ==========================================================================
+// Switchback UI — AspectRatio Component
+// Preserves responsive media proportions via native CSS `aspect-ratio`:
+//   .aspect-ratio        -> default 16 / 9 container (object-fit: cover)
+//   .aspect-ratio-auto   -> intrinsic sizing (aspect-ratio: auto)
+//   .aspect-ratio-{name} -> presets from `$aspect-ratios` (1x1, 4x3, 16x9, 21x9)
+// ==========================================================================
+
+$_p: cfg.$prefix;
+
+$_ratio: fn.var-name($_p, 'aspect-ratio');
+$_fit: fn.var-name($_p, 'aspect-ratio-fit');
+$_position: fn.var-name($_p, 'aspect-ratio-position');
+
+@layer switchback.components {
+  .aspect-ratio {
+    #{$_ratio}: 16 / 9;
+    #{$_fit}: cover;
+    #{$_position}: center;
+
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: var(#{$_ratio});
+    overflow: hidden;
+
+    > img,
+    > picture > img,
+    > video,
+    > iframe,
+    > canvas,
+    > svg {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: var(#{$_fit});
+      object-position: var(#{$_position});
+    }
+
+    > iframe {
+      border: 0;
+    }
+  }
+
+  .aspect-ratio-auto {
+    #{$_ratio}: auto;
+  }
+
+  @each $name, $value in cfg.$resolved-aspect-ratios {
+    .aspect-ratio-#{$name} {
+      #{$_ratio}: #{$value};
+    }
+  }
+}

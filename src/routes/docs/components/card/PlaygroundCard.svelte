@@ -26,7 +26,7 @@
     const sections: string[] = [];
     if (showMedia) {
       sections.push(
-        '  <Card.Media>\n    <img\n      src="/images/example-800.jpg"\n      alt="Snow-capped alpine peaks rising above a sea of clouds at sunset"\n      width="800"\n      height="533"\n    />\n  </Card.Media>'
+        '  <Card.Media>\n    <img\n      src="/images/example-1-800.jpg"\n      alt="Snow-capped alpine peaks rising above a sea of clouds at sunset"\n      width="800"\n      height="533"\n    />\n  </Card.Media>'
       );
     }
     if (showHeader) {
@@ -152,7 +152,7 @@
         {#if showMedia}
           <Card.Media>
             <img
-              src="/images/example-800.jpg"
+              src="/images/example-1-800.jpg"
               alt="Snow-capped alpine peaks rising above a sea of clouds at sunset"
               width="800"
               height="533"

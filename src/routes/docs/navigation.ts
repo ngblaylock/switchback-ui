@@ -417,7 +417,9 @@ export const componentGroups: ComponentGroup[] = [
         name: 'AspectRatio',
         slug: 'aspect-ratio',
         group: 'Media',
-        summary: 'Responsive container preserving media aspect ratios without layout shift.'
+        aliases: ['Ratio', 'Media Frame', '16:9', 'Responsive Embed'],
+        summary:
+          'Responsive container preserving media aspect ratios (1x1, 4x3, 16x9, 21x9, or custom) without layout shift.'
       },
       {
         name: 'Avatar & AvatarGroup',

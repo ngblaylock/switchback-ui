@@ -1,4 +1,5 @@
 export { Accordion } from './components/data/accordion/index.js';
+export { default as AspectRatio } from './components/media/AspectRatio.svelte';
 export { default as Avatar } from './components/media/Avatar.svelte';
 export { default as AvatarGroup } from './components/media/AvatarGroup.svelte';
 export { default as Badge } from './components/data/Badge.svelte';
@@ -55,6 +56,15 @@ export type {
   AccordionVariant,
   DefaultAccordionColor
 } from './types/accordion.js';
+
+export type {
+  AspectRatioElementTag,
+  AspectRatioFit,
+  AspectRatioPreset,
+  AspectRatioProps,
+  AspectRatioValue,
+  DefaultAspectRatioPreset
+} from './types/aspect-ratio.js';
 
 export type {
   AvatarColor,
