@@ -89,7 +89,15 @@ function resolveNumericList(
 }
 
 function formatLiteral(value: string | number): string {
-  return typeof value === 'number' ? String(value) : `'${value.replace(/'/g, "\\'")}'`;
+  if (typeof value === 'number') return String(value);
+  const escaped = value
+    .replace(/\\/g, '\\\\')
+    .replace(/'/g, "\\'")
+    .replace(/\r/g, '\\r')
+    .replace(/\n/g, '\\n')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+  return `'${escaped}'`;
 }
 
 function formatUnion(items: readonly string[], fallback = 'never'): string {
@@ -204,7 +212,13 @@ export function writeDeclarationFile(
   if (options.dts === false) return false;
   if (options.autoImportPrefix === false && options.types === undefined) return false;
 
-  const dtsPath = path.resolve(projectRoot, options.dts);
+  const resolvedRoot = path.resolve(projectRoot);
+  const dtsPath = path.resolve(resolvedRoot, options.dts);
+  if (!dtsPath.startsWith(resolvedRoot + path.sep)) {
+    throw new Error(
+      `[switchback-ui/vite] Invalid dts path "${options.dts}": must resolve inside project root.`
+    );
+  }
   const content = generateDeclarationContent(components, options);
 
   if (fs.existsSync(dtsPath)) {

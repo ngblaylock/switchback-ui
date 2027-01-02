@@ -26,6 +26,7 @@
     class: className,
     collapsible = true,
     offset = 'var(--s-dev-toolbar-height)',
+    onkeydown,
     ref = $bindable(null),
     sticky = true,
     title = 'Development',
@@ -59,10 +60,13 @@
     };
   });
 
-  function handleKeydown(event: KeyboardEvent): void {
+  function handleKeydown(
+    event: KeyboardEvent & { currentTarget: EventTarget & HTMLDivElement }
+  ): void {
     if (collapsible && expanded && event.key === 'Escape') {
       expanded = false;
     }
+    onkeydown?.(event);
   }
 </script>
 
@@ -124,6 +128,7 @@
       bind:this={ref}
       class={[sticky ? 'dev-toolbar-sticky' : undefined, className]}
       style:z-index={zIndex}
+      {onkeydown}
       {...rest}
     >
       {@render toolbarContent()}

@@ -98,84 +98,86 @@
 
 <DevMqHelper position="bottom-end" />
 
-<Navbar
-  variant="subtle"
-  expand="md"
-  label="Primary"
-  elevation={1}
-  placement="sticky"
-  publishOffset
->
-  <Navbar.Brand href="/">
-    <BrandLogo
-      class="brand-logo"
-      aria-hidden="true"
-    />
-    <span>Switchback UI</span>
-    <Badge
-      size="sm"
-      variant="outline"
-    >
-      v0.0.1 outline
-    </Badge>
-  </Navbar.Brand>
-
-  <Navbar.Toggler />
-
-  <Navbar.Collapse>
-    <Navbar.Nav>
-      <Navbar.Link
-        href="/docs/philosophy"
-        active={isDocsRoute &&
-          !page.url.pathname.startsWith('/docs/components') &&
-          page.url.pathname !== '/docs/theming' &&
-          page.url.pathname !== '/docs/changelog'}
-      >
-        Docs
-      </Navbar.Link>
-      <Navbar.Link
-        href="/docs/components"
-        active={page.url.pathname.startsWith('/docs/components')}
-      >
-        Components
-      </Navbar.Link>
-      <Navbar.Link
-        href="/docs/theming"
-        active={page.url.pathname === '/docs/theming'}
-      >
-        Theming
-      </Navbar.Link>
-      <Navbar.Link
-        href="/docs/changelog"
-        active={page.url.pathname === '/docs/changelog'}
-      >
-        Changelog
-      </Navbar.Link>
-    </Navbar.Nav>
-
-    <Spacer />
-
-    <Hstack
-      gap={2}
-      nowrap
-    >
-      <IconButton
-        href="https://github.com/ngblaylock/switchback-ui"
-        icon="brand-github"
-        label="GitHub repository"
+<header class="site-header">
+  <Navbar
+    variant="subtle"
+    expand="md"
+    label="Primary"
+    elevation={1}
+    placement="sticky"
+    publishOffset
+  >
+    <Navbar.Brand href="/">
+      <BrandLogo
+        class="brand-logo"
+        aria-hidden="true"
+      />
+      <span>Switchback UI</span>
+      <Badge
         size="sm"
-        variant="ghost"
-        target="_blank"
-        rel="noopener noreferrer"
-      />
-      <Divider
-        vertical
-        decorative
-      />
-      <ThemeSwitcher size="sm" />
-    </Hstack>
-  </Navbar.Collapse>
-</Navbar>
+        variant="outline"
+      >
+        v0.0.1 outline
+      </Badge>
+    </Navbar.Brand>
+
+    <Navbar.Toggler />
+
+    <Navbar.Collapse>
+      <Navbar.Nav>
+        <Navbar.Link
+          href="/docs/philosophy"
+          active={isDocsRoute &&
+            !page.url.pathname.startsWith('/docs/components') &&
+            page.url.pathname !== '/docs/theming' &&
+            page.url.pathname !== '/docs/changelog'}
+        >
+          Docs
+        </Navbar.Link>
+        <Navbar.Link
+          href="/docs/components"
+          active={page.url.pathname.startsWith('/docs/components')}
+        >
+          Components
+        </Navbar.Link>
+        <Navbar.Link
+          href="/docs/theming"
+          active={page.url.pathname === '/docs/theming'}
+        >
+          Theming
+        </Navbar.Link>
+        <Navbar.Link
+          href="/docs/changelog"
+          active={page.url.pathname === '/docs/changelog'}
+        >
+          Changelog
+        </Navbar.Link>
+      </Navbar.Nav>
+
+      <Spacer />
+
+      <Hstack
+        gap={2}
+        nowrap
+      >
+        <IconButton
+          href="https://github.com/ngblaylock/switchback-ui"
+          icon="brand-github"
+          label="GitHub repository"
+          size="sm"
+          variant="ghost"
+          target="_blank"
+          rel="noopener noreferrer"
+        />
+        <Divider
+          vertical
+          decorative
+        />
+        <ThemeSwitcher size="sm" />
+      </Hstack>
+    </Navbar.Collapse>
+  </Navbar>
+</header>
 
 {@render children()}
 

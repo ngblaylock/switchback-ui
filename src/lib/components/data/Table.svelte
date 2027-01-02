@@ -43,10 +43,18 @@
         : undefined
   );
 
+  const regionLabelledBy = $derived(
+    typeof rest['aria-labelledby'] === 'string' && rest['aria-labelledby'].trim()
+      ? rest['aria-labelledby']
+      : undefined
+  );
+
   const regionLabel = $derived(
     typeof rest['aria-label'] === 'string' && rest['aria-label'].trim()
       ? rest['aria-label']
-      : 'Scrollable table'
+      : regionLabelledBy
+        ? undefined
+        : 'Scrollable table'
   );
 </script>
 
@@ -57,6 +65,7 @@
     role="region"
     tabindex="0"
     aria-label={regionLabel}
+    aria-labelledby={regionLabelledBy}
   >
     <table
       bind:this={ref}

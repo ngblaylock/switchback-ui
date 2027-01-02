@@ -191,9 +191,10 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
   }
 
   .breadcrumb-link {
+    padding-block: 0.125rem;
     color: var(#{$_link-color});
     text-decoration: none;
-    transition: color fn.css-var($_p, 'duration-fast') fn.css-var($_p, 'easing-standard');
+    transition: color fn.css-var($_p, 'duration-fast') fn.css-var($_p, 'ease-standard');
 
     &:hover {
       color: var(#{$_link-hover-color});

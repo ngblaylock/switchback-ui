@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { createComponentsPlugin } from '../src/lib/vite/components.js';
 import {
   extractExportedComponentNames,
   generateDeclarationContent,
@@ -394,5 +395,71 @@ describe('switchback() plugin assembly', () => {
       'switchback-ui:config',
       'switchback-ui:components'
     ]);
+  });
+
+  it('transforms src/lib/components in consumer apps while skipping switchback-ui own sources', () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sb-consumer-'));
+    try {
+      fs.writeFileSync(
+        path.join(tmpDir, 'package.json'),
+        JSON.stringify({ name: 'my-consumer-app', version: '1.0.0' })
+      );
+
+      const consumerPlugin = createComponentsPlugin({
+        defaults: { Button: { variant: 'outline' } },
+        dts: false
+      });
+      const configResolved = consumerPlugin.configResolved as
+        ((cfg: { root: string }) => void) | undefined;
+      const transform = consumerPlugin.transform as
+        ((code: string, id: string) => { code: string } | null | undefined) | undefined;
+
+      configResolved?.({ root: tmpDir });
+      const sample = `<script lang="ts">\n  import { Button } from 'switchback-ui';\n</script>\n<Button>Save</Button>`;
+      const consumerResult = transform?.(
+        sample,
+        path.join(tmpDir, 'src', 'lib', 'components', 'MyCard.svelte')
+      );
+      expect(consumerResult).not.toBeNull();
+      expect(consumerResult?.code).toContain('<Button variant="outline">Save</Button>');
+
+      // Inside switchback-ui itself, src/lib/components/ must still be skipped
+      const selfPlugin = createComponentsPlugin({
+        defaults: { Button: { variant: 'outline' } },
+        dts: false
+      });
+      (selfPlugin.configResolved as ((cfg: { root: string }) => void) | undefined)?.({
+        root: REPO_ROOT
+      });
+      const selfResult = (
+        selfPlugin.transform as
+          ((code: string, id: string) => { code: string } | null | undefined) | undefined
+      )?.(sample, path.join(REPO_ROOT, 'src', 'lib', 'components', 'actions', 'Button.svelte'));
+      expect(selfResult).toBeUndefined();
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('validates autoImport.prefix, escapes dts literals, and blocks dts path traversal', () => {
+    expect(() => resolveComponentsOptions({ autoImport: { prefix: '123Invalid' } })).toThrow(
+      /Invalid autoImport\.prefix/
+    );
+    expect(() => resolveComponentsOptions({ autoImport: { prefix: 'S; alert(1)' } })).toThrow(
+      /Invalid autoImport\.prefix/
+    );
+
+    const comps = makeComponents();
+    const opts = resolveComponentsOptions({
+      types: { colors: { extend: ["foo'bar\\baz\nqux"] } }
+    });
+    const dts = generateDeclarationContent(comps, opts);
+    expect(dts).toContain("'foo\\'bar\\\\baz\\nqux'");
+
+    const escapeOpts = resolveComponentsOptions({
+      autoImport: true,
+      dts: '../../outside-project.d.ts'
+    });
+    expect(() => writeDeclarationFile(REPO_ROOT, comps, escapeOpts)).toThrow(/Invalid dts path/);
   });
 });

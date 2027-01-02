@@ -3,7 +3,7 @@
 Project reference for AI agents developing **`switchback-ui`** — a Svelte 5+, TypeScript-first, Sass-powered UI component library with a Markdown-driven (`mdsvex`) SvelteKit 3 documentation site.
 
 > **Status:** Active `0.0.1` development (tracked in GitHub **Project #21** under the `v0.0.1` milestone, using parent tracking epics with one GitHub sub-issue per component). See the [project board](https://github.com/users/ngblaylock/projects/21) and `src/routes/docs/` for roadmap, design vision, and component specs.
-> **Consuming `switchback-ui`?** Read `llms.txt` (once published) instead.
+> **Consuming `switchback-ui`?** Read `llms.txt` instead.
 > **Building or documenting components?** Read [`.agents/skills/component-development/SKILL.md`](.agents/skills/component-development/SKILL.md) first.
 > **Working on styles?** Read [`.agents/skills/style-development/SKILL.md`](.agents/skills/style-development/SKILL.md) first.
 
@@ -11,7 +11,7 @@ Project reference for AI agents developing **`switchback-ui`** — a Svelte 5+, 
 
 - **Library:** Svelte 5+ (`^5.57`, runes & snippets only, no SvelteKit dependency), TypeScript 6, modern Dart Sass (`@use` / `@forward`, single config entry point)
 - **Prefixes:** `--s-*` CSS custom properties (configurable via Sass `$prefix`), `S*` default Vite auto-import prefix (e.g., `SButton`)
-- **Package:** Unscoped npm package `switchback-ui` with subpath `exports` (`switchback-ui`, `switchback-ui/css`, `switchback-ui/css/min`, `switchback-ui/scss`, `switchback-ui/vite`, `switchback-ui/rich-text`) + top-level `llms.txt`
+- **Package:** Unscoped npm package `switchback-ui` with subpath `exports` (`switchback-ui`, `switchback-ui/css`, `switchback-ui/css/min`, `switchback-ui/scss`, `switchback-ui/theme`, `switchback-ui/vite`, `switchback-ui/llms.txt`; planned: `switchback-ui/rich-text`) + top-level `llms.txt`
 - **Docs Site:** SvelteKit 3 + Vite 8 + `mdsvex` (`+page.md` Markdown routes)
 
 ## Key Files
@@ -36,6 +36,8 @@ Project reference for AI agents developing **`switchback-ui`** — a Svelte 5+, 
 - `npm run dev:stop` — gracefully stop this repo's running dev watchers (`scripts/stop-dev.mjs`).
 - `npm run css:build` — compile `dist/css/switchback.css` and `dist/css/switchback.min.css`. **Always run after any Sass/style edit.**
 - `npm run check` — `svelte-kit sync && svelte-check`.
+- `npm run lint` — `prettier --check .`.
+- `npm test` — `vitest run`.
 - `npm run build` — `vite build && npm run prepack` (`svelte-kit sync && svelte-package && npm run css:build && publint`).
   - **Build order gotcha:** `svelte-package` clears `dist/`, so `npm run css:build` must always run **after** `svelte-package`.
 

@@ -66,7 +66,7 @@
     this={as && as !== 'button' && as !== 'a' ? as : 'span'}
     bind:this={ref}
     class={classes}
-    aria-disabled={disabled ? 'true' : undefined}
+    data-disabled={disabled ? '' : undefined}
     {...rest}
   >
     {#if isAnchor}
@@ -109,12 +109,12 @@
   <a
     bind:this={ref}
     class={classes}
+    {...rest}
     href={disabled ? undefined : href}
     role={disabled ? (rest.role ?? 'link') : rest.role}
     aria-disabled={disabled ? 'true' : rest['aria-disabled']}
     tabindex={disabled ? -1 : rest.tabindex}
     onclick={handleActionClick}
-    {...rest}
   >
     {@render children?.()}
   </a>
@@ -135,7 +135,7 @@
     this={as ?? 'span'}
     bind:this={ref}
     class={classes}
-    aria-disabled={disabled ? 'true' : rest['aria-disabled']}
+    data-disabled={disabled ? '' : undefined}
     {...rest}
   >
     {@render children?.()}

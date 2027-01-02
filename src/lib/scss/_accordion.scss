@@ -46,6 +46,7 @@ $_font-size: fn.var-name($_p, 'accordion-font-size');
 $_panel-font-size: fn.var-name($_p, 'accordion-panel-font-size');
 $_gap: fn.var-name($_p, 'accordion-gap');
 $_icon-size: fn.var-name($_p, 'accordion-icon-size');
+$_focus-color: fn.var-name($_p, 'focus-color');
 $_lib-icon-size: fn.var-name($_p, 'icon-size');
 
 @layer switchback.components {
@@ -135,18 +136,23 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
     #{$_solid-color}: fn.css-var($_p, 'surface');
     #{$_solid-hover-bg}: fn.css-var($_p, 'surface-800');
     #{$_solid-border}: fn.css-var($_p, 'surface-700');
+    #{$_focus-color}: currentColor;
   }
 
   @each $role, $_ in cfg.$resolved-colors {
     .accordion-#{$role} {
       #{$_subtle-bg}: fn.css-var($_p, '#{$role}-subtle');
       #{$_subtle-color}: fn.css-var($_p, '#{$role}-text');
-      #{$_subtle-hover-bg}: fn.css-var($_p, '#{$role}-100');
+      #{$_subtle-hover-bg}: fn.css-var($_p, '#{$role}-subtle');
       #{$_subtle-border}: fn.css-var($_p, '#{$role}-border');
       #{$_solid-bg}: fn.css-var($_p, $role);
       #{$_solid-color}: fn.css-var($_p, '#{$role}-on');
       #{$_solid-hover-bg}: fn.css-var($_p, '#{$role}-700');
       #{$_solid-border}: fn.css-var($_p, '#{$role}-700');
+
+      &.accordion-solid {
+        #{$_focus-color}: currentColor;
+      }
     }
   }
 
@@ -214,7 +220,7 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
     font-family: fn.css-var($_p, 'font-sans');
     font-size: var(#{$_font-size});
     font-weight: fn.css-var($_p, 'accordion-font-weight');
-    line-height: fn.css-var($_p, 'line-height-normal');
+    line-height: fn.css-var($_p, 'line-height-base');
     text-align: start;
     color: var(#{$_trigger-color});
     background-color: var(#{$_trigger-bg});
@@ -230,6 +236,7 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
 
     &:focus-visible {
       @include mx.focus-ring;
+      outline-offset: calc(#{fn.css-var($_p, 'focus-width')} * -1);
       z-index: 1;
     }
 
@@ -294,7 +301,7 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
     padding-block: var(#{$_panel-padding-y});
     padding-inline: var(#{$_panel-padding-x});
     font-size: var(#{$_panel-font-size});
-    line-height: fn.css-var($_p, 'line-height-normal');
+    line-height: fn.css-var($_p, 'line-height-base');
     color: inherit;
 
     > :last-child {

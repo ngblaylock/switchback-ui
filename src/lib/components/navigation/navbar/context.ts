@@ -4,6 +4,7 @@ export interface NavbarContext {
   readonly close: () => void;
   readonly collapseId: string;
   readonly open: boolean;
+  readonly registerCollapseId: (id: string | undefined) => void;
   readonly registerToggler: (el: HTMLButtonElement | null) => void;
   readonly toggle: () => void;
 }

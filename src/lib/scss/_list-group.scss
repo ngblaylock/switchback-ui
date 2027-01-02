@@ -164,7 +164,7 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
     padding-inline: var(#{$_item-padding-x});
     font-family: fn.css-var($_p, 'font-sans');
     font-size: var(#{$_item-font-size});
-    line-height: fn.css-var($_p, 'line-height-normal');
+    line-height: fn.css-var($_p, 'line-height-base');
     text-align: start;
     text-decoration: none;
     color: var(#{$_item-color});
@@ -200,7 +200,7 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
 
   .list-group-item-description {
     font-size: fn.css-var($_p, 'list-group-description-font-size');
-    line-height: fn.css-var($_p, 'line-height-normal');
+    line-height: fn.css-var($_p, 'line-height-base');
     color: var(#{$_item-desc-color});
     margin-block-start: 0.125rem;
   }
@@ -245,7 +245,8 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
 
   // Disabled state
   .list-group-item:disabled,
-  .list-group-item[aria-disabled='true'] {
+  .list-group-item[aria-disabled='true'],
+  .list-group-item[data-disabled] {
     opacity: fn.css-var($_p, 'disabled-opacity');
     cursor: not-allowed;
     pointer-events: none;
@@ -343,5 +344,15 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
     border-block-start: var(#{$_border-width}) fn.css-var($_p, 'border-style')
       var(#{$_border-color});
     list-style: none;
+  }
+
+  @media (forced-colors: active) {
+    .list-group-item[data-active],
+    .list-group-item[aria-current='page'],
+    .list-group-item[aria-current='true'],
+    .list-group-item[aria-selected='true'] {
+      outline: 1px solid Highlight;
+      outline-offset: -1px;
+    }
   }
 }

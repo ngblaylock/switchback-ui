@@ -43,13 +43,13 @@
     <a
       bind:this={ref}
       class={classes}
-      href={disabled ? undefined : href}
-      role={disabled ? 'link' : undefined}
-      aria-current={active ? 'page' : undefined}
-      aria-disabled={disabled || undefined}
-      tabindex={disabled ? -1 : undefined}
-      onclick={handleClick}
       {...rest as Record<string, unknown>}
+      href={disabled ? undefined : href}
+      role={disabled ? 'link' : rest.role}
+      aria-current={active ? 'page' : rest['aria-current']}
+      aria-disabled={disabled ? 'true' : rest['aria-disabled']}
+      tabindex={disabled ? -1 : rest.tabindex}
+      onclick={handleClick}
     >
       {@render children?.()}
     </a>

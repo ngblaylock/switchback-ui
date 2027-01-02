@@ -23,6 +23,10 @@
 // ==========================================================================
 
 $_p: cfg.$prefix;
+$_active-role: null;
+@if cfg.$brand-role != null and map.has-key(cfg.$resolved-colors, cfg.$brand-role) {
+  $_active-role: cfg.$brand-role;
+}
 
 // Internal role-level custom properties (set by color roles, consumed by variants & row tints)
 $_role-subtle-header-bg: fn.var-name($_p, 'table-role-subtle-header-bg');
@@ -110,7 +114,11 @@ $_font-size: fn.var-name($_p, 'table-font-size');
     #{$_header-border-color}: fn.css-var($_p, 'border-color-strong');
     #{$_striped-bg}: fn.css-var($_p, 'surface-100');
     #{$_hover-bg}: fn.css-var($_p, 'surface-200');
-    #{$_active-bg}: fn.css-var($_p, 'brand-subtle');
+    @if $_active-role != null {
+      #{$_active-bg}: fn.css-var($_p, '#{$_active-role}-subtle');
+    } @else {
+      #{$_active-bg}: fn.css-var($_p, 'surface-200');
+    }
     #{$_active-color}: fn.css-var($_p, 'text');
     #{$_caption-color}: fn.css-var($_p, 'text-muted');
     #{$_padding-x}: fn.css-var($_p, 'table-padding-x-md');
@@ -344,7 +352,11 @@ $_font-size: fn.var-name($_p, 'table-font-size');
     .table {
       #{$_striped-bg}: color-mix(in oklab, #{fn.css-var($_p, 'surface-900')} 4%, transparent);
       #{$_hover-bg}: color-mix(in oklab, #{fn.css-var($_p, 'surface-900')} 9%, transparent);
-      #{$_active-bg}: color-mix(in oklab, #{fn.css-var($_p, 'brand')} 12%, transparent);
+      @if $_active-role != null {
+        #{$_active-bg}: color-mix(in oklab, #{fn.css-var($_p, $_active-role)} 12%, transparent);
+      } @else {
+        #{$_active-bg}: color-mix(in oklab, #{fn.css-var($_p, 'surface-900')} 12%, transparent);
+      }
     }
 
     .table-sticky-header {

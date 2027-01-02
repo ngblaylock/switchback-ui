@@ -59,7 +59,7 @@
     {
       "label": "🧪 Build & Check",
       "type": "shell",
-      "command": "[ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && nvm use 24; npm run check && npm run build && npm pack --dry-run",
+      "command": "[ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && nvm use 24; npm run check && npm run lint && npm test && npm run build && npm pack --dry-run",
       "group": {
         "kind": "test",
         "isDefault": true

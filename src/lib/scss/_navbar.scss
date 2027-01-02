@@ -29,7 +29,6 @@ $_solid-bg: fn.var-name($_p, 'navbar-solid-bg');
 $_solid-color: fn.var-name($_p, 'navbar-solid-color');
 $_solid-border: fn.var-name($_p, 'navbar-solid-border');
 $_solid-hover-bg: fn.var-name($_p, 'navbar-solid-hover-bg');
-$_solid-active-bg: fn.var-name($_p, 'navbar-solid-active-bg');
 $_subtle-bg: fn.var-name($_p, 'navbar-subtle-bg');
 $_subtle-color: fn.var-name($_p, 'navbar-subtle-color');
 $_subtle-border: fn.var-name($_p, 'navbar-subtle-border');
@@ -40,7 +39,6 @@ $_bg: fn.var-name($_p, 'navbar-bg');
 $_color: fn.var-name($_p, 'navbar-color');
 $_border-color: fn.var-name($_p, 'navbar-border-color');
 $_hover-bg: fn.var-name($_p, 'navbar-hover-bg');
-$_active-bg: fn.var-name($_p, 'navbar-active-bg');
 $_shadow: fn.var-name($_p, 'navbar-shadow');
 $_min-height: fn.var-name($_p, 'navbar-min-height');
 $_padding-y: fn.var-name($_p, 'navbar-padding-y');
@@ -161,7 +159,6 @@ $_focus-color: fn.var-name($_p, 'focus-color');
     #{$_color}: var(#{$_subtle-color}, #{fn.css-var($_p, 'text')});
     #{$_border-color}: var(#{$_subtle-border}, #{fn.css-var($_p, 'border-color')});
     #{$_hover-bg}: var(#{$_subtle-hover-bg}, #{fn.css-var($_p, 'bg-muted')});
-    #{$_active-bg}: fn.css-var($_p, 'surface-200');
   }
 
   .navbar-sticky {
@@ -403,7 +400,6 @@ $_focus-color: fn.var-name($_p, 'focus-color');
     #{$_solid-color}: fn.css-var($_p, 'text');
     #{$_solid-border}: fn.css-var($_p, 'border-color');
     #{$_solid-hover-bg}: fn.css-var($_p, 'bg-subtle');
-    #{$_solid-active-bg}: fn.css-var($_p, 'bg-muted');
     #{$_subtle-bg}: fn.css-var($_p, 'bg-subtle');
     #{$_subtle-color}: fn.css-var($_p, 'text');
     #{$_subtle-border}: fn.css-var($_p, 'border-color');
@@ -414,16 +410,17 @@ $_focus-color: fn.var-name($_p, 'focus-color');
     #{$_solid-color}: fn.css-var($_p, 'bg');
     #{$_solid-border}: fn.css-var($_p, 'surface-700');
     #{$_solid-hover-bg}: rgb(255 255 255 / 0.1);
-    #{$_solid-active-bg}: rgb(255 255 255 / 0.18);
     #{$_subtle-bg}: fn.css-var($_p, 'bg-muted');
     #{$_subtle-color}: fn.css-var($_p, 'text');
     #{$_subtle-border}: fn.css-var($_p, 'border-color-strong');
-    #{$_focus-color}: currentColor;
+
+    &:not(.navbar-subtle) {
+      #{$_focus-color}: currentColor;
+    }
 
     @supports (color: color-mix(in srgb, currentColor 12%, transparent)) {
       #{$_solid-border}: color-mix(in srgb, currentColor 22%, transparent);
       #{$_solid-hover-bg}: color-mix(in srgb, currentColor 10%, transparent);
-      #{$_solid-active-bg}: color-mix(in srgb, currentColor 18%, transparent);
     }
   }
 
@@ -433,24 +430,20 @@ $_focus-color: fn.var-name($_p, 'focus-color');
       #{$_solid-color}: fn.css-var($_p, '#{$role}-on');
       #{$_solid-border}: fn.css-var($_p, '#{$role}-700');
       #{$_solid-hover-bg}: rgb(255 255 255 / 0.12);
-      #{$_solid-active-bg}: rgb(255 255 255 / 0.22);
       #{$_subtle-bg}: fn.css-var($_p, '#{$role}-subtle');
       #{$_subtle-color}: fn.css-var($_p, '#{$role}-text');
       #{$_subtle-border}: fn.css-var($_p, '#{$role}-border');
       #{$_subtle-hover-bg}: fn.css-var($_p, '#{$role}-border');
-      #{$_focus-color}: currentColor;
+
+      &:not(.navbar-subtle) {
+        #{$_focus-color}: currentColor;
+      }
 
       @supports (color: color-mix(in srgb, currentColor 12%, transparent)) {
         #{$_solid-border}: color-mix(in srgb, currentColor 22%, transparent);
         #{$_solid-hover-bg}: color-mix(in srgb, currentColor 12%, transparent);
-        #{$_solid-active-bg}: color-mix(in srgb, currentColor 22%, transparent);
         #{$_subtle-hover-bg}: color-mix(in srgb, currentColor 10%, transparent);
       }
     }
-  }
-
-  // Restore theme focus color when semantic color uses subtle (light-ground) variant
-  .navbar-subtle {
-    #{$_focus-color}: fn.css-var($_p, 'link');
   }
 }

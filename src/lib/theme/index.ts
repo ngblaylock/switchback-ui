@@ -110,9 +110,13 @@ export function setTheme(theme: ThemePreference, options?: ThemeOptions): void {
       : options.storageKey;
   if (storageKey !== null) writeStorage(storageKey, theme);
 
-  window.dispatchEvent(
-    new CustomEvent<ThemeChangeDetail>(THEME_CHANGE_EVENT, { detail: { theme, resolved, target } })
-  );
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(
+      new CustomEvent<ThemeChangeDetail>(THEME_CHANGE_EVENT, {
+        detail: { theme, resolved, target }
+      })
+    );
+  }
 }
 
 /**

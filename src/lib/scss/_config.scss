@@ -734,7 +734,7 @@ $_default-avatars: (
   'font-size-sm': fn.css-var($prefix, 'font-size-xs'),
   'font-size-md': fn.css-var($prefix, 'font-size-sm'),
   'font-size-lg': fn.css-var($prefix, 'font-size-base'),
-  'font-size-xl': fn.css-var($prefix, 'font-size-xl'),
+  'font-size-xl': 1.25rem,
   'icon-size-xs': 0.875rem,
   'icon-size-sm': 1rem,
   'icon-size-md': 1.25rem,
@@ -832,7 +832,7 @@ $_default-chips: (
   'icon-size-md': fn.css-var($prefix, 'icon-size-sm'),
   'icon-size-lg': 1.125rem,
   'close-size-sm': 1.125rem,
-  'close-size-md': 1.375rem,
+  'close-size-md': 1.5rem,
   'close-size-lg': 1.625rem
 );
 $chips: () !default;
@@ -912,7 +912,6 @@ $_default-navbars: (
   'link-font-weight': fn.css-var($prefix, 'font-weight-medium'),
   'link-padding-x': fn.css-var($prefix, 'spacer-3'),
   'link-padding-y': fn.css-var($prefix, 'spacer-2'),
-  'link-radius': fn.css-var($prefix, 'radius-md'),
   'min-height-lg': 68px,
   'min-height-md': 56px,
   'min-height-sm': 44px,

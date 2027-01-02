@@ -29,6 +29,7 @@ $_color: fn.var-name($_p, 'card-color');
 $_border-color: fn.var-name($_p, 'card-border-color');
 $_section-border: fn.var-name($_p, 'card-section-border');
 $_shadow: fn.var-name($_p, 'card-shadow');
+$_focus-color: fn.var-name($_p, 'focus-color');
 
 @layer switchback.components {
   .card {
@@ -179,6 +180,7 @@ $_shadow: fn.var-name($_p, 'card-shadow');
     #{$_subtle-color}: fn.css-var($_p, 'surface');
     #{$_subtle-border}: fn.css-var($_p, 'surface-700');
     #{$_subtle-section-border}: fn.css-var($_p, 'surface-700');
+    #{$_focus-color}: currentColor;
 
     a:not(.button) {
       color: inherit;
@@ -196,8 +198,12 @@ $_shadow: fn.var-name($_p, 'card-shadow');
       #{$_subtle-border}: fn.css-var($_p, '#{$role}-border');
       #{$_subtle-section-border}: fn.css-var($_p, '#{$role}-border');
 
-      &:not(.card-subtle) a:not(.button) {
-        color: inherit;
+      &:not(.card-subtle) {
+        #{$_focus-color}: currentColor;
+
+        a:not(.button) {
+          color: inherit;
+        }
       }
     }
   }

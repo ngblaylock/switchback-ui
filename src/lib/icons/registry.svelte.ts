@@ -2,6 +2,7 @@ import type { IconConfig, IconData, IconSlotName } from '../types/icon.js';
 import { BUILTIN_ICONS, isBuiltinSlot } from './builtins.js';
 import { extractIconFromCollection, type IconifyCollectionData } from './extract.js';
 import { getPresetSlotIcon } from './presets.js';
+import { sanitizeSvgBody } from './sanitize.js';
 
 interface InternalIconConfig {
   apiUrl: string;
@@ -196,6 +197,13 @@ const pendingFetches = new Set<string>();
 const failedFetches = new Set<string>();
 const warnedDevIcons = new Set<string>();
 
+function sanitizeFallbackIcon(data: IconData): IconData {
+  const sanitizedBody = config.sanitizeSvg
+    ? config.sanitizeSvg(data.body)
+    : sanitizeSvgBody(data.body);
+  return sanitizedBody === data.body ? data : { ...data, body: sanitizedBody };
+}
+
 /**
  * Fallback loader for dynamic icon names not discovered by static scanning:
  * - In `vite dev` (when `switchback-ui/vite` middleware is active): queries `/__switchback/icon`
@@ -237,7 +245,7 @@ export function requestFallbackIcon(rawName: string): void {
       })
       .then((data) => {
         if (data && typeof data.body === 'string') {
-          registerIcons({ [qualified]: data });
+          registerIcons({ [qualified]: sanitizeFallbackIcon(data) });
         } else {
           failedFetches.add(qualified);
         }
@@ -265,10 +273,7 @@ export function requestFallbackIcon(rawName: string): void {
     .then((json) => {
       const data = json ? extractIconFromCollection(json, iconName) : null;
       if (data) {
-        const sanitized = config.sanitizeSvg
-          ? { ...data, body: config.sanitizeSvg(data.body) }
-          : data;
-        registerIcons({ [qualified]: sanitized });
+        registerIcons({ [qualified]: sanitizeFallbackIcon(data) });
       } else {
         failedFetches.add(qualified);
       }

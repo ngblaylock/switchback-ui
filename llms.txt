@@ -18,6 +18,7 @@ Peer requirement: `svelte ^5.0.0` (`shiki` and `vite` are optional peers).
 - `switchback-ui/css` — Precompiled CSS (`switchback.css`)
 - `switchback-ui/css/min` — Minified precompiled CSS (`switchback.min.css`)
 - `switchback-ui/scss` — Single Sass entry point (`@use 'switchback-ui/scss' with (...)`)
+- `switchback-ui/theme` — Runtime theme helpers (`getTheme`, `setTheme`, `onThemeChange`, `resolveTheme`, `applyTheme`)
 - `switchback-ui/vite` — Optional Vite plugin (build-time Iconify preloading, opt-in `S*` auto-imports, default props, type overrides, locale/RTL, Shiki `<Debug>`)
 - `switchback-ui/llms.txt` — This file
 
@@ -86,10 +87,16 @@ export default defineConfig({
 - `Button` — `as`, `children`, `class`, `color` (`'surface'` default, `'inverse'`, semantic roles), `disabled`, `href`, `loading`, `ref` (`$bindable`), `size` (`'sm' | 'md' | 'lg'`), `variant` (`'solid' | 'outline' | 'ghost'`). Defaults to `type="button"`.
 - `IconButton` — Same orthogonal styling/polymorphic API as `Button`, with required `icon: IconName | IconData` and `label: string` (`aria-label`). Disallows `children`. Hides icon underneath the spinner when `loading`.
 
-- `ThemeSwitcher` — `children` (`Snippet<[{ active, icon, label, theme }]>`), `class`, `color`, `icons`, `label`, `labels`, `mode` (`'cycle'` default | `'segmented'` | `'toggle'`), `onchange`, `ref`, `size`, `storageKey` (`'switchback-theme'`, `null` disables), `target` (defaults to `<html>`), `themes` (`['light','dark','system']`), `value` (`$bindable`), `variant` (`'ghost'` default). Writes `data-theme`, `data-theme-preference`, `data-theme-resolved`. To avoid a theme flash, inline the init script from the docs in `<head>` before hydration.
-
 ### Data Display
+- `Accordion` (`Accordion.Item`, `Accordion.Trigger`, `Accordion.Panel`) — `as`, `children`, `class`, `color` (`'surface'` default, `'inverse'`, semantic roles), `expandedIcon`, `icon` (`'chevron-down'` default), `ref`, `single`, `size` (`'sm' | 'md' | 'lg'`), `variant` (`'subtle'` default | `'solid'`). Flush by default; compose inside `<Card>` for a bordered container. Supports `open` (`$bindable`), `value`, `disabled`, heading `level`, and arrow-key roving focus.
+- `Badge` — `as`, `children`, `class`, `color` (`'surface'` default, `'inverse'`, semantic roles), `dot`, `pill`, `ref`, `size` (`'sm' | 'md' | 'lg'`), `variant` (`'solid'` default | `'subtle'` | `'outline'`).
 - `Card` (`Card.Header`, `Card.Body`, `Card.Footer`, `Card.Media`) — `as`, `children`, `class`, `color` (`'surface'` default, `'inverse'`, semantic roles), `elevation` (`0`–`4`), `href`, `ref`, `variant` (`'solid'` default | `'subtle'`). `Card.Footer` is a horizontal flex row (`--s-card-footer-gap`). Subcomponents accept `as`, `children`, `class`, `ref`.
+- `Chip` — `as`, `children`, `class`, `color` (`'surface'` default, `'inverse'`, semantic roles), `disabled`, `dismissLabel` (`'Remove'`), `href`, `onclick`, `ondismiss`, `ref`, `selected` (`$bindable`), `size` (`'sm' | 'md' | 'lg'`), `variant` (`'solid'` default | `'subtle'` | `'outline'`).
+- `ListGroup` (`ListGroup.Item`, `ListGroup.Header`, `ListGroup.Divider`) — `as`, `children`, `class`, `color` (`'surface'` default, `'inverse'`, semantic roles), `flush`, `numbered`, `ref`, `size` (`'sm' | 'md' | 'lg'`), `variant` (`'subtle'` default | `'solid'`). `ListGroup.Item` supports `active`, `as`, `color`, `description`, `disabled`, `href`, `leading`, `trailing`, `variant`.
+- `Table` — `borders` (`'horizontal'` default | `'bordered'` | `'borderless'`), `captionSide` (`'top' | 'bottom'`), `children`, `class`, `color` (`'surface'` default, `'inverse'`, semantic roles), `hover`, `ref`, `responsive` (`true` default), `size` (`'sm' | 'md' | 'lg'`), `stickyHeader`, `striped` (`boolean | 'columns'`), `variant` (`'subtle'` default | `'solid'`).
+
+### Feedback
+- `Alert` — `as`, `children`, `class`, `color` (`'surface'` default, `'inverse'`, semantic roles), `dismissible`, `dismissLabel` (`'Dismiss'`), `icon` (`IconSource | false`, auto-set for `danger`/`info`/`success`/`warning`), `ondismiss`, `open` (`$bindable`), `ref`, `title`.
 
 ### Layout
 - `Container` — `as`, `cap` (`.container-cap-<bp>`), `fluid` (`boolean | Breakpoint`), `ref`.
@@ -100,7 +107,14 @@ export default defineConfig({
 - `Spacer` — `as`, `class`, `ref` (empty `flex: 1 1 auto` filler with `aria-hidden="true"`, disallows `children`).
 
 ### Media
+- `AspectRatio` — `as`, `children`, `class`, `fit` (`'cover' | 'contain' | 'fill' | 'none'`), `ratio` (preset `'1/1' | '4/3' | '3/2' | '16/9' | '21/9' | '9/16'` or number/CSS ratio string), `ref`.
+- `Avatar` / `AvatarGroup` — `Avatar`: `alt`, `as`, `children`, `class`, `color` (`'surface'` default, `'inverse'`, semantic roles), `label`, `loading`, `onimageerror`, `ref`, `shape` (`'circle'` default | `'square'`), `size` (`'xs' | 'sm' | 'md' | 'lg' | 'xl'`), `src`, `variant` (`'solid'` default | `'subtle'` | `'outline'`). `AvatarGroup`: `as`, `children`, `class`, `ref`, `size`.
 - `Icon` — `flip` (`'horizontal' | 'vertical' | 'both'`), `label` (omitted = `aria-hidden="true"`, provided = `role="img"` + `aria-label`), `name` (`IconName | IconData`), `ref`, `rotate` (`90 | 180 | 270`), `rtlFlip`, `size` (`'xs' | 'sm' | 'md' | 'lg' | 'xl' | number | string`), `spin`.
+
+### Navigation
+- `Breadcrumb` (`Breadcrumb.Item`) — `children`, `class`, `label` (`'Breadcrumb'`), `ref`, `separator` (`'/'` default, string or `Snippet`), `size` (`'sm' | 'md' | 'lg'`), `wrap`. `Breadcrumb.Item` supports `current` (`aria-current="page"`), `disabled`, `href`, `onclick`, `ref`.
+- `Navbar` (`Navbar.Brand`, `Navbar.Toggler`, `Navbar.Collapse`, `Navbar.Nav`, `Navbar.Link`, `Navbar.Text`) — `as` (`'nav'` default), `bordered`, `children`, `class`, `color` (`'surface'` default, `'inverse'`, semantic roles), `elevation` (`0`–`4`), `expand` (`'lg'` default | `Breakpoint | boolean`), `label` (`'Main navigation'`), `open` (`$bindable`), `placement` (`'static' | 'sticky' | 'fixed-top'`), `publishOffset`, `ref`, `size` (`'sm' | 'md' | 'lg'`), `variant` (`'solid'` default | `'subtle'`).
+- `ThemeSwitcher` — `children` (`Snippet<[{ active, icon, label, theme }]>`), `class`, `color`, `icons`, `label`, `labels`, `mode` (`'cycle'` default | `'segmented'` | `'toggle'`), `onchange`, `ref`, `size`, `storageKey` (`'switchback-theme'`, `null` disables), `target` (defaults to `<html>`), `themes` (`['light','dark','system']`), `value` (`$bindable`), `variant` (`'ghost'` default). Writes `data-theme`, `data-theme-preference`, `data-theme-resolved`. To avoid a theme flash, inline the init script from the docs in `<head>` before hydration.
 
 ### Developer Tools (hidden outside dev unless `alwaysShow`)
 - `Debug` — `alwaysShow`, `data`, `highlighter`, `icon`, `maxHeight`, `ref`, `shikiTheme`, `title`.

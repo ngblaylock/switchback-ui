@@ -4,6 +4,7 @@ import type { IconSource } from '../../../types/icon.js';
 export interface AccordionContext {
   readonly expandedIcon: IconSource | undefined;
   readonly icon: IconSource | null;
+  readonly id: string;
   readonly registerItem: (id: string, close: () => void) => () => void;
   readonly registerTrigger: (id: string, el: HTMLButtonElement | null) => void;
   readonly single: boolean;

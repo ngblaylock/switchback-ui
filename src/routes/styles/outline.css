@@ -4,6 +4,26 @@
    come directly from `src/lib/scss/index.scss`.
    ========================================================================== */
 
+/* Skip Link & Header Landmark */
+.skip-link:focus-visible {
+  position: fixed;
+  inset-block-start: var(--s-spacer-2);
+  inset-inline-start: var(--s-spacer-2);
+  z-index: calc(var(--s-z-tooltip) + 1);
+  padding-block: var(--s-spacer-2);
+  padding-inline: var(--s-spacer-4);
+  border-radius: var(--s-radius-md);
+  background-color: var(--s-brand);
+  color: var(--s-brand-on);
+  font-weight: var(--s-font-weight-semibold);
+  text-decoration: none;
+  box-shadow: var(--s-elevation-2);
+}
+
+.site-header {
+  display: contents;
+}
+
 /* Brand Logo */
 .brand-logo {
   inline-size: 1.65rem;
@@ -38,15 +58,9 @@
   min-inline-size: 0;
 }
 
-.sidebar-list,
 .toc-list {
   list-style: none;
   padding-inline-start: 0;
-}
-
-.sidebar-component-list {
-  padding-inline-start: var(--s-spacer-4);
-  margin-block-end: var(--s-spacer-3);
 }
 
 /* Minimal Swatch Strip & Wireframe Placeholders */

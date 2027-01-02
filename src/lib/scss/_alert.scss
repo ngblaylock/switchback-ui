@@ -22,6 +22,7 @@ $_icon-color: fn.var-name($_p, 'alert-icon-color');
 $_close-hover-bg: fn.var-name($_p, 'alert-close-hover-bg');
 $_accent-width: fn.var-name($_p, 'alert-accent-width');
 $_radius: fn.var-name($_p, 'alert-radius');
+$_focus-color: fn.var-name($_p, 'focus-color');
 $_lib-icon-size: fn.var-name($_p, 'icon-size');
 
 @layer switchback.components {
@@ -172,6 +173,7 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
     #{$_color}: fn.css-var($_p, 'surface');
     #{$_accent-color}: fn.css-var($_p, 'surface-400');
     #{$_icon-color}: fn.css-var($_p, 'surface');
+    #{$_focus-color}: currentColor;
   }
 
   @each $role, $_ in cfg.$resolved-colors {
@@ -180,6 +182,13 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
       #{$_color}: fn.css-var($_p, '#{$role}-text');
       #{$_accent-color}: fn.css-var($_p, $role);
       #{$_icon-color}: fn.css-var($_p, '#{$role}-text');
+    }
+  }
+
+  @media (forced-colors: active) {
+    .alert {
+      border: 1px solid CanvasText;
+      border-inline-start-width: 4px;
     }
   }
 }

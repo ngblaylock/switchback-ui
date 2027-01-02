@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { writeDeclarationFile } from './dts.js';
@@ -18,6 +19,8 @@ export interface ComponentsPluginInput {
   types?: SwitchbackTypesOptions;
 }
 
+const VALID_AUTO_IMPORT_PREFIX = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
+
 export function resolveComponentsOptions(input: ComponentsPluginInput): ResolvedComponentsOptions {
   const autoImportConfig = input.autoImport;
   let autoImportPrefix: string | false = false;
@@ -27,6 +30,11 @@ export function resolveComponentsOptions(input: ComponentsPluginInput): Resolved
     autoImportPrefix = 'S';
   } else if (autoImportConfig && typeof autoImportConfig === 'object') {
     const rawPrefix = autoImportConfig.prefix?.trim();
+    if (rawPrefix && !VALID_AUTO_IMPORT_PREFIX.test(rawPrefix)) {
+      throw new Error(
+        `[switchback-ui/vite] Invalid autoImport.prefix "${rawPrefix}": must be a valid JavaScript identifier prefix.`
+      );
+    }
     autoImportPrefix = rawPrefix ? rawPrefix : 'S';
     richText = autoImportConfig.richText !== false;
   }
@@ -50,6 +58,17 @@ export function resolveComponentsOptions(input: ComponentsPluginInput): Resolved
   };
 }
 
+function isSwitchbackOwnRepo(root: string): boolean {
+  try {
+    const pkgPath = path.join(root, 'package.json');
+    if (!fs.existsSync(pkgPath)) return false;
+    const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8')) as { name?: unknown };
+    return pkg.name === 'switchback-ui';
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Vite plugin handling:
  * - Opt-in `S*` auto-importing for Switchback UI components (no `globalDir`)
@@ -59,6 +78,7 @@ export function resolveComponentsOptions(input: ComponentsPluginInput): Resolved
 export function createComponentsPlugin(input: ComponentsPluginInput): Plugin {
   const resolved = resolveComponentsOptions(input);
   let projectRoot = process.cwd();
+  let isSelfRepo = false;
   let components: Map<string, SwitchbackComponentSource> = new Map();
 
   return {
@@ -67,6 +87,7 @@ export function createComponentsPlugin(input: ComponentsPluginInput): Plugin {
 
     configResolved(config) {
       projectRoot = config.root;
+      isSelfRepo = isSwitchbackOwnRepo(projectRoot);
       if (resolved.autoImportPrefix !== false) {
         components = scanSwitchbackComponents(projectRoot, { richText: resolved.richText });
       }
@@ -80,12 +101,14 @@ export function createComponentsPlugin(input: ComponentsPluginInput): Plugin {
       }
 
       // Never self-transform Switchback UI's own library component sources
-      const normalized = path.normalize(cleanId);
-      const selfLibComponentsDir = path.normalize(
-        path.resolve(projectRoot, 'src', 'lib', 'components')
-      );
-      if (normalized.startsWith(selfLibComponentsDir + path.sep)) {
-        return;
+      if (isSelfRepo) {
+        const normalized = path.normalize(cleanId);
+        const selfLibComponentsDir = path.normalize(
+          path.resolve(projectRoot, 'src', 'lib', 'components')
+        );
+        if (normalized.startsWith(selfLibComponentsDir + path.sep)) {
+          return;
+        }
       }
 
       // Skip virtual modules (style blocks, ?raw, ?url, ?inline, ?worker, ?svelte)

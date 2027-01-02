@@ -7,6 +7,7 @@ import {
   resolveIcon,
   resolveQualifiedIconName
 } from '../src/lib/icons/registry.svelte.js';
+import { sanitizeSvgBody } from '../src/lib/icons/sanitize.js';
 import {
   createIconsPlugin,
   isValidIconPrefix,
@@ -179,5 +180,26 @@ describe('dev icon path traversal protection', () => {
     await handler?.({ url: '/?name=../../../foo:bar' }, res);
     expect(res.statusCode).toBe(400);
     expect(res.body).toBe('Invalid icon name');
+  });
+});
+
+describe('sanitizeSvgBody', () => {
+  it('strips active elements, event handlers, and dangerous URI schemes while keeping safe SVG', () => {
+    const dirty =
+      '<!-- comment --><script>alert(1)</script><foreignObject><div>x</div></foreignObject>' +
+      '<iframe src="https://evil.example"></iframe>' +
+      '<path d="M0 0" onload="alert(1)" onClick=\'evil()\'/>' +
+      '<a href="javascript:alert(1)" xlink:href="data:text/html;base64,abc"><use href="#clip0"/></a>';
+
+    const clean = sanitizeSvgBody(dirty);
+    expect(clean).not.toMatch(/<script/i);
+    expect(clean).not.toMatch(/<foreignObject/i);
+    expect(clean).not.toMatch(/<iframe/i);
+    expect(clean).not.toMatch(/onload/i);
+    expect(clean).not.toMatch(/onclick/i);
+    expect(clean).not.toMatch(/javascript:/i);
+    expect(clean).not.toMatch(/data:/i);
+    expect(clean).toContain('<path d="M0 0"/>');
+    expect(clean).toContain('<use href="#clip0"/>');
   });
 });

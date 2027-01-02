@@ -126,8 +126,8 @@
       bind:this={ref}
       class={classes}
       aria-current={resolvedAriaCurrent}
-      aria-disabled={disabled ? 'true' : elementRest['aria-disabled']}
       data-active={active ? '' : undefined}
+      data-disabled={disabled ? '' : undefined}
       {...elementRest}
     >
       {@render itemContent()}

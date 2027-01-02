@@ -5,33 +5,17 @@
   import { bottomDocGroups, componentGroups, getPager, topDocGroups } from './navigation';
   import { createTocContext } from './toc.svelte';
 
-  let { children }: LayoutProps = $props();
+  let { children, data }: LayoutProps = $props();
 
   const toc = createTocContext();
   const pager = $derived(getPager(page.url.pathname));
-
-  const docMarkdown = import.meta.glob('/src/routes/docs/**/+page.md', {
-    query: '?raw',
-    import: 'default',
-    eager: true
-  }) as Record<string, string>;
-
-  const pageStatusByHref: Record<string, string> = {};
-  for (const [filePath, source] of Object.entries(docMarkdown)) {
-    const href = filePath.replace(/^\/src\/routes/, '').replace(/\/\+page\.md$/, '');
-    const frontmatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-    const statusMatch = frontmatter?.[1].match(/^status:\s*(.+)$/m);
-    if (statusMatch) {
-      pageStatusByHref[href] = statusMatch[1].trim();
-    }
-  }
 
   function getNavBadge(href: string): {
     label: string;
     color: 'info' | 'surface' | 'warning';
     variant: 'outline' | 'subtle';
   } | null {
-    const status = pageStatusByHref[href];
+    const status = data.pageStatusByHref[href];
     if (!status) {
       return { label: 'TODO', color: 'warning', variant: 'subtle' };
     }
@@ -49,99 +33,100 @@
   <aside
     id="docs-sidebar"
     class="docs-sidebar"
-    aria-label="Documentation navigation"
   >
-    {#each topDocGroups as group}
-      <ListGroup
-        as="div"
-        size="sm"
-        class="mb-4"
-      >
-        <ListGroup.Header>{group.title}</ListGroup.Header>
-        {#each group.items as item}
-          <ListGroup.Item
-            href={item.href}
-            active={page.url.pathname === item.href}
-          >
-            {item.label}
-            {#if getNavBadge(item.href)}
-              <Spacer />
-              <Badge
-                color={getNavBadge(item.href)!.color}
-                variant={getNavBadge(item.href)!.variant}
-                size="sm"
-              >
-                {getNavBadge(item.href)!.label}
-              </Badge>
-            {/if}
-          </ListGroup.Item>
-        {/each}
-      </ListGroup>
-    {/each}
-
-    <ListGroup
-      as="div"
-      size="sm"
-      class="mb-4"
-    >
-      <ListGroup.Header>Components</ListGroup.Header>
-      <ListGroup.Item
-        href="/docs/components"
-        active={page.url.pathname === '/docs/components'}
-      >
-        All Components
-      </ListGroup.Item>
-
-      {#each componentGroups as group}
-        <ListGroup.Header>{group.title}</ListGroup.Header>
-        {#each group.items as comp}
-          <ListGroup.Item
-            href={`/docs/components/${comp.slug}`}
-            active={page.url.pathname === `/docs/components/${comp.slug}`}
-          >
-            {comp.name}
-            {#if getNavBadge(`/docs/components/${comp.slug}`)}
-              <Spacer />
-              <Badge
-                color={getNavBadge(`/docs/components/${comp.slug}`)!.color}
-                variant={getNavBadge(`/docs/components/${comp.slug}`)!.variant}
-                size="sm"
-              >
-                {getNavBadge(`/docs/components/${comp.slug}`)!.label}
-              </Badge>
-            {/if}
-          </ListGroup.Item>
-        {/each}
+    <nav aria-label="Documentation navigation">
+      {#each topDocGroups as group}
+        <ListGroup
+          as="div"
+          size="sm"
+          class="mb-4"
+        >
+          <ListGroup.Header>{group.title}</ListGroup.Header>
+          {#each group.items as item}
+            <ListGroup.Item
+              href={item.href}
+              active={page.url.pathname === item.href}
+            >
+              {item.label}
+              {#if getNavBadge(item.href)}
+                <Spacer />
+                <Badge
+                  color={getNavBadge(item.href)!.color}
+                  variant={getNavBadge(item.href)!.variant}
+                  size="sm"
+                >
+                  {getNavBadge(item.href)!.label}
+                </Badge>
+              {/if}
+            </ListGroup.Item>
+          {/each}
+        </ListGroup>
       {/each}
-    </ListGroup>
 
-    {#each bottomDocGroups as group}
       <ListGroup
         as="div"
         size="sm"
         class="mb-4"
       >
-        <ListGroup.Header>{group.title}</ListGroup.Header>
-        {#each group.items as item}
-          <ListGroup.Item
-            href={item.href}
-            active={page.url.pathname === item.href}
-          >
-            {item.label}
-            {#if getNavBadge(item.href)}
-              <Spacer />
-              <Badge
-                color={getNavBadge(item.href)!.color}
-                variant={getNavBadge(item.href)!.variant}
-                size="sm"
-              >
-                {getNavBadge(item.href)!.label}
-              </Badge>
-            {/if}
-          </ListGroup.Item>
+        <ListGroup.Header>Components</ListGroup.Header>
+        <ListGroup.Item
+          href="/docs/components"
+          active={page.url.pathname === '/docs/components'}
+        >
+          All Components
+        </ListGroup.Item>
+
+        {#each componentGroups as group}
+          <ListGroup.Header>{group.title}</ListGroup.Header>
+          {#each group.items as comp}
+            <ListGroup.Item
+              href={`/docs/components/${comp.slug}`}
+              active={page.url.pathname === `/docs/components/${comp.slug}`}
+            >
+              {comp.name}
+              {#if getNavBadge(`/docs/components/${comp.slug}`)}
+                <Spacer />
+                <Badge
+                  color={getNavBadge(`/docs/components/${comp.slug}`)!.color}
+                  variant={getNavBadge(`/docs/components/${comp.slug}`)!.variant}
+                  size="sm"
+                >
+                  {getNavBadge(`/docs/components/${comp.slug}`)!.label}
+                </Badge>
+              {/if}
+            </ListGroup.Item>
+          {/each}
         {/each}
       </ListGroup>
-    {/each}
+
+      {#each bottomDocGroups as group}
+        <ListGroup
+          as="div"
+          size="sm"
+          class="mb-4"
+        >
+          <ListGroup.Header>{group.title}</ListGroup.Header>
+          {#each group.items as item}
+            <ListGroup.Item
+              href={item.href}
+              active={page.url.pathname === item.href}
+            >
+              {item.label}
+              {#if getNavBadge(item.href)}
+                <Spacer />
+                <Badge
+                  color={getNavBadge(item.href)!.color}
+                  variant={getNavBadge(item.href)!.variant}
+                  size="sm"
+                >
+                  {getNavBadge(item.href)!.label}
+                </Badge>
+              {/if}
+            </ListGroup.Item>
+          {/each}
+        </ListGroup>
+      {/each}
+    </nav>
   </aside>
 
   <div class="docs-content">
@@ -220,20 +205,21 @@
         <Col
           as="aside"
           span={{ lg: 3 }}
-          aria-label="On this page"
         >
-          <h2 class="h6 text-uppercase mb-2">On this page</h2>
-          {#if toc.items.length > 0}
-            <ul class="toc-list mb-0">
-              {#each toc.items as item}
-                <li>
-                  <a href={`#${item.id}`}>{item.label}</a>
-                </li>
-              {/each}
-            </ul>
-          {:else}
-            <p class="text-sm">No sections yet.</p>
-          {/if}
+          <nav aria-label="On this page">
+            <h2 class="h6 text-uppercase mb-2">On this page</h2>
+            {#if toc.items.length > 0}
+              <ul class="toc-list mb-0">
+                {#each toc.items as item}
+                  <li>
+                    <a href={`#${item.id}`}>{item.label}</a>
+                  </li>
+                {/each}
+              </ul>
+            {:else}
+              <p class="text-sm">No sections yet.</p>
+            {/if}
+          </nav>
         </Col>
       </Row>
     </Container>

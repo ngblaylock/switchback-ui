@@ -21,7 +21,8 @@
   }: NavbarProps = $props();
 
   const uid = $props.id();
-  const collapseId = `s-navbar-collapse-${uid}`;
+  const defaultCollapseId = `s-navbar-collapse-${uid}`;
+  let customCollapseId = $state<string | undefined>(undefined);
   let togglerRef: HTMLButtonElement | null = null;
 
   function close(): void {
@@ -32,16 +33,23 @@
     open = !open;
   }
 
+  function registerCollapseId(id: string | undefined): void {
+    customCollapseId = id;
+  }
+
   function registerToggler(el: HTMLButtonElement | null): void {
     togglerRef = el;
   }
 
   setNavbarContext({
     close,
-    collapseId,
+    get collapseId() {
+      return customCollapseId ?? defaultCollapseId;
+    },
     get open() {
       return open;
     },
+    registerCollapseId,
     registerToggler,
     toggle
   });

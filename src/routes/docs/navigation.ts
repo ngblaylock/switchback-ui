@@ -202,14 +202,6 @@ export const componentGroups: ComponentGroup[] = [
           'Dev-only JSON state inspector rendering plain monospace text by default and progressively enhancing with optional peer shiki when installed (hidden outside dev unless alwaysShow is set).'
       },
       {
-        name: 'Media Query Helper',
-        slug: 'dev-mq-helper',
-        group: 'Developer Tools',
-        aliases: ['DevMqHelper'],
-        summary:
-          'Dev-only active breakpoint pill synced to Switchback Sass breakpoints (hidden outside dev unless alwaysShow is set).'
-      },
-      {
         name: 'Dev Notes',
         slug: 'dev-note',
         group: 'Developer Tools',
@@ -224,6 +216,14 @@ export const componentGroups: ComponentGroup[] = [
         aliases: ['DevToolbar'],
         summary:
           'Dev-only collapsible sticky bar coordinating --s-dev-toolbar-offset with custom child actions (hidden outside dev unless alwaysShow is set).'
+      },
+      {
+        name: 'Media Query Helper',
+        slug: 'dev-mq-helper',
+        group: 'Developer Tools',
+        aliases: ['DevMqHelper'],
+        summary:
+          'Dev-only active breakpoint pill synced to Switchback Sass breakpoints (hidden outside dev unless alwaysShow is set).'
       }
     ]
   },
@@ -501,20 +501,20 @@ export const componentGroups: ComponentGroup[] = [
           'Accessible hierarchical breadcrumb trail (Breadcrumb, Breadcrumb.Item) with / default separator, single-line horizontal scroll with edge fade (opt-in wrap), and aria-current="page".'
       },
       {
-        name: 'Navs',
-        slug: 'nav',
-        group: 'Navigation & Shells',
-        aliases: ['Nav'],
-        summary:
-          'Flexible navigation list primitive for horizontal bars, pills, and vertical menus.'
-      },
-      {
         name: 'Navbars',
         slug: 'navbar',
         group: 'Navigation & Shells',
         aliases: ['Navbar', 'Topbar', 'Header', 'Navigation Bar', 'AppBar'],
         summary:
           'Responsive compound top bar (Navbar, Brand, Toggler, Collapse, Nav, Link, Text) with inline mobile collapse, orthogonal colors, sticky/fixed placement, and --s-navbar-offset coordination.'
+      },
+      {
+        name: 'Navs',
+        slug: 'nav',
+        group: 'Navigation & Shells',
+        aliases: ['Nav'],
+        summary:
+          'Flexible navigation list primitive for horizontal bars, pills, and vertical menus.'
       },
       {
         name: 'Side Nav',
@@ -532,19 +532,19 @@ export const componentGroups: ComponentGroup[] = [
         summary: 'Multi-step progress and workflow navigation component.'
       },
       {
-        name: 'Tabs',
-        slug: 'tab',
-        group: 'Navigation & Shells',
-        aliases: ['Tab'],
-        summary: 'Accessible tablist and panels with WCAG 2.2 arrow-key navigation.'
-      },
-      {
         name: 'Table of Contents',
         slug: 'table-of-contents',
         group: 'Navigation & Shells',
         aliases: ['TableOfContents', 'TOC', 'On This Page', 'Scrollspy'],
         summary:
           'In-page heading navigation with nested depth, IntersectionObserver scrollspy tracking, and aria-current="location" (built on a reusable Svelte 5 scrollspy attachment).'
+      },
+      {
+        name: 'Tabs',
+        slug: 'tab',
+        group: 'Navigation & Shells',
+        aliases: ['Tab'],
+        summary: 'Accessible tablist and panels with WCAG 2.2 arrow-key navigation.'
       },
       {
         name: 'Theme Switcher',

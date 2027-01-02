@@ -11,6 +11,11 @@
   }: NavbarCollapseProps = $props();
 
   const ctx = getNavbarContext();
+
+  $effect(() => {
+    ctx?.registerCollapseId(id);
+    return () => ctx?.registerCollapseId(undefined);
+  });
 </script>
 
 <div

@@ -54,6 +54,7 @@ $_gap: fn.var-name($_p, 'chip-gap');
 $_icon-size: fn.var-name($_p, 'chip-icon-size');
 $_close-size: fn.var-name($_p, 'chip-close-size');
 $_close-hover-bg: fn.var-name($_p, 'chip-close-hover-bg');
+$_focus-color: fn.var-name($_p, 'focus-color');
 $_lib-icon-size: fn.var-name($_p, 'icon-size');
 
 @layer switchback.components {
@@ -150,10 +151,12 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
       #{$_hover-bg}: var(#{$_solid-active-bg});
       #{$_hover-color}: var(#{$_solid-active-color});
       #{$_hover-border-color}: var(#{$_solid-active-border});
+      #{$_focus-color}: currentColor;
     }
 
     &:disabled,
-    &[aria-disabled='true'] {
+    &[aria-disabled='true'],
+    &[data-disabled] {
       opacity: fn.css-var($_p, 'disabled-opacity');
       cursor: not-allowed;
     }
@@ -208,6 +211,7 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
 
   // Trailing dismiss button
   .chip-close {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -224,6 +228,14 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
     transition:
       background-color fn.css-var($_p, 'duration-fast') fn.css-var($_p, 'ease-standard'),
       opacity fn.css-var($_p, 'duration-fast') fn.css-var($_p, 'ease-standard');
+
+    // Guarantee a 24x24px minimum hit target (WCAG 2.5.8) even on compact chips
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: min(0px, calc((100% - 1.5rem) / 2));
+      inset-inline: min(0px, calc((100% - 1.5rem) / 2));
+    }
 
     .chip-has-action & {
       margin-inline-end: calc(var(#{$_padding-x}) * 0.45);
@@ -339,6 +351,10 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
     #{$_outline-hover-bg}: fn.css-var($_p, 'surface-100');
     #{$_outline-hover-border}: fn.css-var($_p, 'surface-900');
     #{$_close-hover-bg}: fn.css-var($_p, 'surface-700');
+
+    &:not(.chip-outline) {
+      #{$_focus-color}: currentColor;
+    }
   }
 
   @each $role, $_ in cfg.$resolved-colors {
@@ -354,17 +370,31 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
       #{$_subtle-bg}: fn.css-var($_p, '#{$role}-subtle');
       #{$_subtle-color}: fn.css-var($_p, '#{$role}-text');
       #{$_subtle-border}: fn.css-var($_p, '#{$role}-border');
-      #{$_subtle-hover-bg}: fn.css-var($_p, '#{$role}-border');
+      #{$_subtle-hover-bg}: fn.css-var($_p, '#{$role}-subtle');
       #{$_subtle-hover-border}: fn.css-var($_p, '#{$role}-text');
       #{$_outline-color}: fn.css-var($_p, '#{$role}-text');
       #{$_outline-border}: fn.css-var($_p, '#{$role}-text');
       #{$_outline-hover-bg}: fn.css-var($_p, '#{$role}-subtle');
       #{$_outline-hover-border}: fn.css-var($_p, $role);
       #{$_close-hover-bg}: fn.css-var($_p, '#{$role}-border');
+
+      &:not(.chip-subtle):not(.chip-outline) {
+        #{$_focus-color}: currentColor;
+      }
     }
   }
 
   @supports (color: color-mix(in oklab, red, white)) {
+    @each $role, $_ in cfg.$resolved-colors {
+      .chip-#{$role} {
+        #{$_subtle-hover-bg}: color-mix(
+          in oklab,
+          #{fn.css-var($_p, '#{$role}-subtle')} 90%,
+          #{fn.css-var($_p, $role)}
+        );
+      }
+    }
+
     .chip-close:hover:not(:disabled) {
       background-color: color-mix(in oklab, currentColor 18%, transparent);
     }

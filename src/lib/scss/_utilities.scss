@@ -87,98 +87,102 @@ $_surface-steps: (100, 200, 300, 400, 500, 600, 700, 800, 900);
 
     // Responsive gap utilities (unified across .row, Stack, Grid, and flex/grid containers;
     // .gap-* and .gap-x-* also update --s-gap-x so .row column calc() widths stay in sync)
-    $_gap-x-name: fn.var-name(cfg.$prefix, 'gap-x');
+    @if mx.utility-enabled('spacing') {
+      $_gap-x-name: fn.var-name(cfg.$prefix, 'gap-x');
 
-    @each $breakpoint in map.keys(cfg.$resolved-breakpoints) {
-      $bp-prefix: fn.breakpoint-prefix($breakpoint, cfg.$resolved-breakpoints);
+      @each $breakpoint in map.keys(cfg.$resolved-breakpoints) {
+        $bp-prefix: fn.breakpoint-prefix($breakpoint, cfg.$resolved-breakpoints);
 
-      @include mx.media-up($breakpoint) {
-        @each $step, $raw in cfg.$resolved-spacers {
-          $val: fn.css-var(cfg.$prefix, 'spacer-#{$step}');
-          $calc-val: $val;
-          @if $raw == 0 {
-            $calc-val: 0px;
+        @include mx.media-up($breakpoint) {
+          @each $step, $raw in cfg.$resolved-spacers {
+            $val: fn.css-var(cfg.$prefix, 'spacer-#{$step}');
+            $calc-val: $val;
+            @if $raw == 0 {
+              $calc-val: 0px;
+            }
+
+            .#{$bp-prefix}gap-#{$step} {
+              #{$_gap-x-name}: #{$calc-val};
+              gap: #{$calc-val};
+            }
           }
 
-          .#{$bp-prefix}gap-#{$step} {
-            #{$_gap-x-name}: #{$calc-val};
-            gap: #{$calc-val};
-          }
-        }
+          @each $step, $raw in cfg.$resolved-spacers {
+            $val: fn.css-var(cfg.$prefix, 'spacer-#{$step}');
+            $calc-val: $val;
+            @if $raw == 0 {
+              $calc-val: 0px;
+            }
 
-        @each $step, $raw in cfg.$resolved-spacers {
-          $val: fn.css-var(cfg.$prefix, 'spacer-#{$step}');
-          $calc-val: $val;
-          @if $raw == 0 {
-            $calc-val: 0px;
-          }
+            .#{$bp-prefix}gap-x-#{$step} {
+              #{$_gap-x-name}: #{$calc-val};
+              column-gap: #{$calc-val};
+            }
 
-          .#{$bp-prefix}gap-x-#{$step} {
-            #{$_gap-x-name}: #{$calc-val};
-            column-gap: #{$calc-val};
-          }
-
-          .#{$bp-prefix}gap-y-#{$step} {
-            row-gap: #{$val};
+            .#{$bp-prefix}gap-y-#{$step} {
+              row-gap: #{$val};
+            }
           }
         }
       }
     }
 
     // Typography utilities (strictly typography/alignment; colors use fg-*)
-    @for $level from 1 through 6 {
-      .h#{$level} {
-        font-size: fn.css-var(cfg.$prefix, 'font-size-h#{$level}');
-        font-weight: fn.css-var(cfg.$prefix, 'font-weight-bold');
-        line-height: fn.css-var(cfg.$prefix, 'line-height-heading');
-        letter-spacing: fn.css-var(cfg.$prefix, 'letter-spacing-tight');
+    @if mx.utility-enabled('typography') {
+      @for $level from 1 through 6 {
+        .h#{$level} {
+          font-size: fn.css-var(cfg.$prefix, 'font-size-h#{$level}');
+          font-weight: fn.css-var(cfg.$prefix, 'font-weight-bold');
+          line-height: fn.css-var(cfg.$prefix, 'line-height-heading');
+          letter-spacing: fn.css-var(cfg.$prefix, 'letter-spacing-tight');
+        }
       }
-    }
 
-    @each $size in ('xs', 'sm', 'base', 'lg') {
-      .text-#{$size} {
-        font-size: fn.css-var(cfg.$prefix, 'font-size-#{$size}');
+      @each $size in ('xs', 'sm', 'base', 'lg') {
+        .text-#{$size} {
+          font-size: fn.css-var(cfg.$prefix, 'font-size-#{$size}');
+        }
       }
-    }
 
-    @each $weight in ('normal', 'medium', 'semibold', 'bold') {
-      .fw-#{$weight} {
-        font-weight: fn.css-var(cfg.$prefix, 'font-weight-#{$weight}');
+      @each $weight in ('normal', 'medium', 'semibold', 'bold') {
+        .fw-#{$weight} {
+          font-weight: fn.css-var(cfg.$prefix, 'font-weight-#{$weight}');
+        }
       }
-    }
 
-    .font-sans {
-      font-family: fn.css-var(cfg.$prefix, 'font-sans');
-    }
+      .font-sans {
+        font-family: fn.css-var(cfg.$prefix, 'font-sans');
+      }
 
-    .font-mono {
-      font-family: fn.css-var(cfg.$prefix, 'font-mono');
-    }
+      .font-mono {
+        font-family: fn.css-var(cfg.$prefix, 'font-mono');
+      }
 
-    .text-uppercase {
-      text-transform: uppercase;
-      letter-spacing: fn.css-var(cfg.$prefix, 'letter-spacing-wide');
-    }
+      .text-uppercase {
+        text-transform: uppercase;
+        letter-spacing: fn.css-var(cfg.$prefix, 'letter-spacing-wide');
+      }
 
-    .text-lowercase {
-      text-transform: lowercase;
-    }
+      .text-lowercase {
+        text-transform: lowercase;
+      }
 
-    .text-capitalize {
-      text-transform: capitalize;
-    }
+      .text-capitalize {
+        text-transform: capitalize;
+      }
 
-    .text-nowrap {
-      white-space: nowrap;
-    }
+      .text-nowrap {
+        white-space: nowrap;
+      }
 
-    .text-balance {
-      text-wrap: balance;
-    }
+      .text-balance {
+        text-wrap: balance;
+      }
 
-    .list-unstyled {
-      list-style: none;
-      padding-inline-start: 0;
+      .list-unstyled {
+        list-style: none;
+        padding-inline-start: 0;
+      }
     }
 
     // Helpers

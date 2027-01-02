@@ -102,16 +102,18 @@
     font-size: var(--s-font-size-xs);
   }
 
-  .sb-code-status:empty {
-    display: none;
-  }
-
   .sb-code-status {
     padding-block: var(--s-spacer-1);
     padding-inline: var(--s-spacer-2);
     border-radius: var(--s-radius-sm);
     background-color: var(--s-code-block-bg);
     color: var(--s-code-block-color);
+  }
+
+  .sb-code-status:empty {
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
   }
 
   .sb-code-copy {

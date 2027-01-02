@@ -2,7 +2,12 @@ import type { Snippet } from 'svelte';
 import type { ClassValue, HTMLAttributes } from 'svelte/elements';
 import type { IconData, IconName } from './icon.js';
 
-/** Async syntax highlighter function used by `<Debug>` when optional peer `shiki` is enabled. */
+/**
+ * Async syntax highlighter function used by `<Debug>` when optional peer `shiki` is enabled.
+ *
+ * Security note: the returned string is rendered via `{@html ...}` — custom highlighters must
+ * return trusted, HTML-escaped markup.
+ */
 export type DebugHighlighter = (code: string, theme?: string) => Promise<string | null>;
 
 /** Viewport placement (or `'inline'`) for `<DevMqHelper>`. */

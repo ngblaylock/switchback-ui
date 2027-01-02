@@ -19,7 +19,7 @@
   this={resolvedTag}
   bind:this={ref}
   class={['list-group-header', className]}
-  role={rest.role ?? 'presentation'}
+  role={rest.role ?? (resolvedTag === 'li' ? 'presentation' : undefined)}
   {...rest}
 >
   {@render children?.()}

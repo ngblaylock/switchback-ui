@@ -17,8 +17,9 @@
 
   const accordionCtx = getAccordionContext();
   const itemId = $derived(value ?? generatedId);
-  const triggerId = $derived(`accordion-trigger-${itemId}`);
-  const panelId = $derived(`accordion-panel-${itemId}`);
+  const idPrefix = $derived(accordionCtx?.id ?? 'accordion');
+  const triggerId = $derived(`${idPrefix}-trigger-${itemId}`);
+  const panelId = $derived(`${idPrefix}-panel-${itemId}`);
 
   function close(): void {
     open = false;

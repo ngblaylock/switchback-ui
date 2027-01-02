@@ -4,7 +4,7 @@ import {
   defaultThemeIcon,
   defaultThemeLabel
 } from '../src/lib/components/actions/theme-switcher.js';
-import { getTheme, resolveTheme } from '../src/lib/theme/index.js';
+import { applyTheme, getTheme, resolveTheme, setTheme } from '../src/lib/theme/index.js';
 
 describe('theme runtime (no DOM)', () => {
   it('returns explicit themes unchanged and defaults system to light without matchMedia', () => {
@@ -15,6 +15,19 @@ describe('theme runtime (no DOM)', () => {
 
   it('falls back to system when there is no document', () => {
     expect(getTheme()).toBe('system');
+  });
+
+  it('applies and sets theme attributes on a custom target without crashing when window is undefined', () => {
+    const target = { dataset: {} as DOMStringMap } as unknown as HTMLElement;
+    expect(applyTheme('dark', { target })).toBe('dark');
+    expect(target.dataset.theme).toBe('dark');
+    expect(target.dataset.themePreference).toBe('dark');
+    expect(target.dataset.themeResolved).toBe('dark');
+
+    setTheme('system', { target, storageKey: null });
+    expect(target.dataset.theme).toBe('system');
+    expect(target.dataset.themePreference).toBe('system');
+    expect(target.dataset.themeResolved).toBe('light');
   });
 });
 

@@ -16,6 +16,7 @@
     ...rest
   }: AccordionProps = $props();
 
+  const accordionId = $props.id();
   const items = new Map<string, () => void>();
   const triggers = new Map<string, HTMLButtonElement>();
   let activeSingleId: string | null = null;
@@ -93,6 +94,7 @@
     get icon() {
       return icon;
     },
+    id: accordionId,
     moveFocus,
     notifyOpen,
     registerItem,

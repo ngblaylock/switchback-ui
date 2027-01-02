@@ -27,16 +27,18 @@ npm install --save-exact switchback-ui
 
 **Peer requirement:** `svelte ^5.0.0`
 
-## Planned Subpath Exports
+## Subpath Exports
 
-| Entry point               | Purpose                                                                                            |
-| ------------------------- | -------------------------------------------------------------------------------------------------- |
-| `switchback-ui`           | Core Svelte 5 components (including dev helpers), stores, and TypeScript types                     |
-| `switchback-ui/vite`      | Optional Vite plugin (type-safe theme config, opt-in `S*` auto-imports, locale/RTL, default props) |
-| `switchback-ui/css`       | Precompiled CSS (`switchback.css` & `switchback.min.css`) for zero-Sass usage                      |
-| `switchback-ui/scss`      | Modern Sass source (`@use` / `@forward`) and design tokens                                         |
-| `switchback-ui/rich-text` | Tiptap-backed `RichTextEditor` (optional peer isolated)                                            |
-| `switchback-ui/llms.txt`  | Machine-readable package guide for AI assistants                                                   |
+| Entry point               | Purpose                                                                                             |
+| ------------------------- | --------------------------------------------------------------------------------------------------- |
+| `switchback-ui`           | Core Svelte 5 components (including dev helpers), locale/icon runtime helpers, and TypeScript types |
+| `switchback-ui/css`       | Precompiled CSS (`switchback.css`) for zero-Sass usage                                              |
+| `switchback-ui/css/min`   | Minified precompiled CSS (`switchback.min.css`)                                                     |
+| `switchback-ui/scss`      | Modern Sass source (`@use` / `@forward`) and design tokens                                          |
+| `switchback-ui/theme`     | Runtime theme helpers (`getTheme`, `setTheme`, `onThemeChange`, `resolveTheme`, `applyTheme`)       |
+| `switchback-ui/vite`      | Optional Vite plugin (Iconify preloading, opt-in `S*` auto-imports, locale/RTL, default props)      |
+| `switchback-ui/llms.txt`  | Machine-readable package guide for AI assistants                                                    |
+| `switchback-ui/rich-text` | _(Planned)_ Tiptap-backed `RichTextEditor` (optional peer isolated)                                 |
 
 ## Development
 
@@ -54,9 +56,12 @@ Or use the built-in VS Code tasks in `.vscode/tasks.json`:
 ### Useful Scripts
 
 ```sh
-npm run check   # svelte-kit sync + svelte-check
-npm run build   # production docs build + package build + publint
-npm run lint    # prettier --check .
+npm run check      # svelte-kit sync + svelte-check
+npm test           # vitest run
+npm run lint       # prettier --check .
+npm run css:build  # compile dist/css/switchback.css and switchback.min.css
+npm run build      # production docs build + package build + publint
+npm run dev:stop   # gracefully stop this repo's running dev watchers
 ```
 
 ## Contributing & Architecture Notes

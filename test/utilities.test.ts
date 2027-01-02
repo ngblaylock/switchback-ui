@@ -45,6 +45,13 @@ describe('components without utilities', () => {
           if (utilityOnly.has(token)) offenders.push(`${file}: ${token}`);
         }
       }
+      for (const match of source.matchAll(/class=\{(\[[\s\S]*?\])\}/g)) {
+        for (const strMatch of match[1].matchAll(/['"]([^'"]+)['"]/g)) {
+          for (const token of strMatch[1].split(/\s+/)) {
+            if (utilityOnly.has(token)) offenders.push(`${file}: ${token}`);
+          }
+        }
+      }
     }
     expect(offenders).toEqual([]);
   });

@@ -54,13 +54,13 @@
   {#if isAnchor}
     <a
       class="breadcrumb-link"
-      href={disabled ? undefined : href}
-      role={disabled ? 'link' : undefined}
-      aria-current={current ? 'page' : undefined}
-      aria-disabled={disabled || undefined}
-      tabindex={disabled ? -1 : undefined}
-      onclick={handleClick}
       {...rest as Record<string, unknown>}
+      href={disabled ? undefined : href}
+      role={disabled ? 'link' : rest.role}
+      aria-current={current ? 'page' : rest['aria-current']}
+      aria-disabled={disabled ? 'true' : rest['aria-disabled']}
+      tabindex={disabled ? -1 : rest.tabindex}
+      onclick={handleClick}
     >
       {@render children?.()}
     </a>
@@ -68,7 +68,7 @@
     <span
       class={[current ? 'breadcrumb-current' : 'breadcrumb-text']}
       aria-current={current ? 'page' : undefined}
-      aria-disabled={disabled || undefined}
+      data-disabled={disabled ? '' : undefined}
       {...rest as Record<string, unknown>}
     >
       {@render children?.()}

@@ -44,7 +44,10 @@
     void children;
     if (!articleEl) return;
     const rawTables = articleEl.querySelectorAll<HTMLTableElement>(':scope > table:not(.table)');
-    for (const table of rawTables) {
+    const usedLabels = new Map<string, number>();
+
+    for (let i = 0; i < rawTables.length; i++) {
+      const table = rawTables[i];
       table.classList.add('table', 'table-hover');
       const card = document.createElement('div');
       card.className = 'card mb-5';
@@ -52,7 +55,24 @@
       wrapper.className = 'table-responsive';
       wrapper.setAttribute('role', 'region');
       wrapper.setAttribute('tabindex', '0');
-      wrapper.setAttribute('aria-label', 'Scrollable reference table');
+
+      let baseLabel = `Scrollable reference table ${i + 1}`;
+      let sibling = table.previousElementSibling;
+      while (sibling) {
+        if (/^H[2-6]$/.test(sibling.tagName)) {
+          const headingText = sibling.textContent?.replace(/#$/, '').trim();
+          if (headingText) {
+            baseLabel = `${headingText} table`;
+          }
+          break;
+        }
+        sibling = sibling.previousElementSibling;
+      }
+
+      const count = (usedLabels.get(baseLabel) ?? 0) + 1;
+      usedLabels.set(baseLabel, count);
+      wrapper.setAttribute('aria-label', count > 1 ? `${baseLabel} (${count})` : baseLabel);
+
       table.parentNode?.insertBefore(card, table);
       wrapper.appendChild(table);
       card.appendChild(wrapper);
