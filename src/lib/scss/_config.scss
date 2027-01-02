@@ -693,6 +693,28 @@ $_default-cards: (
 $cards: () !default;
 $resolved-cards: fn.resolve-map($_default-cards, $cards);
 
+/// Alert component defaults (`Alert`).
+/// `$alerts` emits static `:root` custom properties — use it for non-theme-dependent
+/// values (accent bar width, padding, gaps, font sizes, icon & close button sizing).
+/// For theme-adaptive color overrides (so nested `[data-theme]` subtrees continue to
+/// cascade), override `--s-alert-bg`, `--s-alert-color`, `--s-alert-accent-color`, or
+/// `--s-alert-icon-color` on `.alert` or `[data-theme]` instead.
+$_default-alerts: (
+  'close-radius': fn.css-var($prefix, 'radius-sm'),
+  'close-size': 1.75rem,
+  'font-size': fn.css-var($prefix, 'font-size-sm'),
+  'gap': fn.css-var($prefix, 'spacer-3'),
+  'icon-size': fn.css-var($prefix, 'icon-size-md'),
+  'padding-x': fn.css-var($prefix, 'spacer-4'),
+  'padding-y': fn.css-var($prefix, 'spacer-3'),
+  'radius': fn.css-var($prefix, 'radius-md'),
+  'title-font-size': fn.css-var($prefix, 'font-size-base'),
+  'title-font-weight': fn.css-var($prefix, 'font-weight-semibold'),
+  'title-gap': fn.css-var($prefix, 'spacer-1')
+);
+$alerts: () !default;
+$resolved-alerts: fn.resolve-map($_default-alerts, $alerts);
+
 /// Avatar component defaults (`Avatar`, `AvatarGroup`).
 /// `$avatars` emits static `:root` custom properties — use it for non-theme-dependent
 /// values (sizes, radii, font sizes, overlap spacing, ring width). For theme-adaptive

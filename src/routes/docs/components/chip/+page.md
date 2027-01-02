@@ -45,7 +45,7 @@ Pass `bind:selected` for toggle/filter chips (automatically rendered as `<button
 
 ### Dismissible Chips
 
-Add `dismissible` with `ondismiss` and a descriptive `dismissLabel` (e.g., `"Remove TypeScript"`). When combined with `onclick`, `bind:selected`, or `href`, `Chip` renders sibling action and dismiss buttons instead of nesting interactive elements.
+Pass an `ondismiss` callback and a descriptive `dismissLabel` (e.g., `"Remove TypeScript"`) to render a trailing dismiss button. When combined with `onclick`, `bind:selected`, or `href`, `Chip` renders sibling action and dismiss buttons instead of nesting interactive elements.
 
 <Demo component="DemoChipDismissible" />
 
@@ -83,7 +83,7 @@ You can also use `.chip` classes directly in plain HTML:
 ## Accessibility (WCAG 2.2)
 
 - **Native semantics per mode:** Static tags render `<span>`, clickable/toggle chips render `<button type="button">`, and link chips render `<a>`. Toggle chips bind `aria-pressed` automatically.
-- **No nested interactive elements:** When `dismissible` is combined with `onclick`, `bind:selected`, or `href`, `Chip` renders an outer `<span>` containing sibling `.chip-action` and `.chip-close` controls so keyboard focus and screen readers address each control independently.
+- **No nested interactive elements:** When `ondismiss` is combined with `onclick`, `bind:selected`, or `href`, `Chip` renders an outer `<span>` containing sibling `.chip-action` and `.chip-close` controls so keyboard focus and screen readers address each control independently.
 - **Descriptive dismiss labels:** Always provide a specific `dismissLabel` (e.g., `dismissLabel="Remove Design"`) so screen-reader users know which tag will be removed.
 - **Disabled links:** Disabled `href` chips remove `href`, set `role="link"`, `aria-disabled="true"`, and `tabindex="-1"`, and block click navigation.
 - **Don’t rely on color alone:** Pair selected filter states with an icon (e.g., `<Icon name="check" />`) or distinct visual style in addition to `aria-pressed="true"`.
@@ -93,23 +93,22 @@ You can also use `.chip` classes directly in plain HTML:
 
 ### Props
 
-| Prop           | Type                               | Default     | Description                                                                                                        |
-| :------------- | :--------------------------------- | :---------- | :----------------------------------------------------------------------------------------------------------------- |
-| `as`           | `keyof HTMLElementTagNameMap`      | `'span'`    | HTML element tag override when not auto-promoted to `<button>` or `<a>`.                                           |
-| `children`     | `Snippet`                          | `undefined` | Chip contents (text or composed `<Icon>` / `<Avatar>` elements).                                                   |
-| `class`        | `ClassValue`                       | `undefined` | Extra CSS classes merged after Switchback's `.chip` classes.                                                       |
-| `color`        | `ChipColor`                        | `'surface'` | Color role (`surface`, `inverse`, `brand`, `accent`, `success`, `info`, `warning`, `danger`, or custom `$colors`). |
-| `disabled`     | `boolean`                          | `false`     | Disables interaction and dismissal, reducing opacity.                                                              |
-| `dismissLabel` | `string`                           | `'Remove'`  | Accessible `aria-label` for the trailing dismiss button.                                                           |
-| `dismissible`  | `boolean`                          | `false`     | Renders a trailing dismiss `<button>` with the built-in `close` icon slot.                                         |
-| `href`         | `string`                           | `undefined` | Renders the chip as a link (`<a>`). Uses an inner `.chip-action` link when combined with `dismissible`.            |
-| `onclick`      | `(event: MouseEvent) => void`      | `undefined` | Click handler. Auto-promotes non-dismissible chips to `<button type="button">`.                                    |
-| `ondismiss`    | `(event: MouseEvent) => void`      | `undefined` | Fired when the trailing dismiss button is clicked.                                                                 |
-| `ref`          | `HTMLElement \| null`              | `null`      | `$bindable` reference to the rendered root element.                                                                |
-| `selected`     | `boolean`                          | `undefined` | `$bindable` toggle/filter state. When boolean, sets `aria-pressed` and toggles on click.                           |
-| `size`         | `'sm' \| 'md' \| 'lg'`             | `'md'`      | Compact interactive size tier.                                                                                     |
-| `variant`      | `'solid' \| 'subtle' \| 'outline'` | `'solid'`   | Visual treatment (`solid`, `subtle`, or `outline`).                                                                |
-| `...rest`      | `HTMLAttributes<HTMLElement>`      | —           | Forwarded to the root element.                                                                                     |
+| Prop           | Type                               | Default     | Description                                                                                                           |
+| :------------- | :--------------------------------- | :---------- | :-------------------------------------------------------------------------------------------------------------------- |
+| `as`           | `keyof HTMLElementTagNameMap`      | `'span'`    | HTML element tag override when not auto-promoted to `<button>` or `<a>`.                                              |
+| `children`     | `Snippet`                          | `undefined` | Chip contents (text or composed `<Icon>` / `<Avatar>` elements).                                                      |
+| `class`        | `ClassValue`                       | `undefined` | Extra CSS classes merged after Switchback's `.chip` classes.                                                          |
+| `color`        | `ChipColor`                        | `'surface'` | Color role (`surface`, `inverse`, `brand`, `accent`, `success`, `info`, `warning`, `danger`, or custom `$colors`).    |
+| `disabled`     | `boolean`                          | `false`     | Disables interaction and dismissal, reducing opacity.                                                                 |
+| `dismissLabel` | `string`                           | `'Remove'`  | Accessible `aria-label` for the trailing dismiss button.                                                              |
+| `href`         | `string`                           | `undefined` | Renders the chip as a link (`<a>`). Uses an inner `.chip-action` link when combined with `ondismiss`.                 |
+| `onclick`      | `(event: MouseEvent) => void`      | `undefined` | Click handler. Auto-promotes non-dismissible chips to `<button type="button">`.                                       |
+| `ondismiss`    | `(event: MouseEvent) => void`      | `undefined` | Callback fired when the trailing dismiss button is clicked. Providing this prop automatically shows the close button. |
+| `ref`          | `HTMLElement \| null`              | `null`      | `$bindable` reference to the rendered root element.                                                                   |
+| `selected`     | `boolean`                          | `undefined` | `$bindable` toggle/filter state. When boolean, sets `aria-pressed` and toggles on click.                              |
+| `size`         | `'sm' \| 'md' \| 'lg'`             | `'md'`      | Compact interactive size tier.                                                                                        |
+| `variant`      | `'solid' \| 'subtle' \| 'outline'` | `'solid'`   | Visual treatment (`solid`, `subtle`, or `outline`).                                                                   |
+| `...rest`      | `HTMLAttributes<HTMLElement>`      | —           | Forwarded to the root element.                                                                                        |
 
 ### CSS Classes
 

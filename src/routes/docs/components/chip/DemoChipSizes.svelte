@@ -7,16 +7,16 @@
     size="sm"
     color="brand"
     variant="subtle"
-    dismissible
     dismissLabel="Remove Small"
+    ondismiss={() => {}}
   >
     Small
   </Chip>
   <Chip
     color="brand"
     variant="subtle"
-    dismissible
     dismissLabel="Remove Medium"
+    ondismiss={() => {}}
   >
     Medium
   </Chip>
@@ -24,8 +24,8 @@
     size="lg"
     color="brand"
     variant="subtle"
-    dismissible
     dismissLabel="Remove Large"
+    ondismiss={() => {}}
   >
     Large
   </Chip>

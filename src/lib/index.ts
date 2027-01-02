@@ -1,4 +1,5 @@
 export { Accordion } from './components/data/accordion/index.js';
+export { default as Alert } from './components/feedback/Alert.svelte';
 export { default as AspectRatio } from './components/media/AspectRatio.svelte';
 export { default as Avatar } from './components/media/Avatar.svelte';
 export { default as AvatarGroup } from './components/media/AvatarGroup.svelte';
@@ -56,6 +57,14 @@ export type {
   AccordionVariant,
   DefaultAccordionColor
 } from './types/accordion.js';
+
+export type {
+  AlertColor,
+  AlertContextualColor,
+  AlertElementTag,
+  AlertProps,
+  DefaultAlertColor
+} from './types/alert.js';
 
 export type {
   AspectRatioElementTag,

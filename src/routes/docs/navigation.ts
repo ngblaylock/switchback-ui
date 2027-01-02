@@ -563,8 +563,9 @@ export const componentGroups: ComponentGroup[] = [
         name: 'Alerts',
         slug: 'alert',
         group: 'Overlays & Feedback',
-        aliases: ['Alert'],
-        summary: 'Contextual inline feedback banner across all semantic color roles.'
+        aliases: ['Alert', 'Banner', 'Callout', 'Notification'],
+        summary:
+          'Flat inline feedback banner with a start-edge ::before accent bar, automatic contextual icons, optional title, and dismissible state.'
       },
       {
         name: 'Dialogs',

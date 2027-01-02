@@ -21,7 +21,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     clock: 'bi:clock',
     close: 'bi:x-lg',
     copy: 'bi:copy',
-    danger: 'bi:exclamation-circle',
+    danger: 'bi:exclamation-triangle',
     'external-link': 'bi:box-arrow-up-right',
     eye: 'bi:eye',
     'eye-off': 'bi:eye-slash',
@@ -35,7 +35,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     sun: 'bi:sun',
     tools: 'bi:tools',
     upload: 'bi:upload',
-    warning: 'bi:exclamation-triangle'
+    warning: 'bi:exclamation-circle'
   },
   bx: {
     'arrow-down': 'bx:down-arrow-alt',
@@ -52,7 +52,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     clock: 'bx:time',
     close: 'bx:x',
     copy: 'bx:copy',
-    danger: 'bx:error-circle',
+    danger: 'bx:error',
     'external-link': 'bx:link-external',
     eye: 'bx:show',
     'eye-off': 'bx:hide',
@@ -66,7 +66,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     sun: 'bx:sun',
     tools: 'bx:wrench',
     upload: 'bx:upload',
-    warning: 'bx:error'
+    warning: 'bx:error-circle'
   },
   'fa6-solid': {
     'arrow-down': 'fa6-solid:arrow-down',
@@ -83,7 +83,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     clock: 'fa6-solid:clock',
     close: 'fa6-solid:xmark',
     copy: 'fa6-solid:copy',
-    danger: 'fa6-solid:circle-exclamation',
+    danger: 'fa6-solid:triangle-exclamation',
     'external-link': 'fa6-solid:arrow-up-right-from-square',
     eye: 'fa6-solid:eye',
     'eye-off': 'fa6-solid:eye-slash',
@@ -97,7 +97,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     sun: 'fa6-solid:sun',
     tools: 'fa6-solid:screwdriver-wrench',
     upload: 'fa6-solid:upload',
-    warning: 'fa6-solid:triangle-exclamation'
+    warning: 'fa6-solid:circle-exclamation'
   },
   heroicons: {
     'arrow-down': 'heroicons:arrow-down',
@@ -114,7 +114,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     clock: 'heroicons:clock',
     close: 'heroicons:x-mark',
     copy: 'heroicons:clipboard-document',
-    danger: 'heroicons:exclamation-circle',
+    danger: 'heroicons:exclamation-triangle',
     'external-link': 'heroicons:arrow-top-right-on-square',
     eye: 'heroicons:eye',
     'eye-off': 'heroicons:eye-slash',
@@ -128,7 +128,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     sun: 'heroicons:sun',
     tools: 'heroicons:wrench-screwdriver',
     upload: 'heroicons:arrow-up-tray',
-    warning: 'heroicons:exclamation-triangle'
+    warning: 'heroicons:exclamation-circle'
   },
   lucide: {
     'arrow-down': 'lucide:arrow-down',
@@ -145,7 +145,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     clock: 'lucide:clock',
     close: 'lucide:x',
     copy: 'lucide:copy',
-    danger: 'lucide:circle-alert',
+    danger: 'lucide:triangle-alert',
     'external-link': 'lucide:external-link',
     eye: 'lucide:eye',
     'eye-off': 'lucide:eye-off',
@@ -159,7 +159,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     sun: 'lucide:sun',
     tools: 'lucide:wrench',
     upload: 'lucide:upload',
-    warning: 'lucide:triangle-alert'
+    warning: 'lucide:circle-alert'
   },
   mdi: {
     'arrow-down': 'mdi:arrow-down',
@@ -176,7 +176,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     clock: 'mdi:clock-outline',
     close: 'mdi:close',
     copy: 'mdi:content-copy',
-    danger: 'mdi:alert-circle-outline',
+    danger: 'mdi:alert-outline',
     'external-link': 'mdi:open-in-new',
     eye: 'mdi:eye-outline',
     'eye-off': 'mdi:eye-off-outline',
@@ -190,7 +190,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     sun: 'mdi:weather-sunny',
     tools: 'mdi:tools',
     upload: 'mdi:upload',
-    warning: 'mdi:alert-outline'
+    warning: 'mdi:alert-circle-outline'
   },
   ph: {
     'arrow-down': 'ph:arrow-down',
@@ -207,7 +207,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     clock: 'ph:clock',
     close: 'ph:x',
     copy: 'ph:copy',
-    danger: 'ph:warning-circle',
+    danger: 'ph:warning',
     'external-link': 'ph:arrow-square-out',
     eye: 'ph:eye',
     'eye-off': 'ph:eye-slash',
@@ -221,7 +221,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     sun: 'ph:sun',
     tools: 'ph:wrench',
     upload: 'ph:upload-simple',
-    warning: 'ph:warning'
+    warning: 'ph:warning-circle'
   },
   tabler: {
     'arrow-down': 'tabler:arrow-down',
@@ -238,7 +238,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     clock: 'tabler:clock',
     close: 'tabler:x',
     copy: 'tabler:copy',
-    danger: 'tabler:alert-circle',
+    danger: 'tabler:alert-triangle',
     'external-link': 'tabler:external-link',
     eye: 'tabler:eye',
     'eye-off': 'tabler:eye-off',
@@ -252,7 +252,7 @@ export const ICON_SLOT_PRESETS: Record<IconPresetName, Record<IconSlotName, stri
     sun: 'tabler:sun',
     tools: 'tabler:tools',
     upload: 'tabler:upload',
-    warning: 'tabler:alert-triangle'
+    warning: 'tabler:alert-circle'
   }
 };
 

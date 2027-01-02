@@ -19,7 +19,6 @@
       <Chip
         color="accent"
         variant="subtle"
-        dismissible
         dismissLabel={`Remove ${tag}`}
         ondismiss={() => removeTag(tag)}
       >

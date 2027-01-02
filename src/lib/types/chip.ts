@@ -43,15 +43,13 @@ export interface ChipProps extends Omit<
   color?: ChipColor;
   /** Disables interaction and dismissal, reducing opacity. */
   disabled?: boolean;
-  /** Accessible `aria-label` for the trailing dismiss button (defaults to `'Remove'`). */
+  /** Accessible `aria-label` for the trailing dismiss button when `ondismiss` is provided (defaults to `'Remove'`). */
   dismissLabel?: string;
-  /** Renders a trailing dismiss `<button>` with a built-in close icon. */
-  dismissible?: boolean;
-  /** Makes the chip a link (`<a>`). When combined with `dismissible`, renders an inner link sibling to avoid nested interactive elements. */
+  /** Makes the chip a link (`<a>`). When combined with `ondismiss`, renders an inner link sibling to avoid nested interactive elements. */
   href?: string;
   /** Click handler. Automatically promotes a non-dismissible chip to a native `<button type="button">`. */
   onclick?: (event: MouseEvent) => void;
-  /** Fired when the trailing dismiss button is clicked. */
+  /** Callback fired when the trailing dismiss button is clicked. Providing this prop automatically shows the close button. */
   ondismiss?: (event: MouseEvent) => void;
   /** Bindable reference to the rendered root DOM element. */
   ref?: HTMLElement | null;

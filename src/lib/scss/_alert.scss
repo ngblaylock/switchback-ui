@@ -1,0 +1,185 @@
+@use 'config' as cfg;
+@use 'functions' as fn;
+@use 'mixins' as mx;
+
+// ==========================================================================
+// Switchback UI — Alert Component
+// Flat inline banner (not a card):
+//   - No outer borders, no box-shadow
+//   - Uses border-radius with overflow: hidden so the ::before start-edge accent
+//     bar stays crisp without curving like a border-inline-start would
+//   - Single orthogonal color role class: .alert-{surface|inverse|role}
+//   - Contextual roles (danger, info, success, warning) auto-render icons in Svelte
+// ==========================================================================
+
+$_p: cfg.$prefix;
+
+// Active custom properties (overridable directly by consumers)
+$_bg: fn.var-name($_p, 'alert-bg');
+$_color: fn.var-name($_p, 'alert-color');
+$_accent-color: fn.var-name($_p, 'alert-accent-color');
+$_icon-color: fn.var-name($_p, 'alert-icon-color');
+$_close-hover-bg: fn.var-name($_p, 'alert-close-hover-bg');
+$_accent-width: fn.var-name($_p, 'alert-accent-width');
+$_radius: fn.var-name($_p, 'alert-radius');
+$_lib-icon-size: fn.var-name($_p, 'icon-size');
+
+@layer switchback.components {
+  .alert {
+    // Default role: surface
+    #{$_bg}: fn.css-var($_p, 'bg-subtle');
+    #{$_color}: fn.css-var($_p, 'text');
+    #{$_accent-color}: fn.css-var($_p, 'surface-500');
+    #{$_icon-color}: fn.css-var($_p, 'text-muted');
+    #{$_close-hover-bg}: rgb(0 0 0 / 0.08);
+
+    @supports (color: color-mix(in oklab, currentColor, transparent)) {
+      #{$_close-hover-bg}: color-mix(in oklab, currentColor 12%, transparent);
+    }
+
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: fn.css-var($_p, 'alert-gap');
+    padding-block: fn.css-var($_p, 'alert-padding-y');
+    padding-inline-start: calc(
+      #{fn.css-var($_p, 'alert-padding-x')} + var(#{$_accent-width}, var(#{$_radius}))
+    );
+    padding-inline-end: fn.css-var($_p, 'alert-padding-x');
+    font-family: fn.css-var($_p, 'font-sans');
+    font-size: fn.css-var($_p, 'alert-font-size');
+    line-height: fn.css-var($_p, 'line-height-base');
+    text-align: start;
+    color: var(#{$_color});
+    background-color: var(#{$_bg});
+    border: 0;
+    border-radius: fn.css-var($_p, 'alert-radius');
+    box-shadow: none;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      inline-size: var(#{$_accent-width}, var(#{$_radius}));
+      background-color: var(#{$_accent-color});
+    }
+  }
+
+  .alert-icon {
+    #{$_lib-icon-size}: fn.css-var($_p, 'alert-icon-size');
+
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    min-block-size: calc(
+      #{fn.css-var($_p, 'alert-font-size')} * #{fn.css-var($_p, 'line-height-base')}
+    );
+    color: var(#{$_icon-color});
+  }
+
+  .alert-content {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .alert-title {
+    font-size: fn.css-var($_p, 'alert-title-font-size');
+    font-weight: fn.css-var($_p, 'alert-title-font-weight');
+    line-height: fn.css-var($_p, 'line-height-heading');
+  }
+
+  .alert-has-title .alert-icon {
+    min-block-size: calc(
+      #{fn.css-var($_p, 'alert-title-font-size')} * #{fn.css-var($_p, 'line-height-heading')}
+    );
+  }
+
+  .alert-has-title .alert-title + .alert-body {
+    margin-block-start: fn.css-var($_p, 'alert-title-gap');
+  }
+
+  .alert-body > :first-child {
+    margin-block-start: 0;
+  }
+
+  .alert-body > :last-child {
+    margin-block-end: 0;
+  }
+
+  .alert-close {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    inline-size: fn.css-var($_p, 'alert-close-size');
+    block-size: fn.css-var($_p, 'alert-close-size');
+    margin-block: calc(
+      (
+          #{fn.css-var($_p, 'alert-font-size')} * #{fn.css-var($_p, 'line-height-base')} -
+            #{fn.css-var($_p, 'alert-close-size')}
+        ) /
+        2
+    );
+    margin-inline-end: calc(fn.css-var($_p, 'spacer-1') * -1);
+    padding: 0;
+    color: currentColor;
+    background-color: transparent;
+    border: 0;
+    border-radius: fn.css-var($_p, 'alert-close-radius');
+    cursor: pointer;
+    opacity: 0.75;
+    transition:
+      background-color fn.css-var($_p, 'duration-fast') fn.css-var($_p, 'ease-standard'),
+      opacity fn.css-var($_p, 'duration-fast') fn.css-var($_p, 'ease-standard');
+
+    &:hover {
+      background-color: var(#{$_close-hover-bg});
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      @include mx.focus-ring;
+      opacity: 1;
+    }
+  }
+
+  .alert-has-title .alert-close {
+    margin-block: calc(
+      (
+          #{fn.css-var($_p, 'alert-title-font-size')} * #{fn.css-var($_p, 'line-height-heading')} -
+            #{fn.css-var($_p, 'alert-close-size')}
+        ) /
+        2
+    );
+  }
+
+  // --------------------------------------------------------------------------
+  // Color roles
+  // --------------------------------------------------------------------------
+
+  .alert-surface {
+    #{$_bg}: fn.css-var($_p, 'bg-subtle');
+    #{$_color}: fn.css-var($_p, 'text');
+    #{$_accent-color}: fn.css-var($_p, 'surface-500');
+    #{$_icon-color}: fn.css-var($_p, 'text-muted');
+  }
+
+  .alert-inverse {
+    #{$_bg}: fn.css-var($_p, 'surface-900');
+    #{$_color}: fn.css-var($_p, 'surface');
+    #{$_accent-color}: fn.css-var($_p, 'surface-400');
+    #{$_icon-color}: fn.css-var($_p, 'surface');
+  }
+
+  @each $role, $_ in cfg.$resolved-colors {
+    .alert-#{$role} {
+      #{$_bg}: fn.css-var($_p, '#{$role}-subtle');
+      #{$_color}: fn.css-var($_p, '#{$role}-text');
+      #{$_accent-color}: fn.css-var($_p, $role);
+      #{$_icon-color}: fn.css-var($_p, '#{$role}-text');
+    }
+  }
+}

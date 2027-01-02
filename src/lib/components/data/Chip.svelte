@@ -9,7 +9,6 @@
     color = 'surface',
     disabled = false,
     dismissLabel = 'Remove',
-    dismissible = false,
     href,
     onclick,
     ondismiss,
@@ -20,12 +19,13 @@
     ...rest
   }: ChipProps = $props();
 
+  const isDismissible = $derived(ondismiss !== undefined);
   const isToggle = $derived(selected !== undefined);
   const isAnchor = $derived(href !== undefined && (!as || as === 'a'));
   const isInteractive = $derived(
     !isAnchor && (isToggle || onclick !== undefined || as === 'button')
   );
-  const hasInnerAction = $derived(dismissible && (isAnchor || isInteractive));
+  const hasInnerAction = $derived(isDismissible && (isAnchor || isInteractive));
 
   const classes = $derived([
     'chip',
@@ -33,7 +33,7 @@
     variant !== 'solid' ? `chip-${variant}` : undefined,
     size !== 'md' ? `chip-${size}` : undefined,
     {
-      'chip-dismissible': dismissible,
+      'chip-dismissible': isDismissible,
       'chip-has-action': hasInnerAction,
       'chip-selected': selected === true
     },
@@ -139,7 +139,7 @@
     {...rest}
   >
     {@render children?.()}
-    {#if dismissible}
+    {#if isDismissible}
       <button
         type="button"
         class="chip-close"

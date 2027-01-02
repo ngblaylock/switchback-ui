@@ -20,7 +20,6 @@
     if (size !== 'md') attrs.push(`size="${size}"`);
     if (selectable) attrs.push('bind:selected');
     if (dismissible) {
-      attrs.push('dismissible');
       attrs.push(`dismissLabel="Remove ${label}"`);
       attrs.push('ondismiss={handleDismiss}');
     }
@@ -135,7 +134,7 @@
           type="checkbox"
           bind:checked={dismissible}
         />
-        dismissible
+        ondismiss
       </label>
 
       <label class="control-check text-sm fw-semibold">
@@ -163,11 +162,10 @@
           {color}
           {variant}
           {size}
-          {dismissible}
           {disabled}
           dismissLabel={`Remove ${label}`}
           bind:selected
-          ondismiss={() => (dismissed = true)}
+          ondismiss={dismissible ? () => (dismissed = true) : undefined}
         >
           {label}
         </Chip>
@@ -176,10 +174,9 @@
           {color}
           {variant}
           {size}
-          {dismissible}
           {disabled}
           dismissLabel={`Remove ${label}`}
-          ondismiss={() => (dismissed = true)}
+          ondismiss={dismissible ? () => (dismissed = true) : undefined}
         >
           {label}
         </Chip>

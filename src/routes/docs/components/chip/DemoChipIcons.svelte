@@ -17,8 +17,8 @@
   <Chip
     color="warning"
     variant="outline"
-    dismissible
     dismissLabel="Remove Needs review"
+    ondismiss={() => {}}
   >
     <Icon
       name="warning"
@@ -29,8 +29,8 @@
 
   <Chip
     variant="subtle"
-    dismissible
     dismissLabel="Remove Alex Rivera"
+    ondismiss={() => {}}
   >
     <Avatar
       size="xs"
