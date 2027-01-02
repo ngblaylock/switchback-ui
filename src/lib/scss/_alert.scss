@@ -21,6 +21,7 @@ $_accent-color: fn.var-name($_p, 'alert-accent-color');
 $_icon-color: fn.var-name($_p, 'alert-icon-color');
 $_close-hover-bg: fn.var-name($_p, 'alert-close-hover-bg');
 $_accent-width: fn.var-name($_p, 'alert-accent-width');
+$_icon-bar-width: fn.var-name($_p, 'alert-icon-bar-width');
 $_radius: fn.var-name($_p, 'alert-radius');
 $_focus-color: fn.var-name($_p, 'focus-color');
 $_lib-icon-size: fn.var-name($_p, 'icon-size');
@@ -30,8 +31,8 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
     // Default role: surface
     #{$_bg}: fn.css-var($_p, 'bg-subtle');
     #{$_color}: fn.css-var($_p, 'text');
-    #{$_accent-color}: fn.css-var($_p, 'surface-500');
-    #{$_icon-color}: fn.css-var($_p, 'text-muted');
+    #{$_accent-color}: fn.css-var($_p, 'surface-600');
+    #{$_icon-color}: fn.css-var($_p, 'surface');
     #{$_close-hover-bg}: rgb(0 0 0 / 0.08);
 
     @supports (color: color-mix(in oklab, currentColor, transparent)) {
@@ -66,6 +67,14 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
       inline-size: var(#{$_accent-width}, var(#{$_radius}));
       background-color: var(#{$_accent-color});
     }
+
+    &:has(> .alert-icon) {
+      padding-inline-start: 0;
+
+      &::before {
+        display: none;
+      }
+    }
   }
 
   .alert-icon {
@@ -73,12 +82,16 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
 
     display: inline-flex;
     flex-shrink: 0;
+    align-self: stretch;
     align-items: center;
     justify-content: center;
-    min-block-size: calc(
-      #{fn.css-var($_p, 'alert-font-size')} * #{fn.css-var($_p, 'line-height-base')}
-    );
+    min-inline-size: var(#{$_icon-bar-width}, 2.5rem);
+    margin-block: calc(fn.css-var($_p, 'alert-padding-y') * -1);
+    margin-inline-end: calc(fn.css-var($_p, 'alert-padding-x') - fn.css-var($_p, 'alert-gap'));
+    padding-block: fn.css-var($_p, 'alert-padding-y');
+    padding-inline: fn.css-var($_p, 'spacer-2');
     color: var(#{$_icon-color});
+    background-color: var(#{$_accent-color});
   }
 
   .alert-content {
@@ -90,12 +103,6 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
     font-size: fn.css-var($_p, 'alert-title-font-size');
     font-weight: fn.css-var($_p, 'alert-title-font-weight');
     line-height: fn.css-var($_p, 'line-height-heading');
-  }
-
-  .alert-has-title .alert-icon {
-    min-block-size: calc(
-      #{fn.css-var($_p, 'alert-title-font-size')} * #{fn.css-var($_p, 'line-height-heading')}
-    );
   }
 
   .alert-has-title .alert-title + .alert-body {
@@ -164,15 +171,15 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
   .alert-surface {
     #{$_bg}: fn.css-var($_p, 'bg-subtle');
     #{$_color}: fn.css-var($_p, 'text');
-    #{$_accent-color}: fn.css-var($_p, 'surface-500');
-    #{$_icon-color}: fn.css-var($_p, 'text-muted');
+    #{$_accent-color}: fn.css-var($_p, 'surface-600');
+    #{$_icon-color}: fn.css-var($_p, 'surface');
   }
 
   .alert-inverse {
     #{$_bg}: fn.css-var($_p, 'surface-900');
     #{$_color}: fn.css-var($_p, 'surface');
     #{$_accent-color}: fn.css-var($_p, 'surface-400');
-    #{$_icon-color}: fn.css-var($_p, 'surface');
+    #{$_icon-color}: fn.css-var($_p, 'surface-900');
     #{$_focus-color}: currentColor;
   }
 
@@ -181,7 +188,7 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
       #{$_bg}: fn.css-var($_p, '#{$role}-subtle');
       #{$_color}: fn.css-var($_p, '#{$role}-text');
       #{$_accent-color}: fn.css-var($_p, $role);
-      #{$_icon-color}: fn.css-var($_p, '#{$role}-text');
+      #{$_icon-color}: fn.css-var($_p, '#{$role}-on');
     }
   }
 
@@ -189,6 +196,14 @@ $_lib-icon-size: fn.var-name($_p, 'icon-size');
     .alert {
       border: 1px solid CanvasText;
       border-inline-start-width: 4px;
+
+      &:has(> .alert-icon) {
+        border-inline-start-width: 1px;
+      }
+    }
+
+    .alert-icon {
+      border-inline-end: 1px solid CanvasText;
     }
   }
 }
