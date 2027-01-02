@@ -1,5 +1,5 @@
 ---
-title: Accordion
+title: Accordions
 group: Data Display
 status: Ready
 ---
@@ -9,7 +9,7 @@ status: Ready
   import PlaygroundAccordion from './PlaygroundAccordion.svelte';
 </script>
 
-# Accordion
+# Accordions
 
 A flush-by-default compound disclosure component for organizing collapsible sections. By default, multiple items stay open independently; pass `single` to keep only one open at a time. Compose `Accordion`, `Accordion.Item`, `Accordion.Trigger`, and `Accordion.Panel` from a single import, and drop it inside a `<Card>` when you want an outer border.
 

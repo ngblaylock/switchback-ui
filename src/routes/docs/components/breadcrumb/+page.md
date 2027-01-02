@@ -1,5 +1,5 @@
 ---
-title: Breadcrumb
+title: Breadcrumbs
 group: Navigation & Shells
 status: In Progress
 ---
@@ -10,7 +10,7 @@ status: In Progress
   import PlaygroundBreadcrumb from './PlaygroundBreadcrumb.svelte';
 </script>
 
-# Breadcrumb
+# Breadcrumbs
 
 <DevNote title="TODO">
   <p>

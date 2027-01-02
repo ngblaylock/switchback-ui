@@ -1,5 +1,5 @@
 ---
-title: IconButton
+title: Icon Buttons
 group: Buttons & Actions
 status: Ready
 ---
@@ -9,7 +9,7 @@ status: Ready
   import PlaygroundIconButton from './PlaygroundIconButton.svelte';
 </script>
 
-# IconButton
+# Icon Buttons
 
 Dedicated 1:1 square icon-only button that enforces a required WCAG 2.2 `label` (`aria-label`) in TypeScript, matches `Button` and text-input heights (`28px`, `36px`, `44px`), and shares the exact same `solid`, `outline`, and `ghost` styling system.
 

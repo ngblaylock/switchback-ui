@@ -1,5 +1,5 @@
 ---
-title: Button
+title: Buttons
 group: Buttons & Actions
 status: Ready
 ---
@@ -10,7 +10,7 @@ status: Ready
   import PlaygroundButton from './PlaygroundButton.svelte';
 </script>
 
-# Button
+# Buttons
 
 Action button with `solid`, Bootstrap-style `outline`, and Vuetify-style `ghost` variants, `surface`, `inverse`, and semantic colors, text-input height parity, direct-child `<Icon>` support, width-preserving loading state, and polymorphic `href` rendering.
 

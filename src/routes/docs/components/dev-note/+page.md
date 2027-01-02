@@ -1,5 +1,5 @@
 ---
-title: DevNote
+title: Dev Notes
 group: Developer Tools
 status: Ready
 ---
@@ -9,7 +9,7 @@ status: Ready
   import PlaygroundDevNote from './PlaygroundDevNote.svelte';
 </script>
 
-# DevNote
+# Dev Notes
 
 Inline dev-only callout card for leaving temporary TODOs, QA notes, or local setup reminders directly in your UI during development. Hidden automatically outside development builds unless `alwaysShow` is passed.
 

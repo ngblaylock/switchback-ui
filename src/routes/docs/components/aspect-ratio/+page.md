@@ -1,5 +1,5 @@
 ---
-title: AspectRatio
+title: Aspect Ratios
 group: Media
 status: Ready
 ---
@@ -9,7 +9,7 @@ status: Ready
   import PlaygroundAspectRatio from './PlaygroundAspectRatio.svelte';
 </script>
 
-# AspectRatio
+# Aspect Ratios
 
 Reserve responsive container proportions for images, videos, embeds, and custom media without layout shift using native CSS `aspect-ratio`. Supports Switchback's built-in preset keys (`1x1`, `4x3`, `16x9`, `21x9`, `auto`), numeric values, CSS ratio strings, and `object-fit` / `object-position` controls.
 

@@ -1,5 +1,5 @@
 ---
-title: Table
+title: Tables
 group: Data Display
 status: Ready
 ---
@@ -9,7 +9,7 @@ status: Ready
   import PlaygroundTable from './PlaygroundTable.svelte';
 </script>
 
-# Table
+# Tables
 
 A lightweight, responsive-by-default styled HTML table for static and unstructured data. Built on native `<table>` semantics with zero data-grid overhead, it serves as the CSS and accessibility foundation for the upcoming `DataTable` component.
 

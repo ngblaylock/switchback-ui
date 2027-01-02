@@ -1,5 +1,5 @@
 ---
-title: Spacer
+title: Spacers
 group: Layout & Grid
 status: Ready
 ---
@@ -9,7 +9,7 @@ status: Ready
   import PlaygroundSpacer from './PlaygroundSpacer.svelte';
 </script>
 
-# Spacer
+# Spacers
 
 An empty box that grows to fill extra space inside a flex container. Drop `<Spacer />` between items in [`<Hstack>`](/docs/components/stack), [`<Vstack>`](/docs/components/stack), toolbars, or cards to push siblings apart.
 

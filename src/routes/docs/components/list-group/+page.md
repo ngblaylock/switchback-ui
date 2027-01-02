@@ -1,5 +1,5 @@
 ---
-title: ListGroup
+title: List Groups
 group: Data Display
 status: Ready
 ---
@@ -9,7 +9,7 @@ status: Ready
   import PlaygroundListGroup from './PlaygroundListGroup.svelte';
 </script>
 
-# ListGroup
+# List Groups
 
 A flexible, compound vertical list designed for both standalone content lists and embedded navigation/menu lists (left sidebars, `Dropdown`, `Select`, and `TreeView`). Compose `ListGroup`, `ListGroup.Item`, `ListGroup.Header`, and `ListGroup.Divider` from a single import.
 

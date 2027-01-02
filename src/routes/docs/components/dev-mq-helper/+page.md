@@ -1,5 +1,5 @@
 ---
-title: DevMqHelper
+title: Media Query Helper
 group: Developer Tools
 status: Ready
 ---
@@ -9,7 +9,7 @@ status: Ready
   import PlaygroundDevMqHelper from './PlaygroundDevMqHelper.svelte';
 </script>
 
-# DevMqHelper
+# Media Query Helper
 
 Dev-only active breakpoint pill that displays the currently active Switchback UI responsive tier (`XS`–`XXL`, plus any custom `$breakpoints` configured in Sass). Renders inline by default or floats fixed to any viewport corner or edge via `position`. Hidden automatically outside development builds unless `alwaysShow` is passed.
 

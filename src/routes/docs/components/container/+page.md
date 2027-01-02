@@ -1,5 +1,5 @@
 ---
-title: Container
+title: Containers
 group: Layout & Grid
 status: Ready
 ---
@@ -9,7 +9,7 @@ status: Ready
   import PlaygroundContainer from './PlaygroundContainer.svelte';
 </script>
 
-# Container
+# Containers
 
 Centers, horizontally pads, and constrains page content across responsive breakpoints. Supports Bootstrap 6-style fluid-until-breakpoint tiers (`.md:container`) and upper-bound caps (`.container-cap-lg`) that keep text-heavy layouts readable on ultra-wide screens.
 

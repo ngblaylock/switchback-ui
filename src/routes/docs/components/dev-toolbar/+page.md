@@ -1,5 +1,5 @@
 ---
-title: DevToolbar
+title: Dev Toolbar
 group: Developer Tools
 status: Ready
 ---
@@ -9,7 +9,7 @@ status: Ready
   import PlaygroundDevToolbar from './PlaygroundDevToolbar.svelte';
 </script>
 
-# DevToolbar
+# Dev Toolbar
 
 Dev-only sticky top bar that collapses into a slim strip until hovered or focused, renders composed child actions/links (or an inline [`<DevMqHelper />`](/docs/components/dev-mq-helper)) at the end of the bar, and coordinates `--s-dev-toolbar-offset` with sticky navigation shells. Hidden automatically outside development builds unless `alwaysShow` is passed.
 

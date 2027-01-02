@@ -1,5 +1,5 @@
 ---
-title: Divider
+title: Dividers
 group: Layout & Grid
 status: Ready
 ---
@@ -9,7 +9,7 @@ status: Ready
   import PlaygroundDivider from './PlaygroundDivider.svelte';
 </script>
 
-# Divider
+# Dividers
 
 A line that splits sections, buttons, cards, or stack items. Use it horizontally (`<hr>`) or vertically (`vertical`). You can add labels or icons, pick a color, choose `solid`, `dashed`, or `dotted` lines, or add `inset` edges.
 

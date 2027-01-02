@@ -1,5 +1,5 @@
 ---
-title: Chip
+title: Chips
 group: Data Display
 status: Ready
 ---
@@ -9,7 +9,7 @@ status: Ready
   import PlaygroundChip from './PlaygroundChip.svelte';
 </script>
 
-# Chip
+# Chips
 
 An interactive, selectable, or dismissible tag pill. Choose between `solid` (default), `subtle`, and `outline` variants across `surface`, `inverse`, and semantic color roles.
 

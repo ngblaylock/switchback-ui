@@ -1,5 +1,5 @@
 ---
-title: Card
+title: Cards
 group: Data Display
 status: Ready
 ---
@@ -9,7 +9,7 @@ status: Ready
   import PlaygroundCard from './PlaygroundCard.svelte';
 </script>
 
-# Card
+# Cards
 
 A flexible surface box for grouping related content and actions. Compose cards with `Card.Header`, `Card.Media`, `Card.Body`, and `Card.Footer` — all from a single `Card` import. Pick `solid` (default) or `subtle` styles, add a `color`, and set `elevation` (`0`–`4`) for depth.
 

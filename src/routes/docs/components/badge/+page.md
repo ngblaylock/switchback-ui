@@ -1,5 +1,5 @@
 ---
-title: Badge
+title: Badges
 group: Data Display
 status: Ready
 ---
@@ -9,7 +9,7 @@ status: Ready
   import PlaygroundBadge from './PlaygroundBadge.svelte';
 </script>
 
-# Badge
+# Badges
 
 A compact, read-only status, label, or count indicator. Choose between `solid` (default), `subtle`, and `outline` variants across `surface`, `inverse`, and semantic color roles, or render a standalone status dot with `dot`.
 

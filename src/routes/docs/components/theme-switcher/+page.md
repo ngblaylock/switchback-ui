@@ -1,5 +1,5 @@
 ---
-title: ThemeSwitcher
+title: Theme Switcher
 group: Navigation & Shells
 status: Ready
 ---
@@ -10,7 +10,7 @@ status: Ready
   import PlaygroundThemeSwitcher from './PlaygroundThemeSwitcher.svelte';
 </script>
 
-# ThemeSwitcher
+# Theme Switcher
 
 Color theme control for `light`, `dark`, `system`, and any custom `[data-theme="..."]` theme. Choose from a single `cycle` button, a `segmented` group, or a light/dark `toggle`. It persists the choice in `localStorage`, syncs across tabs and across multiple switchers, and swaps icons per theme.
 

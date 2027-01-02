@@ -1,5 +1,5 @@
 ---
-title: Navbar
+title: Navbars
 group: Navigation & Shells
 status: Ready
 ---
@@ -10,7 +10,7 @@ status: Ready
   import PlaygroundNavbar from './PlaygroundNavbar.svelte';
 </script>
 
-# Navbar
+# Navbars
 
 <DevNote title="TODO">
   <p>

@@ -1,5 +1,5 @@
 ---
-title: Avatar & AvatarGroup
+title: Avatars
 group: Media
 status: Ready
 ---
@@ -9,7 +9,7 @@ status: Ready
   import PlaygroundAvatar from './PlaygroundAvatar.svelte';
 </script>
 
-# Avatar & AvatarGroup
+# Avatars
 
 Display user profiles, initials, or icons inside circular or rounded-square containers, and stack multiple avatars into overlapping clusters with `AvatarGroup`. Supports orthogonal `color` and `variant` styling, five size tiers, and automatic image error fallback.
 
