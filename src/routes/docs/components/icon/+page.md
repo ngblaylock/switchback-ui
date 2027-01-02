@@ -5,7 +5,7 @@ status: Ready
 ---
 
 <script lang="ts">
-  import { DevNote } from 'switchback-ui';
+  import { Alert, DevNote } from 'switchback-ui';
   import Demo from '../../Demo.svelte';
   import PlaygroundIcon from './PlaygroundIcon.svelte';
 </script>
@@ -85,9 +85,27 @@ To keep production and CI builds **100% deterministic, offline, and free of runt
    Covers every Iconify collection in one devDependency (still tree-shaken to only the icons you reference).
 3. **Or pass custom SVGs for 1–2 one-offs:** Pass an `IconData` object directly to `<Icon name={myIcon} />` or register it via `icons.custom` / `registerIcons()`.
 
-> **Development convenience:** During `vite dev`, if `@iconify-json/<set>` is not installed yet, Switchback fetches missing icons on the dev server from `api.iconify.design` and caches them in `node_modules/.cache/switchback-icons/`. If you render a dynamic icon name not found by static scanning, dev mode loads it and prints a console warning telling you to add it to `icons.include` (or annotate it inline with `// @switchback-icon <name>`) before building for production.
->
-> **Dynamic runtime icons in production (opt-in):** If your app renders user-chosen or CMS-driven icon names that cannot be known at build time, set `runtimeFallback: true` in `switchback({ icons: { ... } })` (or `configureIcons({ runtimeFallback: true })`). All statically scanned icons, `icons.include`, and built-in slots still bundle locally with zero network requests, while only unknown dynamic names fall back to `api.iconify.design` at runtime (cached in memory for the session, with zero layout shift).
+<Alert color="info" class="mb-4">
+  <p>
+    <strong>Development convenience:</strong> During <code>vite dev</code>, if
+    <code>@iconify-json/&lt;set&gt;</code> is not installed yet, Switchback fetches missing icons on
+    the dev server from <code>api.iconify.design</code> and caches them in
+    <code>node_modules/.cache/switchback-icons/</code>. If you render a dynamic icon name not found
+    by static scanning, dev mode loads it and prints a console warning telling you to add it to
+    <code>icons.include</code> (or annotate it inline with
+    <code>// @switchback-icon &lt;name&gt;</code>) before building for production.
+  </p>
+  <p>
+    <strong>Dynamic runtime icons in production (opt-in):</strong> If your app renders user-chosen
+    or CMS-driven icon names that cannot be known at build time, set
+    <code>runtimeFallback: true</code> in
+    <code>switchback(&#123; icons: &#123; ... &#125; &#125;)</code> (or
+    <code>configureIcons(&#123; runtimeFallback: true &#125;)</code>). All statically scanned icons,
+    <code>icons.include</code>, and built-in slots still bundle locally with zero network requests,
+    while only unknown dynamic names fall back to <code>api.iconify.design</code> at runtime (cached
+    in memory for the session, with zero layout shift).
+  </p>
+</Alert>
 
 ### One-Off Sets with `prefix:name`
 

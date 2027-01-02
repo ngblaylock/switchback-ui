@@ -5,7 +5,7 @@ status: In Progress
 ---
 
 <script lang="ts">
-	import { Hstack, Vstack } from 'switchback-ui';
+	import { Alert, Hstack, Vstack } from 'switchback-ui';
 
 	const semanticRoles = [
 		{ role: 'brand', hex: '#382454', contrast: '13.56:1' },
@@ -208,7 +208,11 @@ Because Switchback UI scopes the entire surface scale, text, borders, elevations
 </div>
 ```
 
-> **Tip:** Prefer `data-theme="light"` / `data-theme="dark"` over referencing a token like `var(--s-surface-800)` directly in a rule, since `--s-surface-*` values invert when the root theme changes.
+<Alert color="info" title="Tip" class="mb-4">
+  Prefer <code>data-theme="light"</code> / <code>data-theme="dark"</code> over referencing a token
+  like <code>var(--s-surface-800)</code> directly in a rule, since <code>--s-surface-*</code> values
+  invert when the root theme changes.
+</Alert>
 
 ## Color Utility Classes
 

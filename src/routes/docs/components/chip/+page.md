@@ -5,6 +5,7 @@ status: Ready
 ---
 
 <script lang="ts">
+  import { Alert } from 'switchback-ui';
   import Demo from '../../Demo.svelte';
   import PlaygroundChip from './PlaygroundChip.svelte';
 </script>
@@ -17,7 +18,12 @@ An interactive, selectable, or dismissible tag pill. Choose between `solid` (def
 import { Chip } from 'switchback-ui';
 ```
 
-> **Chip vs. Badge:** Use **`Chip`** for interactive or removable tags (filters, multi-select values, quick links, user-managed labels). Use **[`Badge`](/docs/components/badge)** for passive, read-only metadata (counts, statuses, version markers).
+<Alert color="info" title="Chip vs. Badge" class="mb-4">
+  Use <strong><code>Chip</code></strong> for interactive or removable tags (filters, multi-select
+  values, quick links, user-managed labels). Use
+  <strong><a href="/docs/components/badge"><code>Badge</code></a></strong> for passive, read-only
+  metadata (counts, statuses, version markers).
+</Alert>
 
 ## Interactive Playground
 

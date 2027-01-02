@@ -5,6 +5,7 @@ status: Ready
 ---
 
 <script lang="ts">
+  import { Alert } from 'switchback-ui';
   import Demo from '../../Demo.svelte';
   import PlaygroundAlert from './PlaygroundAlert.svelte';
 </script>
@@ -17,7 +18,12 @@ A flat inline feedback banner accented by a thick start-edge `::before` bar — 
 import { Alert } from 'switchback-ui';
 ```
 
-> **Alert vs. Card:** Use **`Alert`** for transient or contextual feedback messages (validation summaries, status updates, notices). Use **[`Card`](/docs/components/card)** for general-purpose content containers.
+<Alert color="info" title="Alert vs. Card" class="mb-4">
+  Use <strong><code>Alert</code></strong> for transient or contextual feedback messages (validation
+  summaries, status updates, notices). Use
+  <strong><a href="/docs/components/card"><code>Card</code></a></strong> for general-purpose content
+  containers.
+</Alert>
 
 ## Interactive Playground
 

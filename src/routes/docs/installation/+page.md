@@ -4,13 +4,21 @@ group: Getting Started
 status: Outline
 ---
 
+<script lang="ts">
+  import { Alert } from 'switchback-ui';
+</script>
+
 # Installation
 
 Install `switchback-ui`, include either the precompiled CSS or modern Sass entry point, and optionally wire up the Vite plugin.
 
 ## Install the package
 
-> **Beta (`0.x`) versioning note:** While Switchback UI is in `0.x` beta, breaking API or styling changes may ship between releases. Pin the **exact** version (no `^` or `~`) so upgrades stay intentional:
+<Alert color="warning" title="Beta (0.x) versioning note" class="mb-4">
+  While Switchback UI is in <code>0.x</code> beta, breaking API or styling changes may ship between
+  releases. Pin the <strong>exact</strong> version (no <code>^</code> or <code>~</code>) so upgrades
+  stay intentional:
+</Alert>
 
 ```bash
 npm install --save-exact switchback-ui

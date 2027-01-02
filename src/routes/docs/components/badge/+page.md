@@ -5,6 +5,7 @@ status: Ready
 ---
 
 <script lang="ts">
+  import { Alert } from 'switchback-ui';
   import Demo from '../../Demo.svelte';
   import PlaygroundBadge from './PlaygroundBadge.svelte';
 </script>
@@ -17,7 +18,11 @@ A compact, read-only status, label, or count indicator. Choose between `solid` (
 import { Badge } from 'switchback-ui';
 ```
 
-> **Badge vs. Chip:** Use **`Badge`** for passive, non-interactive metadata (counts, statuses, version tags, `TODO` markers). When users need to click, toggle, navigate, or dismiss a pill, reach for **[`Chip`](/docs/components/chip)**.
+<Alert color="info" title="Badge vs. Chip" class="mb-4">
+  Use <strong><code>Badge</code></strong> for passive, non-interactive metadata (counts, statuses,
+  version tags, <code>TODO</code> markers). When users need to click, toggle, navigate, or dismiss a
+  pill, reach for <strong><a href="/docs/components/chip"><code>Chip</code></a></strong>.
+</Alert>
 
 ## Interactive Playground
 
